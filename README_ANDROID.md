@@ -605,3 +605,8 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 
 * Both themes now mix three tones (saffron, teal, violet) across section cards, Home icons, group headings, notes and tables (`theme.tone`).
 * Year Ahead shows, per area, "What may show up" (everyday possibilities for that level of support) and "Dates to watch" (third-level dasha periods linked to the area), and adds Travel and relocation.
+
+## 2.10.0 - Five new lessons
+
+* Learn Astrology gains: Judging one area of life; Arudha Lagna; Strength: direction and support; Timing; Muhurta. Plus four glossary terms and a note on prayer and gemstones.
+* Restated in our own words from P.V.R. Narasimha Rao, "Lessons on Vedic Astrology" vols. 1-2 (Arudha rule checked against his textbook).

@@ -26,7 +26,7 @@ def chart_reading():
 
 def test_lessons_well_formed():
     ids = [l["id"] for l in learn.lessons()]
-    assert len(ids) == 15 and len(set(ids)) == 15
+    assert len(ids) == 20 and len(set(ids)) == 20
     for l in learn.lessons():
         assert l["title"] and l["sections"]
         for sec in l["sections"]:

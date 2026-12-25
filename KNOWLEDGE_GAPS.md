@@ -88,3 +88,7 @@ Open: the point values and cut-offs that turn the rules into Main focus / Some f
 ## Year Ahead additions (2.9.0)
 
 The "What may show up" lines are our own wording, built from the textbook's house significations (section 7.2); they are not predictions of specific events and have not been checked against real outcomes. "Dates to watch" come from pratyantardasha periods, usually weeks to months long, and move with the birth time. The new Bengali wording needs owner review.
+
+## Lesson books (2.10.0)
+
+Selected teaching points only; the two volumes were not reviewed line by line. Left out: case studies, health, lifespan, children, divorce timing, politics, disasters, and Jaimini/Narayana/Sudarshana dasa techniques the app does not compute. The app does not yet calculate Arudha Lagna or Tara bala. New Bengali wording needs owner review.

@@ -428,7 +428,7 @@ check(bool(btns), "remedies: links to Meditation & Practice")
 app.goto("learn"); pump(12)
 lt = app._screens["learn"]
 blob = " ".join(texts(lt))
-check("Learn Astrology" in blob and "15. Using astrology wisely" in blob, "learn: lists the 15 lessons")
+check("Learn Astrology" in blob and "20. Using astrology wisely" in blob, "learn: lists the 20 lessons")
 lt.show("lessons", "houses"); pump(12)
 blob = " ".join(texts(lt))
 check("Lesson 4: The 12 houses (Bhavas)" in blob and "IN YOUR CHART" in blob.upper() and "Next: Reading the chart picture" in blob,

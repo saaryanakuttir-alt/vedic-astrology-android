@@ -327,11 +327,11 @@ class Callout(BoxLayout):
         self._edge.pos, self._edge.size = (self.x, self.y + dp(8)), (dp(3), max(0, self.height - dp(16)))
 
 
-def build_reading(text):
+def build_reading(text, start=0):
     """Widgets for a report: '=== X ===' -> a title, '--- X ---' -> a card with that heading holding what follows,
     '[Label: ...]' -> a callout. A heading with nothing under it in this text (e.g. just above a table) stays a plain
     heading. Works in any language - it reads the markers, not the words."""
-    blocks, card, n = [], None, 0
+    blocks, card, n = [], None, start
     for para in (text or "").split("\n\n"):
         para = para.strip("\n")
         if not para.strip():
@@ -456,9 +456,10 @@ class FlowText(GridLayout):
         super().__init__(**kwargs)
         self.bind(minimum_height=self.setter("height"))
 
-    def set_text(self, text):
+    def set_text(self, text, tone=0):
         self.clear_widgets()
-        blocks = build_reading(i18n.t_text(text))     # v2.3: cards per section (see build_reading)
+        blocks = build_reading(i18n.t_text(text), tone)     # v2.3: cards per section (see build_reading)
+        self.cards = sum(isinstance(b, ReadingCard) for b in blocks)
         for b in blocks:
             self.add_widget(b)
         theme.stagger(blocks, max_n=4)

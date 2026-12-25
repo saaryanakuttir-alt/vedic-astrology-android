@@ -177,6 +177,48 @@ LESSONS = [
         ["8. Put it together", "Look for themes that repeat in several places. A single factor is a hint; three factors "
          "pointing the same way are a pattern."],
     ]},
+    {"id": "area", "title": "Judging one area of life", "try": None, "sections": [
+        ["Four witnesses",
+         "For any question, look at four things together: the house for that matter, the planet ruling that house, the planets sitting in it or aspecting it, and the natural significator (karaka). Think of a project: the karaka is the subject expert, the house lord is the manager, the planets inside are the team, and the aspecting planets are outsiders with an interest in it."],
+        ["Three viewpoints",
+         "Count the houses from the Lagna (body and circumstances), then from the Moon (mind) and from the Sun (inner self). A theme that shows from two or three of them is much firmer than one seen from a single point."],
+        ["Four aims of life",
+         "The houses fall into four groups of three. Dharma (1, 5, 9): who you are, your abilities and duty. Artha (2, 6, 10): resources, obstacles and work. Kama (3, 7, 11): initiative, desires and gains. Moksha (4, 8, 12): inner comfort, deep effort and letting go."],
+    ]},
+    {"id": "arudha", "title": "Arudha Lagna: how life looks from outside", "try": None, "sections": [
+        ["Two views of one person",
+         "The Lagna shows you as you are. The Arudha Lagna (AL) shows the image others have of you: status, reputation and visible circumstances. The two can differ, which is why someone may look successful while feeling otherwise, or the reverse."],
+        ["How to find it",
+         "Count the signs from the Lagna to the sign holding the Lagna lord, then count the same number onward from that lord. If the answer is the Lagna itself or the 7th from it, take the 10th sign from the answer. Scorpio and Aquarius have two lords, and the stronger one is used."],
+        ["Using it",
+         "Read AL after the Lagna, never instead of it. Planets in AL, or looking at it, colour the public image: for example Jupiter there tends to give an image of wisdom, Mars one of energy and drive."],
+    ]},
+    {"id": "strength", "title": "Strength: direction and support", "try": None, "sections": [
+        ["Directional strength (Digbala)",
+         "Each planet has a house where it gives the clearest direction: Jupiter and Mercury in the 1st, the Sun and Mars in the 10th, Saturn in the 7th, the Moon and Venus in the 4th. In the opposite house this strength is lowest. It is one part of Shadbala."],
+        ["Support from others (Ashtakavarga)",
+         "Ashtakavarga counts how much the other planets and the Lagna cooperate with a planet in each sign. In a planet's own table 4 is average and 8 excellent. In the combined table (Sarvashtakavarga), above 30 points is strong and below 25 is weak."],
+        ["Strength across charts",
+         "A planet that is well placed in many divisional charts (high Vimshopaka strength) keeps its promise more reliably than one that shines only in the birth chart."],
+    ]},
+    {"id": "timing", "title": "Timing: chart, dasha and transit together", "try": None, "sections": [
+        ["Three layers",
+         "The birth chart shows what is possible, the dasha shows which part of it is switched on, and the transit shows when conditions are ripe. An event is far more likely when all three point the same way."],
+        ["What a period delivers",
+         "During a planet's Mahadasha or Antardasha, the houses it rules and the house it occupies come forward. For one particular event, give the Antardasha more weight than the long Mahadasha."],
+        ["Transits",
+         "Count transits mainly from the Moon, and check them from the Lagna and Sun too. Slow planets (Saturn, Jupiter, Rahu, Ketu) set the tone for months; Mars shows short bursts. A transit changes the weather, not the basic chart."],
+    ]},
+    {"id": "muhurta", "title": "Muhurta: choosing a good moment", "try": None, "sections": [
+        ["Fit the moment to the task",
+         "No moment is best for everything. Decide what matters most for the task, then choose a time whose Panchanga supports it, and see that the lords of those limbs are well placed."],
+        ["The five limbs",
+         "Tithi (lunar day): prosperity and well-being. Vara (weekday): vitality. Nakshatra: strength to act. Karana (half tithi): achievement. Yoga: what holds the venture together."],
+        ["Your own star (Tara bala)",
+         "Count from your birth nakshatra to the day's nakshatra, in rounds of nine. The 2nd (wealth), 4th (well-being), 6th (achievement), 8th (friend) and 9th (great friend) are favourable; the 3rd, 5th and 7th are usually avoided."],
+        ["Practical points",
+         "The Abhijit muhurta around local noon is a traditional fallback when nothing better is available. Avoid the minutes where one tithi changes into the next."],
+    ]},
     {"id": "wisely", "title": "Using astrology wisely", "try": None, "sections": [
         ["A tool for understanding", "Astrology is best used to understand yourself and to choose good timing, not to "
          "live in fear. Difficult placements describe where you grow through effort."],
@@ -184,10 +226,16 @@ LESSONS = [
          "of life or about pregnancy and births."],
         ["Remedies", "Mantras, charity, fasting and practices are traditional supports, never a substitute for medical, "
          "legal or financial advice."],
+        ["Prayer and gemstones",
+         "Some teachers prefer a mantra or prayer, practised steadily and without bargaining, to a gemstone: the practice builds your own command of a planet's quality, while a stone is only an outside support."],
     ]},
 ]
 
 GLOSSARY = [
+    ("Arudha Lagna", "The sign that shows your public image and visible circumstances.", "arudha"),
+    ("Digbala", "Directional strength: the house where a planet gives the clearest direction.", "strength"),
+    ("Muhurta", "A moment chosen to begin something.", "muhurta"),
+    ("Tara bala", "How the day's nakshatra counts from your birth nakshatra.", "muhurta"),
     ["Lagna", "The rising sign at birth, which becomes the 1st house; also called the Ascendant.", "houses"],
     ["Rashi", "A sign of the zodiac (30 degrees). Also used for the birth chart itself (Rashi chart, D1).", "signs"],
     ["Graha", "A planet. Vedic astrology uses nine: the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu.", "planets"],

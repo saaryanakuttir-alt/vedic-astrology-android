@@ -43,6 +43,7 @@ class _InsightPage(BoxLayout):
 
     def refresh(self):
         self.page.clear_widgets()
+        self._tone = 0                   # cards on one page take the three tones in turn
         self.page.add_widget(CaptionLabel(self.caption))
         if self.uses_mode:
             self.mode_bar = ReadingModeBar(self.store, self.refresh)
@@ -61,7 +62,8 @@ class _InsightPage(BoxLayout):
 
     def _text(self, text, compactable=False):
         widget = FlowText()
-        widget.set_text(reading_mode.apply(self.store, text) if compactable else text)
+        widget.set_text(reading_mode.apply(self.store, text) if compactable else text, tone=self._tone)
+        self._tone += widget.cards
         self.page.add_widget(widget)
 
     def _card(self, widget):
@@ -899,6 +901,7 @@ class LearnTab(_InsightPage):
         return btn
 
     def refresh(self):
+        self._tone = 0
         from ui.theme import SegmentedControl
         self.page.clear_widgets()
         self.page.add_widget(CaptionLabel(self.caption))
