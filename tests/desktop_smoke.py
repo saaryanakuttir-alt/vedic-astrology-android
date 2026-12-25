@@ -320,7 +320,7 @@ app.goto("full"); pump(12)
 full = app._screens["full"]
 reports = os.path.join(os.environ["VEDIC_DATA_DIR"], "reports")
 tap(full.pdf_button); pump(12, 0.05)
-check(isinstance(getattr(full, "_chooser", None), Popup) and len(full._chooser_checks) == 15, "Save PDF opens the section chooser (15 sections in Detailed)")
+check(isinstance(getattr(full, "_chooser", None), Popup) and len(full._chooser_checks) == 16, "Save PDF opens the section chooser (16 sections in Detailed)")
 full._chooser_checks["kp"].active = False; full._chooser_checks["prastara"].active = False
 tap(full._chooser_create); pump(40, 0.06)
 check(app.store.settings.get("pdf_sections_detailed") and "kp" not in app.store.settings.get("pdf_sections_detailed"), "the section choice is remembered")

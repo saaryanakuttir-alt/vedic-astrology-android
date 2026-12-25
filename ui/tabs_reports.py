@@ -186,6 +186,9 @@ class FullReadingTab(_BaseReportTab):
         avail = pdf_report.available_sections(mode)
         saved = self.store.settings.get("pdf_sections_" + mode)
         chosen = {k for k, _ in avail} if not isinstance(saved, list) else set(saved)
+        if isinstance(saved, list):                      # a section added since the choice was saved starts ticked
+            known = self.store.settings.get("pdf_known_" + mode) or [k for k, _ in avail if k != "events"]
+            chosen |= {k for k, _ in avail if k not in known}
         self._chooser_checks = {}
         content = BoxLayout(orientation="vertical", spacing=dp(8), padding=dp(10))
         hint = Label(text=tr('Choose what to include in your {0} report.', mode), size_hint_y=None, height=dp(28), halign="left", valign="middle")
@@ -225,6 +228,7 @@ class FullReadingTab(_BaseReportTab):
                 create.text = "Pick at least one"
                 return
             self.store.settings.set("pdf_sections_" + mode, picked)
+            self.store.settings.set("pdf_known_" + mode, [k for k, _ in avail])
             popup.dismiss()
             self._start_pdf(data, picked)
 
@@ -281,6 +285,11 @@ class FullReadingTab(_BaseReportTab):
         profile_label = PROFILE_LABELS[self.store.current_profile_id]
         lines = [tr('=== {0} ({1}) ===\n', r['name'] or 'Birth Chart', profile_label)]
         lines.append(tr('Ascendant: {0} ({1:.2f} degrees)\n', r['ascendant']['sign'], r['ascendant']['degree_in_sign']))
+
+        chart = self.store.current["chart"]
+        if chart is not None and reading_mode.current(self.store) == "detailed":
+            import life_events
+            lines.append("\n" + life_events.events_text(chart) + "\n")
 
         lines.append(tx("\n--- Planets ---"))
         for planet, detail in r["planets"].items():

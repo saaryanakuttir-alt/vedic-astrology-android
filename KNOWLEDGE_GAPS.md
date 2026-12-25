@@ -92,3 +92,7 @@ The "What may show up" lines are our own wording, built from the textbook's hous
 ## Lesson books (2.10.0)
 
 Selected teaching points only; the two volumes were not reviewed line by line. Left out: case studies, health, lifespan, children, divorce timing, politics, disasters, and Jaimini/Narayana/Sudarshana dasa techniques the app does not compute. The app does not yet calculate Arudha Lagna or Tara bala. New Bengali wording needs owner review.
+
+## Major life events (2.10.0)
+
+Follows the worked examples in Part 6 of P.V.R. Narasimha Rao's textbook (engine/life_events.py). Checked against only two dated marriage examples (charts 87 and 95): each has one of three windows on or near the actual date; the other windows are not borne out, and the yearly-chart scoring was adjusted after seeing example 1, so this is not an independent test. Child, career, property and travel windows are not tested against outcomes. Not computed: Narayana, Kalachakra, Sudarsana Chakra and Patyayini dasas, monthly and 60-hour charts. Weights and cut-offs are the app's own. This section uses 360-day dasa years; the rest of the app uses 365.25-day years. The v1.2 rule of no children predictions is reversed at the owner's request (favourable periods only; no number, sex, or yes/no). Lifespan and illness stay excluded. New Bengali wording needs owner review.

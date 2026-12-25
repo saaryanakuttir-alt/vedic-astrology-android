@@ -610,3 +610,8 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 
 * Learn Astrology gains: Judging one area of life; Arudha Lagna; Strength: direction and support; Timing; Muhurta. Plus four glossary terms and a note on prayer and gemstones.
 * Restated in our own words from P.V.R. Narasimha Rao, "Lessons on Vedic Astrology" vols. 1-2 (Arudha rule checked against his textbook).
+
+## 2.10.0 - Major life events with years and calculations
+- Detailed Full Reading (screen and PDF, new section "Major life events"): windows with years for marriage, child birth,
+  job change or promotion, property and long journeys over the next 12 years, each with its calculation (dasa periods,
+  Jupiter/Saturn transits, yearly chart).

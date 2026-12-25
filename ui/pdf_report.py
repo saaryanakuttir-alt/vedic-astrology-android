@@ -12,6 +12,7 @@ import datetime
 
 import chart_geometry as cg
 from astrology_tables import PLANET_ABBR, SIGN_ABBR, get_dignity
+from i18n import tr
 from panchanga import SIGNS
 from ui.compact import compact_text
 from ui.pdf_writer import PAGE_H, PAGE_W, Pdf, text_width, wrap
@@ -518,7 +519,7 @@ def _nature_section(doc, chart, detailed):
 
 SECTIONS = [
     ("nature", "Your nature (character, career, learning, hobbies)"), ("verdicts", "Where you are now and your 12 houses"),
-    ("planets", "Planet by planet"), ("doshas", "Doshas and Sade Sati"), ("remedies", "Remedies (what helps right now)"),
+    ("events", "Major life events (years and calculations)"), ("planets", "Planet by planet"), ("doshas", "Doshas and Sade Sati"), ("remedies", "Remedies (what helps right now)"),
     ("friends", "Planet friendships and aspects"), ("vargas", "All divisional charts"), ("tables", "Chalit and Ashtakvarga"),
     ("dashas", "Vimshottari dasha tables"), ("moredashas", "Yogini, Char dasha and Karakamsa"), ("varsha", "Varshaphal (current year)"),
     ("strength", "Planet strength"), ("kp", "KP system"), ("prastara", "Ashtakvarga detail"),
@@ -530,6 +531,31 @@ COMPACT_KEYS = {"nature", "verdicts", "planets", "doshas", "remedies", "readings
 def available_sections(mode):
     """(key, label) for the sections that exist in this mode - the Compact report is a shorter set."""
     return [s for s in SECTIONS if mode != "compact" or s[0] in COMPACT_KEYS]
+
+
+def _events_section(doc, chart):
+    """Years first as a table, then the numbered calculation behind every window (engine/life_events.py)."""
+    import life_events as le
+    events = le.life_events(chart)
+    doc.heading("Major life events: likely years and the calculation")
+    doc.paragraph(le.METHOD, size=9)
+    rows = [[le.TITLES[e["key"]], w["years"], le.date_range(w), str(w["age"]), le.STRENGTH[w["strength"]]]
+            for e in events for w in e["windows"]]
+    if rows:
+        doc.table(["Event", "Year", "Period", "Age", "Strength"], rows, [165, 55, 160, 30, 85])
+    for e in events:
+        doc.ensure(90)
+        doc.paragraph(le.TITLES[e["key"]], bold=True, color=GOLD, size=10.5)
+        if not e["windows"]:
+            doc.paragraph(tr("No period in the next {0} years meets all the conditions. That is not a 'no': it only means this "
+                             "method does not single out a date.", le.HORIZON_YEARS), size=9)
+        for n, w in enumerate(e["windows"], 1):
+            doc.ensure(80)
+            doc.paragraph(tr("Window {0}: {1} ({2}), age {3}. Strength: {4}.", n, w["years"], le.date_range(w), w["age"],
+                             le.STRENGTH[w["strength"]]), bold=True, size=9.5)
+            for i, (label, text) in enumerate(w["steps"], 1):
+                doc.paragraph(tr("{0}. {1} - {2}", i, label, text), size=8.5)
+    doc.paragraph(le.CAUTION, size=8.5, color=MUTED)
 
 
 def _varsha_section(doc, chart, style):
@@ -678,6 +704,8 @@ def build_pdf(chart, reading, style="North Indian", mode="detailed", sections=No
         for block in (extras.period_text(chart), extras.houses_text(chart)):
             if block:
                 _heading_para(doc, block if detailed else compact_text(block))
+    if detailed and want("events"):
+        _events_section(doc, chart)
     if want("planets"):
         if detailed:
             _planet_effects_section(doc, chart, reading)

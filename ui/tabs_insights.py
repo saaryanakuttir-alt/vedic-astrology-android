@@ -838,7 +838,7 @@ class YearAheadTab(_InsightPage):
                     card.add_text(tx("Why: ") + " | ".join(best["why"]))
             self._card(card)
         self._text(tx("Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no "
-                      "chart can tell you about lottery numbers or accidents. Dates can be off by a couple of weeks if the birth time is a few minutes out. Health, lifespan and children are not covered here."))
+                      "chart can tell you about lottery numbers or accidents. Dates can be off by a couple of weeks if the birth time is a few minutes out. Major life events with years and calculations are in the detailed Full Reading and its PDF."))
 
     def _pick(self, year):
         if year != self.year:

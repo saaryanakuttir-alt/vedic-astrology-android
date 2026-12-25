@@ -1,0 +1,33 @@
+Marriage or a committed partnership	বিবাহ বা স্থায়ী সম্পর্ক
+Child birth	সন্তানের জন্ম
+New job, promotion or a bigger role	নতুন চাকরি, পদোন্নতি বা বড় দায়িত্ব
+House, property or vehicle	বাড়ি, সম্পত্তি বা যানবাহন
+Long journey, relocation or living abroad	দূর যাত্রা, স্থান বদল বা বিদেশে বাস
+Possible	সম্ভাব্য
+aspects house {0} of {1}	{1}-এর {0} নম্বর ভাবে দৃষ্টি দেয়
+joins or aspects {0}, lord of house {1}	{1} নম্বর ভাবের অধিপতি {0}-এর সঙ্গে যুক্ত বা তাকে দৃষ্টি দেয়
+is the natural significator of this event	এই ঘটনার স্বাভাবিক কারক
+is your {0} (Jaimini significator)	আপনার {0} (জৈমিনি কারক)
+rules the Upapada ({0})	উপপদের ({0}) অধিপতি
+{0} in {1} occupies or aspects house {2} or its lord	{1} রাশিতে {0} {2} নম্বর ভাব বা তার অধিপতির উপর অবস্থান বা দৃষ্টি দিচ্ছে
+Ashtakvarga points of Jupiter's sign: {0} (30 or more helps, under 25 is weak)	বৃহস্পতির রাশির অষ্টকবর্গ বিন্দু: {0} (৩০ বা বেশি সহায়ক, ২৫-এর কম দুর্বল)
+Ithasala (applying aspect) between the year's ascendant lord {0} and lord of house {1}, {2}	বর্ষ লগ্নেশ {0} ও {1} নম্বর ভাবের অধিপতি {2}-এর মধ্যে ইত্থশাল (নিকটবর্তী দৃষ্টি)
+{0} Saham is in {1} and well supported	{0} সহম {1} রাশিতে এবং ভাল সমর্থন পাচ্ছে
+{0} Saham falls in house {1} of the yearly chart	{0} সহম বর্ষফল কুণ্ডলীর {1} নম্বর ভাবে
+lord of {0} Saham, {1}, has an Ithasala with {2}	{0} সহমের অধিপতি {1}-এর {2}-এর সঙ্গে ইত্থশাল আছে
+Muntha falls in house {0} of the yearly chart	মুন্থা বর্ষফল কুণ্ডলীর {0} নম্বর ভাবে
+Third-level period	প্রত্যন্তর দশা
+Yearly chart	বর্ষফল কুণ্ডলী
+no direct link to this event	এই ঘটনার সঙ্গে সরাসরি যোগ নেই
+no extra confirmation for this event	এই ঘটনার জন্য অতিরিক্ত সমর্থন নেই
+{0:%d %b %Y} to {1:%d %b %Y}	{0:%d %b %Y} থেকে {1:%d %b %Y}
+How these are worked out, following the worked examples in P.V.R. Narasimha Rao's textbook: (1) your Vimshottari main, sub and third-level period lords must be linked to the event in the birth chart and in that subject's divisional chart; (2) Jupiter or Saturn must be activating the event's house by transit; (3) the yearly chart of that birthday year is checked for agreement. The textbook also uses other dasa systems that this app does not calculate, and its author notes that such predictions can be wrong. Like the textbook, this section counts dasa years as 360 days, so its period dates differ by some months from the app's main dasha tables.	পি.ভি.আর. নরসিংহ রাও-এর পাঠ্যবইয়ের সমাধান করা উদাহরণ অনুসরণ করে হিসাব: (১) বিংশোত্তরী মহাদশা, অন্তর্দশা ও প্রত্যন্তর দশার অধিপতিদের জন্মকুণ্ডলী ও বিষয়ের বর্গ কুণ্ডলীতে ঘটনার সঙ্গে যুক্ত হতে হবে; (২) বৃহস্পতি বা শনিকে গোচরে ঘটনার ভাব সক্রিয় করতে হবে; (৩) সেই জন্মবর্ষের বর্ষফল কুণ্ডলী মিলছে কি না দেখা হয়। বইটি আরও কিছু দশা পদ্ধতি ব্যবহার করে যা এই অ্যাপ হিসাব করে না, এবং লেখক বলেছেন এমন ভবিষ্যদ্বাণী ভুল হতে পারে। বইয়ের মতো এই অংশে দশার বছর ৩৬০ দিন ধরা হয়েছে, তাই তারিখ অ্যাপের মূল দশা সারণি থেকে কয়েক মাস আলাদা।
+These are periods when the factors agree, not promises. If an event does not apply to you (for example you are already married, or do not plan children), skip it. A birth time that is a few minutes out can move the dates. Lifespan and illness are never predicted.	এগুলি এমন সময় যখন বিভিন্ন সূচক মিলে যায়, প্রতিশ্রুতি নয়। কোনো ঘটনা আপনার ক্ষেত্রে প্রযোজ্য না হলে (যেমন আপনি আগেই বিবাহিত, বা সন্তান পরিকল্পনা নেই) সেটি বাদ দিন। জন্মসময় কয়েক মিনিট এদিক-ওদিক হলে তারিখ সরে যেতে পারে। আয়ু বা অসুস্থতা কখনও বলা হয় না।
+--- Major life events: likely years and the calculation ---	--- জীবনের বড় ঘটনা: সম্ভাব্য বছর ও হিসাব ---
+Major life events: likely years and the calculation	জীবনের বড় ঘটনা: সম্ভাব্য বছর ও হিসাব
+Major life events (years and calculations)	জীবনের বড় ঘটনা (বছর ও হিসাব)
+No period in the next {0} years meets all the conditions. That is not a 'no': it only means this method does not single out a date.	আগামী {0} বছরে কোনো সময় সব শর্ত পূরণ করে না। এর অর্থ 'না' নয়: এই পদ্ধতি কোনো নির্দিষ্ট তারিখ বেছে দিচ্ছে না, এটুকুই।
+Window {0}: {1} ({2}), age {3}. Strength: {4}.	সময়কাল {0}: {1} ({2}), বয়স {3}। জোর: {4}।
+{0}. {1} - {2}	{0}. {1} - {2}
+Event	ঘটনা
+Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no chart can tell you about lottery numbers or accidents. Dates can be off by a couple of weeks if the birth time is a few minutes out. Major life events with years and calculations are in the detailed Full Reading and its PDF.	একে আপনার নিজের প্রচেষ্টার সময় নির্দেশ হিসেবে পড়ুন। জ্যোতিষ যে ঘটনা আগে বলতে পারে তা বৈজ্ঞানিকভাবে প্রমাণিত নয়, এবং কোনো কুণ্ডলী লটারির নম্বর বা দুর্ঘটনার কথা বলতে পারে না। বছর ও হিসাবসহ জীবনের বড় ঘটনা বিস্তারিত সম্পূর্ণ পাঠ ও তার PDF-এ আছে।

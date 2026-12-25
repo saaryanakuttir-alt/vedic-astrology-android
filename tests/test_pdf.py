@@ -114,4 +114,4 @@ def test_choosing_sections_changes_the_report(sample):
     text = "\n".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(only)).pages)
     assert "Your nature" in text and "Remedies for you" in text and "Vimshottari Dasha" not in text and "KP system" not in text
     assert [k for k, _ in pdf_report.available_sections("compact")] == ["nature", "verdicts", "planets", "doshas", "remedies", "readings"]
-    assert len(pdf_report.available_sections("detailed")) == 15
+    assert len(pdf_report.available_sections("detailed")) == 16
