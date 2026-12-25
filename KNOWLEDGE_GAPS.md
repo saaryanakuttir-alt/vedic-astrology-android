@@ -84,3 +84,7 @@ Not a content gap so much as unfinished packaging: there's a "lite" edition now 
 
 Method restated from P.V.R. Narasimha Rao, *Vedic Astrology: An Integrated Approach*, sections 13.4, 16.5 and 25.2-25.5. It is one modern author's teaching, not a BPHS verse check.
 Open: the point values and cut-offs that turn the rules into Main focus / Some focus / Quiet are this app's own choice and have not been tested against real events; Venus, Mars and Mercury transits, argalas, arudhas, Varshaphal and Vimsottari pratyantardasha are not used; Books 1 and 2 (lessons) have not been mined yet.
+
+## Year Ahead additions (2.9.0)
+
+The "What may show up" lines are our own wording, built from the textbook's house significations (section 7.2); they are not predictions of specific events and have not been checked against real outcomes. "Dates to watch" come from pratyantardasha periods, usually weeks to months long, and move with the birth time. The new Bengali wording needs owner review.

@@ -1,0 +1,25 @@
+a bigger role or new responsibility, an interview or review going your way, recognition from seniors	বড় দায়িত্ব বা নতুন ভূমিকা, সাক্ষাৎকার বা মূল্যায়ন আপনার পক্ষে যাওয়া, ঊর্ধ্বতনদের স্বীকৃতি
+changes in duties or team, more work before the reward shows, decisions that take longer	দায়িত্ব বা দলে বদল, ফল আসার আগে বেশি কাজ, সিদ্ধান্তে দেরি
+heavier workload, delayed approvals or promotion talk, friction with a manager	বাড়তি কাজের চাপ, অনুমোদন বা পদোন্নতির কথায় দেরি, ম্যানেজারের সঙ্গে মনোমালিন্য
+a raise or extra income, a pending payment arriving, a good moment to save or clear a bill	বেতন বৃদ্ধি বা বাড়তি আয়, আটকে থাকা পাওনা আসা, সঞ্চয় বা বিল মেটানোর ভালো সময়
+money coming in and going out together, a sizeable purchase, terms to re-check	আয় ও ব্যয় পাশাপাশি, বড় কোনো কেনাকাটা, শর্ত আবার যাচাই করা
+unplanned expenses, late payments, a good time to avoid loans and risky bets	অপ্রত্যাশিত খরচ, পাওনায় দেরি, ঋণ ও ঝুঁকি এড়ানোর সময়
+a move, renovation, buying a vehicle or property paperwork going through, a family gathering	বাসা বদল, সংস্কার, গাড়ি কেনা বা সম্পত্তির কাগজ সম্পন্ন হওয়া, পারিবারিক মিলন
+repairs, discussions about where to live, paperwork that needs a second round	মেরামত, কোথায় থাকবেন তা নিয়ে আলোচনা, কাগজপত্রে দ্বিতীয় দফা
+repair costs, delays with a landlord or property papers, tension at home	মেরামতের খরচ, বাড়িওয়ালা বা সম্পত্তির কাগজে দেরি, ঘরে টানাপোড়েন
+finishing a course or exam well, a certificate, picking up a new skill quickly	কোনো কোর্স বা পরীক্ষা ভালোভাবে শেষ করা, সার্টিফিকেট, দ্রুত নতুন দক্ষতা শেখা
+study alongside other duties, progress that depends on a fixed routine	অন্য কাজের পাশে পড়াশোনা, নিয়মিত রুটিনে অগ্রগতি
+postponed exams or courses, trouble concentrating, needing to revise again	পরীক্ষা বা কোর্স পিছিয়ে যাওয়া, মনোযোগে সমস্যা, আবার পড়ে নিতে হওয়া
+a meaningful meeting or commitment, a joint plan, a business partner coming on board	অর্থবহ পরিচয় বা অঙ্গীকার, যৌথ পরিকল্পনা, ব্যবসায় অংশীদার যুক্ত হওয়া
+serious talks about shared plans, give and take on both sides	যৌথ পরিকল্পনা নিয়ে গুরুতর কথা, দুই পক্ষের দেওয়া-নেওয়া
+misunderstandings, time apart, a partnership that needs clearer terms	ভুল বোঝাবুঝি, দূরত্ব, অংশীদারিতে স্পষ্ট শর্তের দরকার
+a long or foreign trip, a relocation or posting, help from a teacher or mentor	দূর বা বিদেশ ভ্রমণ, স্থানান্তর বা পোস্টিং, শিক্ষক বা পরামর্শদাতার সহায়তা
+travel plans that shift, visa or booking follow-ups	ভ্রমণ পরিকল্পনায় বদল, ভিসা বা বুকিংয়ের খোঁজখবর
+delayed or costly travel, postponed relocation	ভ্রমণে দেরি বা বেশি খরচ, স্থানান্তর পিছিয়ে যাওয়া
+Travel and relocation	ভ্রমণ ও স্থানান্তর
+What may show up:	যা দেখা দিতে পারে:
+{0}: {1}.	{0}: {1}।
+Dates to watch: {0}	নজর রাখার তারিখ: {0}
+Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no chart can tell you about lottery numbers or accidents. Dates can be off by a couple of weeks if the birth time is a few minutes out. Health, lifespan and children are not covered here.	একে আপনার নিজের প্রচেষ্টার সময় নির্দেশ হিসেবে পড়ুন। জ্যোতিষ যে ঘটনা আগে বলতে পারে তা বৈজ্ঞানিকভাবে প্রমাণিত নয়, এবং কোনো কুণ্ডলী লটারির নম্বর বা দুর্ঘটনার কথা বলতে পারে না। জন্মসময় কয়েক মিনিট এদিক-ওদিক হলে তারিখ কয়েক সপ্তাহ সরতে পারে। স্বাস্থ্য, আয়ু ও সন্তান এখানে ধরা হয়নি।
+What may show up	যা দেখা দিতে পারে
+Dates to watch	নজর রাখার তারিখ

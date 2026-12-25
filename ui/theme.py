@@ -61,7 +61,7 @@ PALETTES = {
     "dark": {
         "BG": "#070b17", "BG_TOP": "#111a3c", "SURFACE": "#121a33", "SURFACE_2": "#1c2649",
         "TEXT": "#eef0fa", "ACCENT": "#f6a04d", "ACCENT_100": "#2a2338", "ACCENT_600": "#e08a36",
-        "ACCENT_700": "#f8b56f", "ACCENT_800": "#fbd2a6", "ON_ACCENT": "#1a1206", "SECOND": "#5fd3c6",
+        "ACCENT_700": "#f8b56f", "ACCENT_800": "#fbd2a6", "ON_ACCENT": "#1a1206", "SECOND": "#5fd3c6", "THIRD": "#c4a6ff",
         "NEUTRAL_100": "#151d3a", "NEUTRAL_500": "#6f7899", "NEUTRAL_600": "#949cba", "NEUTRAL_800": "#c6cbe0",
         "DIVIDER_SOLID": "#26305a", "HERO_A": "#e0773a", "HERO_B": "#34237a", "HERO_TEXT": "#ffffff",
         "SHADOW": (0, 0, 0, 0.50), "STARS": True, "GOLD_SOFT": "#f3d9b8",
@@ -71,7 +71,7 @@ PALETTES = {
     "light": {
         "BG": "#f7f3ea", "BG_TOP": "#fcefdc", "SURFACE": "#ffffff", "SURFACE_2": "#f4ede1",
         "TEXT": "#1c2033", "ACCENT": "#c2552a", "ACCENT_100": "#fbe7da", "ACCENT_600": "#a94820",
-        "ACCENT_700": "#a8461f", "ACCENT_800": "#7d3417", "ON_ACCENT": "#ffffff", "SECOND": "#3a4aa8",
+        "ACCENT_700": "#a8461f", "ACCENT_800": "#7d3417", "ON_ACCENT": "#ffffff", "SECOND": "#0f766e", "THIRD": "#6d3fb5",
         "NEUTRAL_100": "#f5f0e6", "NEUTRAL_500": "#a39d90", "NEUTRAL_600": "#6d6878", "NEUTRAL_800": "#3b3a4a",
         "DIVIDER_SOLID": "#e9e1d3", "HERO_A": "#e0773a", "HERO_B": "#7a3b8f", "HERO_TEXT": "#ffffff",
         "SHADOW": (0.35, 0.22, 0.10, 0.10), "STARS": False, "GOLD_SOFT": "#7a5a2e",
@@ -132,6 +132,16 @@ def apply(name, window=True):
     except Exception:            # no window (tests that only import the palette)
         pass
     return name
+
+
+def tone(i):
+    """The i-th of the palette's three colour tones (saffron, teal, violet), cycling - used to tell sections apart."""
+    return (ACCENT, SECOND, THIRD)[i % 3]
+
+
+def tone_text(i):
+    """The same tone as `tone`, in the shade used for heading text."""
+    return (ACCENT_700, SECOND, THIRD)[i % 3]
 
 
 def other(name=None):
@@ -293,7 +303,7 @@ class Divider(Widget):
 class SectionHeader(BoxLayout):
     """A compact in-tab title: a short accent bar and small bold caps."""
 
-    def __init__(self, icon, title, **kwargs):
+    def __init__(self, icon, title, tone_index=0, **kwargs):
         kwargs.setdefault("size_hint_y", None)
         kwargs.setdefault("height", dp(32))
         kwargs.setdefault("padding", (dp(4), dp(6), 0, dp(2)))
@@ -301,12 +311,12 @@ class SectionHeader(BoxLayout):
         super().__init__(orientation="horizontal", **kwargs)
         bar = Widget(size_hint_x=None, width=dp(4))
         with bar.canvas:
-            Color(*ACCENT)
+            Color(*tone(tone_index))
             rr = RoundedRectangle(radius=[dp(2)])
         bar.bind(pos=lambda w, _v: setattr(rr, "pos", (w.x, w.y + dp(4))),
                  size=lambda w, _v: setattr(rr, "size", (w.width, max(0, w.height - dp(8)))))
         self.add_widget(bar)
-        lbl = Label(text=str(title).upper(), color=ACCENT_700, bold=True, font_size="11.5sp", halign="left", valign="middle")
+        lbl = Label(text=str(title).upper(), color=tone_text(tone_index), bold=True, font_size="11.5sp", halign="left", valign="middle")
         lbl.bind(size=lambda inst, sz: setattr(inst, "text_size", sz))
         self.add_widget(lbl)
 
@@ -527,14 +537,14 @@ class LineIcon(Widget):
 class IconChip(Widget):
     """A round tinted chip with a line icon centred in it (Home cards, header buttons)."""
 
-    def __init__(self, icon, size_dp=40, icon_dp=20, fill=None, color=None, **kwargs):
+    def __init__(self, icon, size_dp=40, icon_dp=20, fill=None, color=None, tone_index=0, **kwargs):
         kwargs.setdefault("size_hint", (None, None))
         kwargs.setdefault("size", (dp(size_dp), dp(size_dp)))
         super().__init__(**kwargs)
         with self.canvas.before:
-            self._fill_color = Color(*(fill or ACCENT_TINT))
+            self._fill_color = Color(*(fill or _alpha(tone(tone_index), 0.17)))
             self._disc = Ellipse()
-        self.icon = LineIcon(icon, color=color or ACCENT_700, size_dp=icon_dp)
+        self.icon = LineIcon(icon, color=color or tone_text(tone_index), size_dp=icon_dp)
         self.add_widget(self.icon)
         self.bind(pos=self._sync, size=self._sync)
         self._sync()
@@ -815,14 +825,14 @@ class SegmentedControl(BoxLayout):
 class HomeCard(ButtonBehavior, OutlineBox):
     """One tappable Home menu card: an icon chip, title and one-line description on a filled rounded card."""
 
-    def __init__(self, icon, title, desc, on_press_cb=None, **kwargs):
+    def __init__(self, icon, title, desc, on_press_cb=None, tone_index=0, **kwargs):
         kwargs.setdefault("size_hint_y", None)
         kwargs.setdefault("height", dp(118))
         kwargs.setdefault("padding", (dp(14), dp(14), dp(12), dp(10)))
         kwargs.setdefault("spacing", dp(2))
         super().__init__(orientation="vertical", **kwargs)
         top = BoxLayout(size_hint_y=None, height=dp(38))
-        top.add_widget(IconChip(icon, size_dp=36, icon_dp=19))
+        top.add_widget(IconChip(icon, size_dp=36, icon_dp=19, tone_index=tone_index))
         top.add_widget(Widget())
         self.add_widget(top)
         t = Label(text=title, bold=True, font_size="14sp", halign="left", valign="middle", size_hint_y=None, height=dp(30))

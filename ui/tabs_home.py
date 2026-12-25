@@ -212,13 +212,13 @@ class _SettingsCard(OutlineBox):
 class GroupHeader(ButtonBehavior, OutlineBox):
     """A Home group title that opens and closes its cards: accent bar, title, card count and a chevron."""
 
-    def __init__(self, title, count, expanded, **kwargs):
+    def __init__(self, title, count, expanded, tone_index=0, **kwargs):
         kwargs.setdefault("size_hint_y", None)
         kwargs.setdefault("height", dp(48))
         kwargs.setdefault("padding", (dp(12), dp(6), dp(12), dp(6)))
         kwargs.setdefault("spacing", dp(10))
         super().__init__(orientation="horizontal", **kwargs)
-        self.add_widget(theme.SectionHeader(None, title, size_hint_y=1, height=dp(36)))
+        self.add_widget(theme.SectionHeader(None, title, tone_index=tone_index, size_hint_y=1, height=dp(36)))
         n = Label(text=tr('{0} screens', count), font_size="11.5sp", color=theme.MUTED, size_hint_x=None, width=dp(80),
                   halign="right", valign="middle")
         n.bind(size=lambda inst, sz: setattr(inst, "text_size", sz))
@@ -263,13 +263,13 @@ class HomeScreen(BoxLayout):
         body.add_widget(self._grid(_free(HOME_CORE)))
 
         self._body = body
-        for title, cards in HOME_GROUPS:
+        for number, (title, cards) in enumerate(HOME_GROUPS):
             cards = _free(cards)
             if not cards:                          # this whole group is Premium-only in this edition
                 continue
             expanded = title in self.OPEN_AT_START
-            grid = self._grid(cards)
-            header = GroupHeader(title, len(cards), expanded)
+            grid = self._grid(cards, number)
+            header = GroupHeader(title, len(cards), expanded, tone_index=number)
             header.bind(on_release=lambda h, g=grid: self._toggle(h, g))
             body.add_widget(header)
             if expanded:
@@ -289,11 +289,12 @@ class HomeScreen(BoxLayout):
             header.set_expanded(True)
             theme.stagger([c for c in grid.children[::-1]][:8], step=0.03, start=0.02)
 
-    def _grid(self, items):
+    def _grid(self, items, tone_index=None):
         rows = (len(items) + 1) // 2
         grid = GridLayout(cols=2, spacing=dp(12), size_hint_y=None, height=rows * dp(118) + (rows - 1) * dp(12))
         for key, title, desc, icon, preset in items:
-            card = HomeCard(icon, title, desc, on_press_cb=lambda k=key, p=preset: self.goto(k, preset=p))
+            card = HomeCard(icon, title, desc, on_press_cb=lambda k=key, p=preset: self.goto(k, preset=p),
+                            tone_index=len(grid.children) + (tone_index or 0))
             grid.add_widget(card)
             self._cards.append(card)
         return grid

@@ -810,20 +810,33 @@ class YearAheadTab(_InsightPage):
         detailed = reading_mode.current(self.store) == "detailed"
         month = lambda m: tr('{0:%b}', datetime.date(self.year, m, 1))
         span = lambda w: month(w["start"]) if w["start"] == w["end"] else tr('{0} to {1}', month(w["start"]), month(w["end"]))
-        for theme_row in year_ahead.year_ahead(chart, self.year):
-            self._text(tr('--- {0} ---', theme_row["title"]))
-            self._table(["Months", "Focus", "Support"], [0.34, 0.3, 0.36],
-                        [(span(w), year_ahead.LEVELS[w["level"]], year_ahead.TONES[w["tone"]] if w["level"] else "-")
-                         for w in theme_row["windows"]])
+        from ui.widgets import Callout, FlowTable, ReadingCard
+        for number, theme_row in enumerate(year_ahead.year_ahead(chart, self.year)):
+            card = ReadingCard(tx(theme_row["title"]), tone=number)      # each area in its own tone
+            table = FlowTable(["Months", "Focus", "Support"], [0.34, 0.3, 0.36], font_size="12sp", padding=(0, 0))
+            table.set_rows([(span(w), year_ahead.LEVELS[w["level"]], year_ahead.TONES[w["tone"]] if w["level"] else "-")
+                            for w in theme_row["windows"]])
+            card.add_widget(table)
+            expected = {}                        # months that share the same note are listed together
+            for w in theme_row["windows"]:
+                if w["level"]:
+                    expected.setdefault(w["expect"], []).append(span(w))
+            if expected:
+                card.add_callout(tx("What may show up"), "\n".join(tr('{0}: {1}.', ", ".join(m), e) for e, m in expected.items()))
+            if theme_row["dates"]:
+                day = lambda d: tr('{0:%d %b}', d)
+                card.add_widget(Callout(tx("Dates to watch"), ", ".join(tr('{0} to {1}', day(a), day(b))
+                                        for a, b in theme_row["dates"]), tone=number + 2))
             best = theme_row["best"]
             if not best:
-                self._text(tx("No clearly supported stretch this year: keep up steady work and do not force big moves."))
-                continue
-            self._text(tr('Best stretch to act: {0}.', span(best)))
-            if detailed:
-                self._text(tx("Why: ") + " | ".join(best["why"]))
+                card.add_text(tx("No clearly supported stretch this year: keep up steady work and do not force big moves."))
+            else:
+                card.add_text(tr('Best stretch to act: {0}.', span(best)))
+                if detailed:
+                    card.add_text(tx("Why: ") + " | ".join(best["why"]))
+            self._card(card)
         self._text(tx("Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no "
-                      "chart can tell you about lottery numbers or accidents. Health, lifespan and children are not covered here."))
+                      "chart can tell you about lottery numbers or accidents. Dates can be off by a couple of weeks if the birth time is a few minutes out. Health, lifespan and children are not covered here."))
 
     def _pick(self, year):
         if year != self.year:

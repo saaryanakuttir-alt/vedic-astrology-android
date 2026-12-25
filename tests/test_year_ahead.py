@@ -35,3 +35,10 @@ def test_no_health_death_or_gambling_claims():
     text = " ".join(t for m in (1, 7) for r in year_ahead.month_reading(CHART, datetime.datetime(2027, m, 15)).values()
                     for t in r["why"]).lower()
     assert not any(word in text for word in ("lottery", "death", "disease", "accident", "drown"))
+
+
+def test_expectations_and_dates_stay_inside_the_year():
+    for row in year_ahead.year_ahead(CHART, 2027):
+        assert all(bool(w["expect"]) == bool(w["level"]) for w in row["windows"])
+        assert len(row["dates"]) <= 3
+        assert all(a.year == 2027 and b.year == 2027 and a <= b for a, b in row["dates"])

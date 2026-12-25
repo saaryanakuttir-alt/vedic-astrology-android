@@ -34,7 +34,8 @@ def _border_color():
 
 
 def _header_bg():
-    return theme.SURFACE_2
+    s, t = theme.SURFACE_2, theme.SECOND          # header row washed with the second tone
+    return [a + (b - a) * 0.18 for a, b in zip(s[:3], t[:3])] + [1]
 
 
 def _data_bg():
@@ -107,7 +108,7 @@ class _TableMixin:
                 height=dp(36) if header else dp(28), text_size=(None, None),
                 halign="left", valign="middle", bold=header,
                 font_size=self.font_size,
-                color=theme.ACCENT_700 if header else theme.TEXT,
+                color=theme.SECOND if header else theme.TEXT,
                 shorten=False,
             )
             self._make_cell_background(lbl, _header_bg() if header else _data_bg())
@@ -231,28 +232,41 @@ def _wrap_label(text, font_size="14sp", color=None, bold=False, font_name=None, 
     return lbl
 
 
-def _heading_label(text, size="19sp"):
+def _heading_label(text, size="19sp", color=None):
     font = theme.display_font()
     serif = font != "Roboto"
-    return _wrap_label(text, font_size=size if serif else "16sp", color=theme.ACCENT_700, bold=not serif,
+    return _wrap_label(text, font_size=size if serif else "16sp", color=color or theme.ACCENT_700, bold=not serif,
                        font_name=font, pad=(dp(4), dp(2)), min_h=dp(26))
 
 
 class ReadingCard(theme.OutlineBox):
     """One section of a reading: its heading, then its paragraphs and plain-words callouts."""
 
-    def __init__(self, heading=None, **kwargs):
+    def __init__(self, heading=None, tone=0, **kwargs):
         kwargs.setdefault("size_hint_y", None)
         kwargs.setdefault("padding", (dp(14), dp(12), dp(14), dp(14)))
         kwargs.setdefault("spacing", dp(6))
         super().__init__(orientation="vertical", **kwargs)
         self.bind(minimum_height=self.setter("height"))
         self.has_body = False
+        self.tone = tone
+        # a light wash and a left edge in this card's tone, so neighbouring sections are easy to tell apart
+        r, g, b = theme.tone(tone)[:3]
+        with self.canvas.before:
+            Color(r, g, b, 0.07)
+            wash = RoundedRectangle(radius=[theme.R_CARD])
+            Color(r, g, b, 0.9)
+            edge = RoundedRectangle(radius=[dp(2)])
+
+        def sync(*_):
+            wash.pos, wash.size = self.pos, self.size
+            edge.pos, edge.size = (self.x, self.y + dp(16)), (dp(4), max(0, self.height - dp(32)))
+        self.bind(pos=sync, size=sync)
         if heading:
-            self.add_widget(_heading_label(heading))
+            self.add_widget(_heading_label(heading, color=theme.tone_text(tone)))
             rule = Widget(size_hint_y=None, height=dp(6))
             with rule.canvas:
-                Color(*theme.ACCENT)
+                Color(*theme.tone(tone))
                 bar = RoundedRectangle(radius=[dp(1.5)])
             rule.bind(pos=lambda w, _v: setattr(bar, "pos", (w.x + dp(4), w.y + dp(2))),
                       size=lambda w, _v: setattr(bar, "size", (dp(28), dp(3))))
@@ -273,37 +287,37 @@ class ReadingCard(theme.OutlineBox):
             tail = None if whole else _TAIL_CALLOUT_RE.match(line)
             if whole:
                 flush()
-                self.add_widget(Callout(whole.group(1), whole.group(2)))
+                self.add_widget(Callout(whole.group(1), whole.group(2), tone=self.tone + 1))
             elif tail and tail.group(1).strip():
                 plain.append(tail.group(1).rstrip())
                 flush()
-                self.add_widget(Callout(tail.group(2), tail.group(3)))
+                self.add_widget(Callout(tail.group(2), tail.group(3), tone=self.tone + 1))
             else:
                 plain.append(line)
         flush()
         self.has_body = True
 
     def add_callout(self, kicker, body):
-        self.add_widget(Callout(kicker, body))
+        self.add_widget(Callout(kicker, body, tone=self.tone + 1))
         self.has_body = True
 
 
 class Callout(BoxLayout):
     """A tinted note with an accent edge: the report's "[In simple terms: ...]" lines (any language)."""
 
-    def __init__(self, kicker, body, **kwargs):
+    def __init__(self, kicker, body, tone=1, **kwargs):
         kwargs.setdefault("size_hint_y", None)
         kwargs.setdefault("padding", (dp(14), dp(10), dp(12), dp(10)))
         kwargs.setdefault("spacing", dp(2))
         super().__init__(orientation="vertical", **kwargs)
         self.bind(minimum_height=self.setter("height"))
         with self.canvas.before:
-            Color(*theme.SECOND_TINT)
+            Color(*theme.tone(tone)[:3], 0.14)
             self._bg = RoundedRectangle(radius=[dp(12)])
-            Color(*theme.SECOND)
+            Color(*theme.tone(tone))
             self._edge = RoundedRectangle(radius=[dp(2)])
         self.bind(pos=self._sync, size=self._sync)
-        self.add_widget(_wrap_label(kicker.strip().upper(), font_size="11sp", color=theme.SECOND, bold=True,
+        self.add_widget(_wrap_label(kicker.strip().upper(), font_size="11sp", color=theme.tone_text(tone), bold=True,
                                     pad=(0, 0), min_h=dp(16)))
         for chunk in _split_into_chunks(body):
             self.add_widget(_wrap_label(chunk, font_size="13.5sp", color=theme.INK_SOFT, pad=(0, dp(2))))
@@ -317,7 +331,7 @@ def build_reading(text):
     """Widgets for a report: '=== X ===' -> a title, '--- X ---' -> a card with that heading holding what follows,
     '[Label: ...]' -> a callout. A heading with nothing under it in this text (e.g. just above a table) stays a plain
     heading. Works in any language - it reads the markers, not the words."""
-    blocks, card = [], None
+    blocks, card, n = [], None, 0
     for para in (text or "").split("\n\n"):
         para = para.strip("\n")
         if not para.strip():
@@ -334,12 +348,14 @@ def build_reading(text):
                             pad=(dp(6), dp(6)), min_h=dp(34))
             blocks.append(t)
         elif head:
-            card = ReadingCard(head.group(1))
+            card = ReadingCard(head.group(1), tone=n)
+            n += 1
             blocks.append(card)
         if not rest.strip():
             continue
         if card is None:
-            card = ReadingCard()
+            card = ReadingCard(tone=n)
+            n += 1
             blocks.append(card)
         m = _CALLOUT_RE.match(rest)
         if m and "\n" not in rest.strip():
@@ -352,7 +368,7 @@ def build_reading(text):
             heading = b.children[-1] if b.children else None
             if heading is not None:
                 b.clear_widgets()
-                lbl = _heading_label(heading.text, size="18sp")
+                lbl = _heading_label(heading.text, size="18sp", color=heading.color)
                 lbl.padding = (dp(8), dp(8))
                 out.append(lbl)
             continue

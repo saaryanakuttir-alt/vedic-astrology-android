@@ -600,3 +600,8 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 * Available on Chart Diagram, the medical body map, the Learn lessons and the PDF report. The chosen style is now remembered.
 
 * New **Year Ahead** screen (`engine/year_ahead.py`): month-by-month focus and support for career, money, home, study and marriage, from dasha lords, Jupiter/Saturn transits, Gochara and Sarvashtakvarga, with the reasons shown.
+
+## 2.9.0 - Three colour tones and fuller Year Ahead
+
+* Both themes now mix three tones (saffron, teal, violet) across section cards, Home icons, group headings, notes and tables (`theme.tone`).
+* Year Ahead shows, per area, "What may show up" (everyday possibilities for that level of support) and "Dates to watch" (third-level dasha periods linked to the area), and adds Travel and relocation.
