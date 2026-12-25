@@ -212,7 +212,7 @@ class EntryScreen(BoxLayout):
 
         form.add_widget(Divider())
 
-        self.style_seg = SegmentedControl(["North Indian", "South Indian"], selected=self.store.chart_style,
+        self.style_seg = SegmentedControl(["North Indian", "South Indian", "East Indian"], selected=self.store.chart_style,
                                           on_select=self._on_style_select)
         form.add_widget(self._field("Chart style", self.style_seg, height=dp(70)))
         form.add_widget(_muted("Lahiri ayanamsa · sidereal (Vedic) positions", height=dp(18)))

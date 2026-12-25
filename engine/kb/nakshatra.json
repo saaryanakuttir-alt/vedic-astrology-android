@@ -50,7 +50,24 @@
       "summary": "Swift initiation, healing speed, pioneering energy.",
       "effects": "The zodiac's first nakshatra, and it behaves like one: quick to start, quick to heal, impatient for results. The Ashwini Kumaras are the gods' physicians, so there's a natural gift for fast, practical remedies — fixing what's broken and moving on before it's fully understood. The horse-head symbol fits: forward motion, a burst of energy rather than a sustained one.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Kshipra (swift)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-BHA",
@@ -71,7 +88,24 @@
       "summary": "Bearing a burden through to completion, life-death-rebirth, restraint under moral law.",
       "effects": "Bharani carries the weight Ashwini's burst of energy doesn't have to: seeing a difficult, often transformative process all the way through, under Yama's watch rather than by impulse. Fertility, endurance, and a strong (sometimes severe) internal sense of right and wrong all sit here — creative or generative power that insists on being earned.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Ugra (fierce)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-KRI",
@@ -92,7 +126,24 @@
       "summary": "Cutting through to purify, sharp critical intellect, nurture with an edge.",
       "effects": "Agni's fire both purifies and cuts, and Krittika does both: a sharp, sometimes blunt clarity that separates what's useful from what isn't. Nurturing (the symbol is also linked to the Pleiades, the 'six nurses' who raised the war-god Skanda), but nurturing that doesn't flinch from honest criticism.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mishra (mixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-ROH",
@@ -113,7 +164,24 @@
       "summary": "Growth, fertility, beauty, material abundance.",
       "effects": "Classically the Moon's favorite wife among the 27 nakshatra-consorts, and the association fits: Rohini is about things ripening — beauty, sensual pleasure, land, and material comfort that grows steadily rather than arrives suddenly. A magnetic, aesthetically-inclined nakshatra with a strong pull toward stability once it takes root.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Dhruva (fixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-MRG",
@@ -134,7 +202,24 @@
       "summary": "Searching, gentle curiosity, a quest for something just out of reach.",
       "effects": "The deer-head symbol is literal: always turned slightly further, sensing something not quite in view yet. Mrigashira natives tend toward restless, exploratory curiosity — happiest mid-search, and prone to losing interest once a thing is actually caught. Gentle rather than forceful in how it pursues.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mridu (soft)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-ARD",
@@ -155,7 +240,24 @@
       "summary": "Destructive-then-renewing storm, intense emotional transformation.",
       "effects": "Rudra's domain, and it reads that way: a nakshatra of storms that clear rather than merely destroy. Ardra often correlates with periods of real upheaval — grief, breakdown, sharp change — that, classically, are the necessary weather before genuine renewal. Intense, sometimes turbulent, rarely gentle about it.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Tikshna (sharp)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-PNV",
@@ -163,7 +265,7 @@
       "tradition": "Parashari",
       "index": 7,
       "name": "Punarvasu",
-      "degrees_span": "20°00' Gemini – 03°19' Cancer",
+      "degrees_span": "20°00' Gemini – 03°20' Cancer",
       "ruling_planet": "Jupiter",
       "ruling_planet_sanskrit": "Guru",
       "deity": "Aditi (mother of the gods, goddess of boundlessness)",
@@ -176,7 +278,24 @@
       "summary": "Return and renewal, safety restored after wandering.",
       "effects": "The name literally means 'return of the light' — after Ardra's storm, a homecoming. Aditi's boundless, unconditionally nurturing nature colors this nakshatra with resilience and optimism: whatever was lost or scattered can be gathered again. A restorative, safety-making energy, good at starting over without bitterness.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Chara (movable)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "span end corrected 03°19' -> 03°20' (found by the cross-check)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-PSY",
@@ -197,7 +316,24 @@
       "summary": "Nourishment, spiritual discipline, considered the most auspicious nakshatra.",
       "effects": "Widely held as the single most auspicious nakshatra for undertakings of real consequence, under the guru-planet's own guidance. Pushya nourishes — literally (the udder symbol), and through steady, disciplined care rather than dramatic gesture. A dependable, protective, quietly authoritative energy.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Kshipra (swift)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-ASL",
@@ -218,7 +354,24 @@
       "summary": "Hypnotic penetrating intelligence, entwining intensity, healer or poisoner depending on use.",
       "effects": "Serpent symbolism throughout: a sharp, perceptive, sometimes unsettling intelligence that can coil close and hold on. Ashlesha's gift is the same faculty that can heal (classical medicine's association with serpents/venom-as-remedy) or harm — penetrating insight used well or used to manipulate, with the nakshatra itself agnostic about which.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Tikshna (sharp)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-MAG",
@@ -239,7 +392,24 @@
       "summary": "Ancestral authority, legacy, pride of lineage.",
       "effects": "Magha means 'the mighty one,' and its rulership by the ancestors gives it a strong pull toward legacy — position, inheritance, and a felt duty to those who came before. A regal, lineage-conscious nakshatra: comfortable with authority, and inclined to measure success partly by what it passes on.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Ugra (fierce)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-PPH",
@@ -260,7 +430,24 @@
       "summary": "Rest, pleasure, romance, creative relaxation.",
       "effects": "Under Bhaga's rulership this is a nakshatra of enjoyed reward: romance, creative pleasure, and a genuine talent for rest that isn't idleness so much as recovery. Warm, sociable, drawn toward beauty and comfort — the part of the cycle that gets to enjoy what's been earned.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Ugra (fierce)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-UPH",
@@ -281,7 +468,24 @@
       "summary": "Patronage, generosity, beneficial partnership.",
       "effects": "Where Purva Phalguni enjoys, Uttara Phalguni extends that generosity outward: helpful partnership, fair contracts, and a steady, patron-like kindness. Aryaman is also the deity most associated with marriage in its social/contractual sense — reliability and follow-through in commitments made to others.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Dhruva (fixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-HAS",
@@ -302,7 +506,24 @@
       "summary": "Skillful hands, craftsmanship, practical dexterity.",
       "effects": "The hand symbol says it plainly: Hasta is about making things happen through skilled, practical action, not abstraction. Craftsmanship, manual dexterity, and a talent for 'getting the job done' with whatever's actually available. A grounded, capable, results-oriented energy.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Kshipra (swift)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-CHI",
@@ -323,7 +544,24 @@
       "summary": "Brilliance, aesthetic craftsmanship, weaving something remarkable into form.",
       "effects": "Named for brilliance ('the bright one'), and ruled by the gods' own master-builder — Chitra combines Hasta's practical skill with a strong aesthetic and charismatic sense of design. Good at making something that stands out: striking, well-crafted, and hard to look away from.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mridu (soft)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-SWA",
@@ -344,7 +582,24 @@
       "summary": "Independence, flexibility, self-directed movement.",
       "effects": "Vayu's domain is movement without a fixed path, and Swati carries that: independence, adaptability, and a preference for self-direction over instruction. Flexible rather than rigid — like the young shoot in the symbol, it bends with pressure instead of breaking, and keeps moving on its own terms.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Chara (movable)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-VIS",
@@ -365,7 +620,24 @@
       "summary": "Determined pursuit of goals, a forked path requiring choice.",
       "effects": "The name means 'forked branch,' and the dual rulership (Indra's ambition, Agni's drive) fits a nakshatra defined by determined, sometimes single-minded pursuit of a goal — with a real choice-point along the way about which branch to commit to. Driven, competitive, and effective once the fork is resolved.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mishra (mixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-ANU",
@@ -386,7 +658,24 @@
       "summary": "Devotion, cooperative success through discipline and loyalty.",
       "effects": "Mitra rules alliance itself, and Anuradha reflects it: success that comes through cooperation, loyalty, and disciplined devotion to a shared goal or person rather than solo ambition. Warm and relationship-oriented, with real staying power once committed.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mridu (soft)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-JYE",
@@ -407,7 +696,24 @@
       "summary": "Seniority, protective authority, the burden of being 'eldest'.",
       "effects": "The name means 'the eldest/most senior,' and under Indra's kingly rulership this nakshatra carries real authority — along with the isolation and responsibility that often comes with being the one others lean on. Protective, capable of command, but prone to feeling the weight of that position.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Tikshna (sharp)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-MUL",
@@ -428,7 +734,24 @@
       "summary": "Getting to the root, uprooting to rebuild, investigative depth.",
       "effects": "Mula literally means 'root,' and Nirriti's rulership makes this a nakshatra of getting to the bottom of things — sometimes by tearing down what's built on a false foundation first. Investigative, unafraid of destruction when it's in service of finding what's actually true underneath.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Tikshna (sharp)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-PAS",
@@ -449,7 +772,24 @@
       "summary": "Early, near-invincible strength, purifying conviction.",
       "effects": "The name means 'the early/invincible one,' and Apas's water rulership gives it a purifying, unstoppable-early-momentum quality — conviction that clears obstacles the way water wears down stone. Strong-willed, persuasive, and quick to gain ground once committed to a direction.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Ugra (fierce)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-UAS",
@@ -470,7 +810,24 @@
       "summary": "Lasting, universal victory earned through integrity.",
       "effects": "Where Purva Ashadha is early and forceful, Uttara Ashadha is the victory that lasts — earned slowly, through integrity, and recognized broadly (the universal-gods rulership) rather than won by force alone. Principled, patient, and durable in what it achieves.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Dhruva (fixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-SHR",
@@ -478,7 +835,7 @@
       "tradition": "Parashari",
       "index": 22,
       "name": "Shravana",
-      "degrees_span": "10°00' Capricorn – 23°19' Capricorn",
+      "degrees_span": "10°00' Capricorn – 23°20' Capricorn",
       "ruling_planet": "Moon",
       "ruling_planet_sanskrit": "Chandra",
       "deity": "Vishnu",
@@ -491,7 +848,24 @@
       "summary": "Listening, learning through tradition, connectivity through communication.",
       "effects": "The name means 'hearing,' and the ear symbol is direct: this is a nakshatra of learning by listening — to teachers, to tradition, to what others have to say — and of connecting people through communication. Under Vishnu's preserving rulership, it favors continuity: passing knowledge on rather than inventing from scratch.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Chara (movable)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "span end corrected 23°19' -> 23°20' (found by the cross-check)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-DHA",
@@ -512,7 +886,24 @@
       "summary": "Rhythm, wealth, music, group celebration and status.",
       "effects": "The Vasus rule material abundance, and Dhanishta channels it through rhythm and shared celebration — music, group recognition, and a prosperity that's often public rather than private. Adaptable and socially attuned, with a real talent for timing.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Chara (movable)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-SHT",
@@ -533,7 +924,24 @@
       "summary": "Healing in solitude, hidden mysteries, the secretive physician.",
       "effects": "The name means 'a hundred physicians,' and Varuna's rulership over the unseen deep gives this nakshatra a secretive, investigative healing quality — comfortable working alone, drawn to what's hidden or not yet understood, and skeptical of anything too easily explained.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Chara (movable)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-PBH",
@@ -541,7 +949,7 @@
       "tradition": "Parashari",
       "index": 25,
       "name": "Purva Bhadrapada",
-      "degrees_span": "20°00' Aquarius – 03°19' Pisces",
+      "degrees_span": "20°00' Aquarius – 03°20' Pisces",
       "ruling_planet": "Jupiter",
       "ruling_planet_sanskrit": "Guru",
       "deity": "Aja Ekapada (the one-footed goat/serpent, a fierce form of Rudra)",
@@ -554,7 +962,24 @@
       "summary": "Fiery transformation, intensity that burns away illusion.",
       "effects": "A fierce, intense nakshatra under a fierce, intense deity — spiritual or psychological transformation that comes through burning away what's false rather than gentle unlearning. Passionate, penetrating, sometimes uncomfortable to be near, but genuinely purifying in effect.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Ugra (fierce)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "span end corrected 03°19' -> 03°20' (found by the cross-check)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-UBH",
@@ -575,7 +1000,24 @@
       "summary": "Deep, still wisdom, restrained mystical power, quiet endurance.",
       "effects": "Where Purva Bhadrapada burns, Uttara Bhadrapada settles — deep, restrained, and still, like the serpent coiled at the bottom of the cosmic ocean. Wisdom that comes from patience and depth rather than intensity; quiet endurance more than dramatic transformation.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Dhruva (fixed)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "NK-REV",
@@ -596,7 +1038,24 @@
       "summary": "Safe passage, completion, nourishing guardianship at journey's end.",
       "effects": "The zodiac's final nakshatra, and it plays the part: safe arrival, gentle completion, and a nourishing, protective quality especially toward those still in transit — literally Pushan's own domain. A soft landing after everything Ashwini through Uttara Bhadrapada has moved through.",
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "nature": "Mridu (soft)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "ruling planet",
+          "gana",
+          "degree span",
+          "nature",
+          "pada navamsa signs"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     }
   ]
 }

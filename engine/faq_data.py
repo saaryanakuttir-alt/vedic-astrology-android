@@ -49,13 +49,15 @@ FAQ_CATEGORIES = [
         "icon": "\U0001F4D0",  # 📐
         "title": "Reading Your Chart",
         "items": [
-            ("What's the difference between North Indian and South Indian chart styles?",
-             "Same information, two traditional drawing conventions. North "
+            ("What's the difference between the North, South and East Indian chart styles?",
+             "Same information, three traditional drawing conventions. North "
              "Indian charts keep the Ascendant fixed in a diamond shape and "
              "the signs rotate around it; South Indian charts keep the "
-             "signs fixed in a grid and the planets move between boxes. "
+             "signs fixed in a grid and the planets move between boxes. The "
+             "East Indian (Bengali and Odia) chart also keeps the signs fixed, "
+             "with Aries at the top centre and the signs running anticlockwise. "
              "Pick whichever you're used to reading - the maths behind "
-             "both is identical."),
+             "all three is identical."),
             ("What is a Varga / divisional chart (D9, D10...)?",
              "Traditional Vedic astrology doesn't stop at the main birth "
              "chart (D1) - it re-divides each sign into smaller slices for "

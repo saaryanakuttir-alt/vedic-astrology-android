@@ -61,10 +61,9 @@ LESSONS = [
     ]},
     {"id": "picture", "title": "Reading the chart picture", "try": "picture", "sections": [
         ["Two ways to draw one chart", "A birth chart is drawn as a square picture with twelve boxes, one for each house. "
-         "Two styles are common, and this app can draw both: the North Indian chart (a diamond pattern) and the South "
-         "Indian chart (a ring of squares). They hold exactly the same information. Bengal also uses an East Indian style, "
-         "which this app does not draw; like the South Indian one, it keeps the signs in fixed boxes. "
-         "You can switch style on the Chart Diagram screen."],
+         "Three styles are common, and this app can draw all of them: the North Indian chart (a diamond pattern), the "
+         "South Indian chart (a ring of squares) and the East Indian chart used in Bengal and Odisha. They hold exactly "
+         "the same information. You can switch style on the Chart Diagram screen."],
         ["North Indian: the houses stay in place", "In the North Indian chart the boxes are the houses, and they never "
          "move. The diamond at the top centre is always the 1st house (the Lagna). From there the houses run "
          "anticlockwise: the 2nd is the triangle to its upper left, the 3rd the triangle below that, the 4th the diamond "
@@ -629,8 +628,8 @@ PICTURE_GUIDE = [
      "text": "A birth chart is drawn as a square with twelve boxes. Each box is one house, and each house holds one "
              "sign; the planets are written into the box of the sign they were in at birth. The picture is only a map: "
              "once you can find the houses, the signs and the planets on it, everything else in the app (lords, aspects, "
-             "yogas, dashas) can be checked by eye. Two styles are common in India and this app draws both: the North "
-             "Indian chart and the South Indian chart. They hold exactly the same information, arranged differently."},
+             "yogas, dashas) can be checked by eye. Three styles are common in India and this app draws all of them: the "
+             "North Indian, South Indian and East Indian charts. They hold the same information, arranged differently."},
     {"id": "north", "heading": "The North Indian chart: the houses stay in place", "diagram": "north_template",
      "text": "The North Indian chart is a square crossed by its two diagonals, with a diamond drawn inside by joining "
              "the middles of the four sides. That makes four diamonds and eight triangles: twelve boxes. The boxes are "
@@ -686,16 +685,18 @@ PICTURE_GUIDE = [
      "text": "The picture shows signs, houses and planets only. Degrees, nakshatras, retrograde and combust planets, and "
              "strength are not drawn on it; read them on the Kundli Details, Planet by Planet and Planet Strength "
              "screens. Some printed charts add an R or brackets for a retrograde planet; this app keeps the picture "
-             "clean and lists those facts separately."},
+             "clean and lists those facts separately. The East Indian birth chart is the exception: it shows degrees and "
+             "underlines retrograde planets."},
     {"id": "vargas", "heading": "Divisional charts look the same", "example": "navamsa",
      "text": "The Navamsa (D9), the Dashamsa (D10) and the other divisional charts are drawn exactly the same way, each "
              "with its own rising sign. Read them with the same steps: find the Lagna, read the sign numbers or names, "
              "count the houses from it. Choose a divisional chart on the Chart Diagram screen."},
-    {"id": "east", "heading": "The East Indian chart",
+    {"id": "east", "heading": "The East Indian chart", "diagram": "east_template",
      "text": "In Bengal an East Indian style (also called the Bengali chart) is used. Like the South Indian chart it keeps "
              "the signs in fixed boxes, but Aries sits in the top centre box and the signs run anticlockwise. The rising "
-             "sign is marked in its box. This app does not draw the East Indian style, but the reading is the same: "
-             "find the marked box and count the houses from it in the direction the signs run."},
+             "sign is marked ASC in its box. To find any house, start at that box as the 1st and count the boxes "
+             "anticlockwise. On your birth chart this app also writes each planet's degree under its name and "
+             "underlines retrograde planets."},
     {"id": "mistakes", "heading": "Common mistakes",
      "text": "Reading a North Indian sign number as a house number. Counting in the wrong direction: North Indian houses "
              "run anticlockwise, South Indian signs run clockwise. Forgetting to count the starting box as 1, which puts "

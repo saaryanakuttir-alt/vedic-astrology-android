@@ -1,6 +1,6 @@
 """
-tabs_chart.py — the Chart Diagram tab: North Indian (diamond) or South
-Indian (4x4 grid) chart, any of the 12 vargas, for whichever profile is
+tabs_chart.py — the Chart Diagram tab: North Indian (diamond), South
+Indian (4x4 grid) or East Indian (3x3 with split corners) chart, any of the 12 vargas, for whichever profile is
 currently selected. All the actual layout math is chart_geometry.py (pure,
 already unit-tested, GUI-independent) — this file just draws it with Kivy
 graphics instructions instead of gui_app.py's tkinter Canvas calls.
@@ -9,6 +9,8 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.widget import Widget
+import os
+
 from kivy.uix.label import Label
 from kivy.core.text import Label as CoreLabel
 from kivy.graphics import Color, Line, Quad, Rectangle, Triangle
@@ -23,6 +25,18 @@ from ui.reading_mode import ReadingModeBar
 from ui.widgets import CaptionLabel, FlowText, LongText
 from ui.theme import ThemedSpinner as Spinner
 from i18n import tr, tx  # noqa: E402 - translation helpers (engine/i18n.py)
+
+CHART_STYLES = ["North Indian", "South Indian", "East Indian"]
+
+# One-letter font (only U+0950, cut from Noto Sans Devanagari, SIL OFL) for the East Indian centre box.
+OM_FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts", "OmSymbol.ttf")
+
+
+def _east_colors():
+    """(planet, ascendant) colours: the traditional red and violet, lightened on the dark theme."""
+    dark = sum(theme.SURFACE[:3]) < 1.5
+    return ((1.0, 0.45, 0.42, 1), (0.74, 0.62, 1.0, 1)) if dark else ((0.74, 0.10, 0.10, 1), (0.40, 0.18, 0.72, 1))
+
 
 VARGA_CHOICES = [
     ("Rasi (D1)", "D1"), ("Hora (D2)", "D2"), ("Drekkana (D3)", "D3"),
@@ -43,7 +57,7 @@ def _abbr_sign(sign_name):
 
 
 class ChartCanvas(Widget):
-    """Draws one chart (North or South Indian) using ONLY canvas instructions:
+    """Draws one chart (North, South or East Indian) using ONLY canvas instructions:
     lines, fills and text textures inside a single canvas that is cleared and
     rebuilt on every redraw.
 
@@ -131,6 +145,8 @@ class ChartCanvas(Widget):
             Color(*theme.ACCENT)
             if self.style == "North Indian":
                 self._draw_north_indian(ox, oy, size)
+            elif self.style == "East Indian":
+                self._draw_east_indian(ox, oy, size)
             else:
                 self._draw_south_indian(ox, oy, size)
 
@@ -160,6 +176,47 @@ class ChartCanvas(Widget):
             block = self._planet_block(house_planets[house_num], "ASC" if house_num == 1 else None)
             self._text_at(block, *to_canvas(centroid), 12.5, True, theme.TEXT)
 
+    def _east_frame(self, ox, oy, size):
+        Color(*theme.ACCENT)
+        for (x1, y1), (x2, y2) in cg.EAST_INDIAN_FRAME_LINES:
+            Line(points=[ox + x1 * size, oy + (1 - y1) * size, ox + x2 * size, oy + (1 - y2) * size], width=1.2)
+
+    def _east_centre(self, ox, oy, size, caption):
+        cx, cy = ox + size / 2, oy + size / 2
+        label = CoreLabel(text="\u0950", font_name=OM_FONT, font_size=size * 0.13)
+        label.refresh()
+        tex = label.texture
+        Color(*_east_colors()[0])
+        Rectangle(texture=tex, size=tex.size, pos=(cx - tex.width / 2, cy - tex.height / 2))
+        self._text_at(caption, cx, cy - size / 6 + dp(11), 10.5, False, theme.NEUTRAL_600)
+
+    def _draw_item(self, name, degree, retro, cx, cy, scale, color):
+        """One East Indian label: the short name (underlined when retrograde) with its degree below."""
+        t_name = self._texture(name, 13 * scale, True)
+        if degree:
+            self._text_at(name, cx, cy + sp(5.5) * scale, 13 * scale, True, color)
+            self._text_at(degree, cx, cy - sp(8) * scale, 9 * scale, False, theme.TEXT)
+            under = cy + sp(5.5) * scale - t_name.height / 2 + 1
+        else:
+            self._text_at(name, cx, cy, 13 * scale, True, color)
+            under = cy - t_name.height / 2 + 1
+        if retro:
+            Color(*color)
+            Line(points=[cx - t_name.width / 2, under, cx + t_name.width / 2, under], width=1)
+
+    def _draw_east_indian(self, ox, oy, size):
+        self._east_frame(ox, oy, size)
+        items = cg.build_sign_item_map(self.chart, self.varga_key)
+        planet_color, asc_color = _east_colors()
+        box_w = sp(34) / size
+        box_h = sp(29 if self.varga_key == "D1" else 19) / size
+        for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+            scale, centres = cg.pack_boxes(polygon, len(items[sign]), box_w, box_h)
+            for (name, degree, retro), (x, y) in zip(items[sign], centres):
+                self._draw_item(name, degree, retro, ox + x * size, oy + (1 - y) * size, scale,
+                                asc_color if name == "ASC" else planet_color)
+        self._east_centre(ox, oy, size, self.varga_key)
+
     def _draw_south_indian(self, ox, oy, size):
         cell = size / 4.0
         sign_planets = cg.build_sign_planet_map(self.chart, self.varga_key)
@@ -186,7 +243,7 @@ class ChartCanvas(Widget):
 
 
 class BodyMapCanvas(ChartCanvas):
-    """The Medical Astrology chart: the same North/South Indian D1 diagram, but
+    """The Medical Astrology chart: the same North/South/East Indian D1 diagram, but
     every house also shows the body area it stands for (1 head ... 12 feet, the
     Kalapurusha map applied to THIS person's Ascendant), and houses holding a
     planet that classical texts link with strain (Sun, Mars, Saturn, Rahu, Ketu)
@@ -237,6 +294,35 @@ class BodyMapCanvas(ChartCanvas):
             cx, cy = to_canvas(cg.polygon_centroid(house_def["polygon"]))
             self._cell_text(house_num, house_planets[house_num], cx, cy, house_num == 1)
 
+    def _draw_east_indian(self, ox, oy, size):
+        sign_planets = cg.build_sign_planet_map(self.chart, "D1")
+        asc_sign = cg.ascendant_sign_for_varga(self.chart, "D1")
+        asc_idx = SIGNS.index(asc_sign)
+
+        def to_canvas(pt):
+            return ox + pt[0] * size, oy + (1 - pt[1]) * size
+
+        for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+            if self._has_strain(sign_planets[sign]):
+                Color(*self._tint())
+                pts = [c for v in polygon for c in to_canvas(v)]
+                (Quad if len(polygon) == 4 else Triangle)(points=pts)
+        self._east_frame(ox, oy, size)
+        for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+            house = (SIGNS.index(sign) - asc_idx) % 12 + 1
+            names = (["ASC"] if sign == asc_sign else []) + sign_planets[sign]
+            # one block for the body area plus the planets, shrunk until it sits inside the triangle
+            lines = 1 + (len(names) + 1) // 2
+            scale, centres = cg.pack_boxes(polygon, 1, sp(52) / size, sp(14 * lines) / size)
+            x, y = to_canvas(centres[0])
+            label = tr('{0} {1}', house, self.body_short.get(house, '')).strip()
+            color = theme.ACCENT_800 if self._has_strain(names) else theme.TEXT
+            top = y + sp(14 * lines) * scale / 2
+            self._text_at(label, x, top - sp(7) * scale, 9.5 * scale, False, theme.NEUTRAL_600)
+            for n in range(0, len(names), 2):
+                self._text_at(" ".join(names[n:n + 2]), x, top - sp(14) * scale * (n // 2 + 1.5), 12 * scale, True, color)
+        self._east_centre(ox, oy, size, "D1")
+
     def _draw_south_indian(self, ox, oy, size):
         cell = size / 4.0
         sign_planets = cg.build_sign_planet_map(self.chart, "D1")
@@ -261,7 +347,7 @@ class BodyMapCanvas(ChartCanvas):
 
 class TeachingChartCanvas(ChartCanvas):
     """An empty teaching chart for Learn Astrology: the North Indian frame with the HOUSE number in each box (the
-    1st house shaded), or the South Indian grid with each fixed box's sign and sign number. No chart needed."""
+    1st house shaded), or the South or East Indian frame with each fixed box's sign and sign number. No chart needed."""
 
     def __init__(self, style="North Indian", **kwargs):
         super().__init__(**kwargs)
@@ -279,6 +365,8 @@ class TeachingChartCanvas(ChartCanvas):
             Rectangle(pos=(ox, oy), size=(size, size))
             if self.style == "North Indian":
                 self._template_north(ox, oy, size)
+            elif self.style == "East Indian":
+                self._template_east(ox, oy, size)
             else:
                 self._template_south(ox, oy, size)
 
@@ -298,6 +386,15 @@ class TeachingChartCanvas(ChartCanvas):
             self._text_at(label, cx, cy, 12.5 if house_num in (1, 4, 7, 10) else 13.5, True, theme.TEXT)
             if house_num == 1:
                 self._text_at(tx("Lagna"), cx, cy - dp(18), 10.5, False, theme.ACCENT_700)
+
+    def _template_east(self, ox, oy, size):
+        self._east_frame(ox, oy, size)
+        for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+            scale, centres = cg.pack_boxes(polygon, 1, sp(62) / size, sp(30) / size)
+            x, y = ox + centres[0][0] * size, oy + (1 - centres[0][1]) * size
+            self._text_at(tx(sign), x, y + sp(7) * scale, 10 * scale, True, theme.TEXT)
+            self._text_at(str(_sign_number(sign)), x, y - sp(8) * scale, 10 * scale, False, theme.NEUTRAL_600)
+        self._text_at(tx("Signs run anticlockwise"), ox + size / 2, oy + size / 2, 10, False, theme.NEUTRAL_600)
 
     def _template_south(self, ox, oy, size):
         cell = size / 4.0
@@ -321,7 +418,7 @@ class ChartTab(BoxLayout):
 
         controls = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(56), spacing=dp(8),
                              padding=(dp(12), dp(4), dp(12), dp(6)))
-        self.style_spinner = Spinner(text="North Indian", values=["North Indian", "South Indian"])
+        self.style_spinner = Spinner(text="North Indian", values=CHART_STYLES)
         self.style_spinner.bind(text=self._on_control_change)
         self.varga_spinner = Spinner(text=VARGA_CHOICES[0][0], values=[lbl for lbl, _ in VARGA_CHOICES])
         self.varga_spinner.bind(text=self._on_control_change)

@@ -532,6 +532,28 @@ New screen **Learn Astrology** (Home card under People & Help; included in the l
 Teaching only: it reads the same chart data as the other screens and makes no new predictions. Bengali translations
 for all of it. Tests: `tests/test_learn.py`; desktop smoke opens a lesson, the walk-through and a glossary search.
 
+## 2.7.0 - ChatGPT knowledge base merged: 67 yogas
+The ChatGPT knowledge-base export (`D:\ChatGPT_Codex\Puzzle\parashari_knowledge_base`, 534 records, all self-marked
+unverified, 338 with no effects text) was checked against the live KB and merged with `tools/merge_chatgpt_kb.py`.
+The live, owner-reviewed effects text is never replaced.
+- **Yogas: 24 -> 67.** New `engine/yogas_more.py` detects YOGA-25..67: Sunapha, Anapha, Durudhara (Moon); Vesi, Vasi,
+  Ubhayachari (Sun); Budha-Aditya; Dharma-Karmadhipati; Maha, Khala and Dainya Parivartana; and the 32 BPHS Nabhasa
+  yogas (Rajju, Musala, Nala; Mala, Sarpa; 20 Akriti shapes; 7 Sankhya, reported only when no other Nabhasa yoga
+  forms). Formation rules come from the export, checked against BPHS; the effects are new plain-language paraphrases
+  (the export left most blank). The 43 new entries are `verified: false` until reviewed. Every yoga now has
+  `nature` (supportive / mixed / challenging), used by Learn's "Your chart" yoga step.
+- **Cross-check trail.** Every planet-in-house, planet-in-sign, house-lord, dasha, nakshatra and yoga record has a
+  `cross_check` block (what was compared, result, the export's confidence and cited texts). All structural facts agreed:
+  dignities, sign lords, 144 relative-house numbers, dasha years, 27 nakshatra lords / ganas / pada navamsas, 42
+  antardasha natural relationships.
+- **Fixes and additions found by the check:** three nakshatra span typos (Punarvasu, Shravana and Purva Bhadrapada
+  ended at 03°19'/23°19', now 03°20'/23°20'); `planet_in_sign.sign_lord_relationship` (friend / neutral / enemy / own,
+  BPHS natural friendship with the sign lord); `nakshatra.nature` (Dhruva, Chara, Ugra, Mishra, Kshipra, Mridu,
+  Tikshna).
+- Bengali: the new yoga names and texts show in English until they go through the i18n workflow
+  (`tools/extract_kb.py` picks them up).
+- Tests: `tests/test_chatgpt_merge.py` (15 tests, 21 cases).
+
 ## 2.6.2 - A full profile for each planet
 Meet the nine planets now gives each planet: its picture, how the Puranas picture it, its story in more depth (Hanuman
 and Surya, Chandra's soma, Mangala's birth, Budha and the Lunar dynasty, Kacha and Brihaspati, Shukra and Vamana,
@@ -571,3 +593,10 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
   the number of screens and open with a tap. Home is about half as long.
 - Bottom bar (full): Chart, Predictions, Learn, Library (was Chart, Dasha, Yogas, Library; Dasha and Yogas stay on Home
   under Start here). Lite: Chart, Kundli, Learn, Library.
+
+## 2.8.0 - East Indian chart
+
+* Third chart style, **East Indian** (Bengali/Odia): signs are fixed, Aries top centre, running anticlockwise. Retrograde planets are underlined; degrees are shown on the Rasi (D1) chart.
+* Available on Chart Diagram, the medical body map, the Learn lessons and the PDF report. The chosen style is now remembered.
+
+* New **Year Ahead** screen (`engine/year_ahead.py`): month-by-month focus and support for career, money, home, study and marriage, from dasha lords, Jupiter/Saturn transits, Gochara and Sarvashtakvarga, with the reasons shown.

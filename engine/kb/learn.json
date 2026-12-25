@@ -163,7 +163,7 @@
       "sections": [
         [
           "Two ways to draw one chart",
-          "A birth chart is drawn as a square picture with twelve boxes, one for each house. Two styles are common, and this app can draw both: the North Indian chart (a diamond pattern) and the South Indian chart (a ring of squares). They hold exactly the same information. Bengal also uses an East Indian style, which this app does not draw; like the South Indian one, it keeps the signs in fixed boxes. You can switch style on the Chart Diagram screen."
+          "A birth chart is drawn as a square picture with twelve boxes, one for each house. Three styles are common, and this app can draw all of them: the North Indian chart (a diamond pattern), the South Indian chart (a ring of squares) and the East Indian chart used in Bengal and Odisha. They hold exactly the same information. You can switch style on the Chart Diagram screen."
         ],
         [
           "North Indian: the houses stay in place",
@@ -836,7 +836,7 @@
     {
       "id": "what",
       "heading": "What the picture is",
-      "text": "A birth chart is drawn as a square with twelve boxes. Each box is one house, and each house holds one sign; the planets are written into the box of the sign they were in at birth. The picture is only a map: once you can find the houses, the signs and the planets on it, everything else in the app (lords, aspects, yogas, dashas) can be checked by eye. Two styles are common in India and this app draws both: the North Indian chart and the South Indian chart. They hold exactly the same information, arranged differently."
+      "text": "A birth chart is drawn as a square with twelve boxes. Each box is one house, and each house holds one sign; the planets are written into the box of the sign they were in at birth. The picture is only a map: once you can find the houses, the signs and the planets on it, everything else in the app (lords, aspects, yogas, dashas) can be checked by eye. Three styles are common in India and this app draws all of them: the North Indian, South Indian and East Indian charts. They hold the same information, arranged differently."
     },
     {
       "id": "north",
@@ -894,7 +894,7 @@
     {
       "id": "missing",
       "heading": "What the picture does not show",
-      "text": "The picture shows signs, houses and planets only. Degrees, nakshatras, retrograde and combust planets, and strength are not drawn on it; read them on the Kundli Details, Planet by Planet and Planet Strength screens. Some printed charts add an R or brackets for a retrograde planet; this app keeps the picture clean and lists those facts separately."
+      "text": "The picture shows signs, houses and planets only. Degrees, nakshatras, retrograde and combust planets, and strength are not drawn on it; read them on the Kundli Details, Planet by Planet and Planet Strength screens. Some printed charts add an R or brackets for a retrograde planet; this app keeps the picture clean and lists those facts separately. The East Indian birth chart is the exception: it shows degrees and underlines retrograde planets."
     },
     {
       "id": "vargas",
@@ -905,7 +905,8 @@
     {
       "id": "east",
       "heading": "The East Indian chart",
-      "text": "In Bengal an East Indian style (also called the Bengali chart) is used. Like the South Indian chart it keeps the signs in fixed boxes, but Aries sits in the top centre box and the signs run anticlockwise. The rising sign is marked in its box. This app does not draw the East Indian style, but the reading is the same: find the marked box and count the houses from it in the direction the signs run."
+      "diagram": "east_template",
+      "text": "In Bengal an East Indian style (also called the Bengali chart) is used. Like the South Indian chart it keeps the signs in fixed boxes, but Aries sits in the top centre box and the signs run anticlockwise. The rising sign is marked ASC in its box. To find any house, start at that box as the 1st and count the boxes anticlockwise. On your birth chart this app also writes each planet's degree under its name and underlines retrograde planets."
     },
     {
       "id": "mistakes",

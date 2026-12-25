@@ -298,7 +298,7 @@ class FullReadingTab(_BaseReportTab):
             for y in present:
                 lines.append(tr('\n{0} {1}: {2}', y['id'], y['name'], y['details']))
         else:
-            lines.append(tx("\n(none of the 24 checked yogas are formed in this chart)"))
+            lines.append(tx("\n(none of the checked yogas are formed in this chart)"))
 
         running = r["dasha"]["running_at_birth"]
         lines.append(tr('\n\n--- Dasha running at birth: {0} Mahadasha / {1} Antardasha ---', running['mahadasha_lord'], running['antardasha_lord']))

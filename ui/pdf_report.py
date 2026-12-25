@@ -45,7 +45,7 @@ def document_text(reading, planet_glosses=True):
     for y in present:
         parts.append(f"{y['name']}: {y['details']}")
     if not present:
-        parts.append("None of the 24 classical yogas checked are formed in this chart.")
+        parts.append("None of the classical yogas checked are formed in this chart.")
 
     running = r["dasha"]["running_at_birth"]
     parts.append(f"--- Planetary period running at birth: {running['mahadasha_lord']} / {running['antardasha_lord']} ---")
@@ -150,6 +150,9 @@ def _draw_chart_at(pdf, chart, style, varga, x0, ytop, size, body=None):
     sy = ytop - size
     fs = 8 if size >= 220 else 6.8
     asc = cg.ascendant_sign_for_varga(chart, varga)
+    if style == "East Indian":
+        _draw_east_at(pdf, chart, varga, x0, ytop, size, fs, body)
+        return
     if style == "South Indian":
         cell = size / 4.0
         sign_planets = cg.build_sign_planet_map(chart, varga)
@@ -199,6 +202,49 @@ def _draw_chart_at(pdf, chart, style, varga, x0, ytop, size, body=None):
         for n, line in enumerate(lines):
             pdf.text(cx - text_width(line, fs, True) / 2, cy + (len(lines) - 1) * (fs + 2) / 2 - n * (fs + 2) - 3, line,
                      size=fs, bold=True)
+
+
+def _draw_east_at(pdf, chart, varga, x0, ytop, size, fs, body=None):
+    """East Indian chart; the birth chart also prints degrees, and retrograde planets are underlined."""
+    def pt(p):
+        return x0 + p[0] * size, ytop - p[1] * size
+
+    asc = cg.ascendant_sign_for_varga(chart, varga)
+    sign_planets = cg.build_sign_planet_map(chart, varga)
+    items = cg.build_sign_item_map(chart, varga)
+    if body:
+        for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+            if any(n in STRAIN for n in sign_planets[sign]):
+                pdf.polygon([pt(v) for v in polygon], TINT)
+    for a, b in cg.EAST_INDIAN_FRAME_LINES:
+        (ax, ay), (bx, by) = pt(a), pt(b)
+        pdf.line(ax, ay, bx, by, width=0.8, color=GOLD)
+    for sign, polygon in cg.EAST_INDIAN_CELLS.items():
+        if body:
+            house = (SIGNS.index(sign) - SIGNS.index(asc)) % 12 + 1
+            names = (["ASC"] if sign == asc else []) + sign_planets[sign]
+            rows = [f"{house} {body.get(house, '')}".strip()] + _pairs(names)
+            scale, centres = cg.pack_boxes(polygon, 1, 40.0 / size, len(rows) * (fs + 2) / size)
+            cx, cy = pt(centres[0])
+            top = cy + len(rows) * (fs + 2) * scale / 2
+            for n, row in enumerate(rows):
+                f, bold = ((fs - 1.5) * scale, False) if n == 0 else (fs * scale, True)
+                pdf.text(cx - text_width(row, f, bold) / 2, top - (n + 0.8) * (fs + 2) * scale, row,
+                         size=f, color=MUTED if n == 0 else (0, 0, 0), bold=bold)
+            continue
+        scale, centres = cg.pack_boxes(polygon, len(items[sign]), (fs * 3.1) / size,
+                                       (fs * (2.2 if varga == "D1" else 1.4)) / size)
+        for (name, degree, retro), centre in zip(items[sign], centres):
+            cx, cy = pt(centre)
+            f = fs * scale
+            base = cy if degree else cy - f * 0.35
+            w = text_width(name, f, True)
+            pdf.text(cx - w / 2, base, name, size=f, bold=True)
+            if retro:
+                pdf.line(cx - w / 2, base - 1.2, cx + w / 2, base - 1.2, width=0.5)
+            if degree:
+                d = f * 0.72
+                pdf.text(cx - text_width(degree, d) / 2, cy - d * 1.2, degree, size=d, color=MUTED)
 
 
 def _draw_chart(doc, chart, style, size=250, varga="D1", body=None):

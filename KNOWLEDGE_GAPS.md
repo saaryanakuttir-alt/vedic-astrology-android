@@ -44,10 +44,25 @@ conservative starting values, not a progression plan; no audio guidance (Yoga Ni
 Lessons and glossary restate standard Parashari basics (BPHS; aspects, exaltations and dasha years as used in the engine).
 The walk-through only re-reads facts the engine already computes. Choices to note: the nodes are taught with the 7th
 aspect only (as the engine counts them, with a note that some give 5th/9th); the walk-through looks at the 1st, 4th, 7th
-and 10th lords only. Still open: no owner review of lesson wording or the Bengali yet. The chart picture guide describes the Bengali (East Indian) chart (Aries top centre, signs anticlockwise) but the app does not draw it; the Odia chart is not covered.
+and 10th lords only. Still open: no owner review of lesson wording or the Bengali yet. Since 2.8.0 the app draws the East Indian (Bengali/Odia) chart as well as North and South Indian. Its layout was checked against one printed East Indian chart supplied by the owner; regional variations are not covered.
 
 ## Conventions that differ from AstroSage (not errors, but worth knowing)
 Rahu/Ketu aspect only the 7th here (AstroSage: 5th, 7th, 9th). Moon-Mars natural friendship: neutral here, friendly there. Vimshottari dates use 365.25-day years (AstroSage dates differ by 3-4 days). Paya is not computed. Gochara: Rahu's favourable transit houses now follow kb/gochara_vedha.json (3rd, 6th, 11th from the Moon); the older code also counted the 10th. Vedha is applied, with the fast Moon ignored as an obstructer in the monthly outlook. The Moon in D7 differs (D7 is not shown in this app).
+
+## Yogas added from the ChatGPT KB (v2.7.0) - `engine/yogas_more.py`
+YOGA-25..67 (Chandra, Surya, Budha-Aditya, Dharma-Karmadhipati, the three Parivartana classes, 32 Nabhasa yogas) are
+`verified: false`. Formation rules follow the export and BPHS; the effects are new paraphrases. Choices still open for
+the owner: (1) Akriti and the 7-house yogas use the **strict reading** (exactly those houses occupied, each at least
+once); some editions only ask that the planets fall within the span. (2) Mala / Sarpa ignore the Moon and require no
+opposite-nature planet in any kendra (a limited reading). (3) Sankhya yogas are dropped whenever any other Nabhasa yoga
+forms; BPHS's exact precedence between Ashraya and Akriti is not applied. (4) Vajra and Yava are kept but can hardly ever
+form (Mercury is never 90 degrees from the Sun). (5) Budha-Aditya fires whenever the Sun and Mercury share a sign
+(most charts) and only notes combustion. (6) Kemadruma (YOGA-09) counts the Sun as a neighbour of the Moon while
+Sunapha/Anapha/Durudhara do not, so a chart can have neither. (7) Formation variants the export recorded for the
+original 24 are in each entry's `cross_check` (Adhi: all three benefics within the 6th-8th vs each house holding one;
+Kendra-Trikona: mutual vs one-way aspect; Gajakesari: kendra from lagna too). The new yoga names and texts are not
+in Bengali yet. The export's own text for planet-in-house, house lords, antardashas and nakshatras was not used (mostly
+blank or hedged); nothing in it contradicted the live KB.
 
 ## Remedies - `engine/remedy_plan.py`
 Built on the remedy knowledge base already in the app plus these rules: a planet is considered only when it is weak/troubled AND active now (running Mahadasha/Antardasha, or Saturn during Sade Sati/Dhaiya); a gemstone only for a planet that rules a trine house and no difficult house. Originally missing: **gemstone weight and metal rules by planet and by person**, the **classical list of functional benefics and malefics per ascendant**, and **transit-based** (Gochara) triggers. The last two were added in Nov 2026 (see below).
@@ -64,3 +79,8 @@ Bengali is complete on screen (interface, knowledge base, composed text). Not ye
 
 ## Compact (free) edition - `engine/edition.py` (v2.1.0)
 Not a content gap so much as unfinished packaging: there's a "lite" edition now (see README_ANDROID.md's 2.1.0 section) but no Premium edition to sell yet - `EDITION` only distinguishes "full" and "lite". Still open: which price/store listing Premium becomes (a paid upgrade of the same lite app vs. a separate purchase - affects whether "full" stays a third build or lite gains an in-app unlock), a distinct app icon for Compact (currently shares `icon.png` with the full app), and whether the free edition should tease the locked features (Home's subtitle mentions them in text only; no lock icons on cards) to drive Premium conversions.
+
+## Year Ahead (2.8.0)
+
+Method restated from P.V.R. Narasimha Rao, *Vedic Astrology: An Integrated Approach*, sections 13.4, 16.5 and 25.2-25.5. It is one modern author's teaching, not a BPHS verse check.
+Open: the point values and cut-offs that turn the rules into Main focus / Some focus / Quiet are this app's own choice and have not been tested against real events; Venus, Mars and Mercury transits, argalas, arudhas, Varshaphal and Vimsottari pratyantardasha are not used; Books 1 and 2 (lessons) have not been mined yet.

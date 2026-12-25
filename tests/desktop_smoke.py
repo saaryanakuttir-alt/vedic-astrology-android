@@ -81,7 +81,7 @@ check(app.header.title_label.text == "Home", "header title is Home")
 print("== Home cards navigate")
 home = app._screens["home"]
 cards = list(home._cards)                       # every card, in order (closed groups are not in the widget tree)
-check(len(cards) == 35, f"35 home cards (got {len(cards)})")
+check(len(cards) == 36, f"36 home cards (got {len(cards)})")
 shown = [w for w in walk(home) if type(w).__name__ == "HomeCard"]
 check(len(shown) == 10, f"Home starts short: only Start here and Learn Astrology open (got {len(shown)} cards shown)")
 heads = [w for w in walk(home) if type(w).__name__ == "GroupHeader"][::-1]
@@ -248,6 +248,8 @@ ct = app._screens["chart"]
 ct.style_spinner.text = "South Indian"; pump(12)
 check(app.store.chart_style == "South Indian" and ct.style_spinner.text == "South Indian"
       and ct.canvas_widget.style == "South Indian", "Chart Diagram: choosing South Indian sticks")
+ct.style_spinner.text = "East Indian"; pump(12)
+check(app.store.chart_style == "East Indian" and ct.canvas_widget.style == "East Indian", "Chart Diagram: East Indian draws")
 ct.style_spinner.text = "North Indian"; pump(12)
 check(ct.canvas_widget.height >= 300 and abs(ct.canvas_widget.height - ct._scroll.width) < 2, f"Chart Diagram: chart is a square block ({ct.canvas_widget.height:.0f}dp), not stretched")
 check(ct._scroll.children[0].height > ct._scroll.height, "Chart Diagram: page is taller than the screen, so the text below the chart scrolls into view")
@@ -417,6 +419,9 @@ ps.show_advanced = True; ps.refresh(); pump(16)
 blob = " ".join(texts(ps))
 check("Before you start the advanced practices" in blob and "Maha Bandha" in blob, "practices: advanced Kundalini section opens")
 ps.show_advanced = False; ps.refresh(); pump(6)
+app.goto("yearahead"); pump(16)
+blob = " ".join(texts(app._screens["yearahead"]))
+check("Year Ahead" in blob and "Career and work" in blob and "hit an error" not in blob, "year ahead: shows themed month windows")
 app.goto("remedies"); pump(12)
 btns = [w for w in walk(app._screens["remedies"]) if getattr(w, "text", "") == "Meditation & practice for your chart"]
 check(bool(btns), "remedies: links to Meditation & Practice")
@@ -437,13 +442,13 @@ check("Step 1: Find your way round the picture" in blob and "Step 2: Your rising
       "learn: walks through the user's own chart")
 lt.show("lessons", "picture"); pump(12)
 canv = [w for w in walk(lt) if type(w).__name__ in ("TeachingChartCanvas", "ChartCanvas")]
-check(len(canv) == 4 and "Lesson 5: Reading the chart picture" in " ".join(texts(lt)),
-      f"learn: chart-picture lesson shows two teaching charts and the user's chart in both styles (got {len(canv)})")
+check(len(canv) == 5 and "Lesson 5: Reading the chart picture" in " ".join(texts(lt)),
+      f"learn: chart-picture lesson shows two teaching charts and the user's chart in all three styles (got {len(canv)})")
 lt.show("picture"); pump(12)
 blob = " ".join(texts(lt))
 canv = [w for w in walk(lt) if type(w).__name__ in ("TeachingChartCanvas", "ChartCanvas")]
 check("Reading the chart picture" in blob and "15. Check yourself" in blob and "Your top diamond shows 6" in blob
-      and len(canv) == 5 and "hit an error" not in blob, f"learn: chart picture guide with examples ({len(canv)} charts)")
+      and len(canv) == 6 and "hit an error" not in blob, f"learn: chart picture guide with examples ({len(canv)} charts)")
 lt.show_answers = True; lt.refresh(); pump(10)
 check("Answers from your chart" in " ".join(texts(lt)), "learn: chart picture quiz shows answers")
 lt.show_answers = False

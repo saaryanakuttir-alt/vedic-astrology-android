@@ -61,7 +61,7 @@ from ui.tabs_family import FamilyTab
 from ui.tabs_help import HelpTab
 from ui.tabs_home import HomeScreen, LibraryScreen
 from ui.tabs_insights import (
-    DoshaTab, KPHoraryTab, KPTab, LalKitabTab, LearnTab, PracticesTab, MoreDashaTab, NatureTab, PlanetRelationsTab, PrastaraTab, RemediesTab, ShodashvargaTab, StrengthTab, VarshaphalTab,
+    DoshaTab, KPHoraryTab, KPTab, LalKitabTab, LearnTab, PracticesTab, MoreDashaTab, NatureTab, PlanetRelationsTab, PrastaraTab, RemediesTab, ShodashvargaTab, StrengthTab, VarshaphalTab, YearAheadTab,
 )
 from ui.tabs_reports import FullReadingTab, KarmicTab, LifePredictionsTab
 from ui.tabs_tables import (
@@ -168,6 +168,7 @@ class VedicAstrologyApp(App):
             "relationship": ("Relationship Themes", lambda: RelationshipTab(self.store)),
             "nature": ("Your Nature", lambda: NatureTab(self.store)),
             "varshaphal": ("Varshaphal - Your Year", lambda: VarshaphalTab(self.store)),
+            "yearahead": ("Year Ahead", lambda: YearAheadTab(self.store)),
             "kp": ("KP System", lambda: KPTab(self.store)),
             "kphorary": ("KP Horary (1-249)", lambda: KPHoraryTab(self.store)),
             "lalkitab": ("Lal Kitab", lambda: LalKitabTab(self.store)),

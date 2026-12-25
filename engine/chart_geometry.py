@@ -1,6 +1,6 @@
 """
 chart_geometry.py — pure layout logic for drawing a traditional Vedic
-birth-chart diagram in either of the two standard styles:
+birth-chart diagram in any of three standard styles:
 
   NORTH INDIAN  — a fixed diamond-in-a-square shape. House 1 (the Lagna) is
                   always the top "kite" cell; houses proceed CLOCKWISE in
@@ -14,6 +14,10 @@ birth-chart diagram in either of the two standard styles:
                   (Aries is always top row, 2nd column, etc.); which house
                   number a cell represents rotates with the Ascendant
                   instead (marked by highlighting the Lagna cell).
+  EAST INDIAN   — (Bengali / Odia) a 3x3 grid whose four corner boxes are
+                  each cut into two triangles. Signs are FIXED as in the South
+                  Indian chart, but Aries is the top centre box and the signs
+                  run ANTICLOCKWISE. The centre box holds no sign.
 
 This module contains NO drawing code (no tkinter import) — it only computes
 polygon/grid coordinates and sign/planet assignments, so it can be tested
@@ -88,6 +92,114 @@ SOUTH_INDIAN_GRID = {
     "Sagittarius": (3, 0), "Scorpio": (3, 1), "Libra": (3, 2), "Virgo": (3, 3),
 }
 SOUTH_INDIAN_EMPTY_CELLS = [(1, 1), (1, 2), (2, 1), (2, 2)]
+
+
+# ---------------------------------------------------------------------------
+# EAST INDIAN layout (Bengali / Odia) — fixed signs, anticlockwise from Aries.
+# ---------------------------------------------------------------------------
+_A, _B = 1.0 / 3.0, 2.0 / 3.0
+
+EAST_INDIAN_CELLS = {
+    "Aries": [(_A, 0.0), (_B, 0.0), (_B, _A), (_A, _A)],
+    "Taurus": [(0.0, 0.0), (_A, 0.0), (_A, _A)],
+    "Gemini": [(0.0, 0.0), (_A, _A), (0.0, _A)],
+    "Cancer": [(0.0, _A), (_A, _A), (_A, _B), (0.0, _B)],
+    "Leo": [(0.0, _B), (_A, _B), (0.0, 1.0)],
+    "Virgo": [(_A, _B), (_A, 1.0), (0.0, 1.0)],
+    "Libra": [(_A, _B), (_B, _B), (_B, 1.0), (_A, 1.0)],
+    "Scorpio": [(_B, _B), (1.0, 1.0), (_B, 1.0)],
+    "Sagittarius": [(_B, _B), (1.0, _B), (1.0, 1.0)],
+    "Capricorn": [(_B, _A), (1.0, _A), (1.0, _B), (_B, _B)],
+    "Aquarius": [(1.0, 0.0), (1.0, _A), (_B, _A)],
+    "Pisces": [(_B, 0.0), (1.0, 0.0), (_B, _A)],
+}
+EAST_INDIAN_FRAME_LINES = [
+    ((0.0, 0.0), (1.0, 0.0)), ((1.0, 0.0), (1.0, 1.0)), ((1.0, 1.0), (0.0, 1.0)), ((0.0, 1.0), (0.0, 0.0)),
+    ((_A, 0.0), (_A, 1.0)), ((_B, 0.0), (_B, 1.0)), ((0.0, _A), (1.0, _A)), ((0.0, _B), (1.0, _B)),
+    ((0.0, 0.0), (_A, _A)), ((1.0, 0.0), (_B, _A)), ((0.0, 1.0), (_A, _B)), ((1.0, 1.0), (_B, _B)),
+]
+
+
+def _span_at(polygon, y):
+    """(left, right) of a convex polygon along the horizontal line y."""
+    xs = []
+    for (x1, y1), (x2, y2) in zip(polygon, polygon[1:] + polygon[:1]):
+        if abs(y2 - y1) < 1e-9:
+            if abs(y - y1) < 1e-9:
+                xs += [x1, x2]
+        elif min(y1, y2) - 1e-9 <= y <= max(y1, y2) + 1e-9:
+            xs.append(x1 + (x2 - x1) * (y - y1) / (y2 - y1))
+    return (min(xs), max(xs)) if xs else (0.0, 0.0)
+
+
+def pack_boxes(polygon, count, box_w, box_h, pad=0.008):
+    """Where to put `count` equal labels inside a square or triangle without
+    crossing its lines. Returns (scale, [(cx, cy), ...]) in the same 0..1
+    coordinates; `scale` (<= 1) says how much the labels must shrink to fit.
+    Labels are filled row by row, as near the middle of the shape as they go."""
+    if count <= 0:
+        return 1.0, []
+    top = min(p[1] for p in polygon) + pad
+    bottom = max(p[1] for p in polygon) - pad
+    mid_x, mid_y = polygon_centroid(polygon)
+    scale = 1.0
+    while True:
+        w, h = box_w * scale, box_h * scale
+        best = None
+        for rows in range(1, count + 1):
+            if rows * h > bottom - top + 1e-9:
+                break
+            slack = bottom - top - rows * h
+            for step in range(41):
+                y0 = top + slack * step / 40.0
+                spans, room = [], []
+                for r in range(rows):
+                    l1, r1 = _span_at(polygon, y0 + r * h)
+                    l2, r2 = _span_at(polygon, y0 + (r + 1) * h)
+                    left, right = max(l1, l2) + pad, min(r1, r2) - pad
+                    spans.append((left, right))
+                    room.append(max(0, int((right - left) / w + 1e-9)))
+                if sum(room) < count or min(room) == 0:
+                    continue
+                take = [1] * rows
+                for _ in range(count - rows):
+                    # give the next label to the emptiest row that still has space
+                    i = max((i for i in range(rows) if take[i] < room[i]), key=lambda i: room[i] - take[i])
+                    take[i] += 1
+                centres = []
+                for r in range(rows):
+                    left, right = spans[r]
+                    start = min(max(mid_x - take[r] * w / 2, left), right - take[r] * w)
+                    centres += [(start + (i + 0.5) * w, y0 + (r + 0.5) * h) for i in range(take[r])]
+                cost = (sum(c[0] for c in centres) / count - mid_x) ** 2 + (sum(c[1] for c in centres) / count - mid_y) ** 2
+                if best is None or cost < best[0] - 1e-12:
+                    best = (cost, centres)
+        if best:
+            return scale, best[1]
+        if scale < 0.3:
+            return scale, [(mid_x, mid_y)] * count
+        scale *= 0.92
+
+
+def degree_label(degrees):
+    """19.45 -> "19°27'" (degrees inside the sign, minutes cut off, not rounded)."""
+    minutes = int(degrees * 60 + 1e-6)
+    return "%d\u00b0%02d'" % (minutes // 60, minutes % 60)
+
+
+def build_sign_item_map(chart, varga_key):
+    """{sign: [(abbreviation, degree text, retrograde)]}, the Ascendant first.
+    Degrees exist only for the birth chart (D1); divisional charts get ""."""
+    asc_sign = ascendant_sign_for_varga(chart, varga_key)
+    out = {s: [] for s in SIGNS}
+    d1 = varga_key == "D1"
+    asc_deg = chart["ascendant"].get("degree_in_sign") if d1 else None
+    out[asc_sign].append(("ASC", "" if asc_deg is None else degree_label(asc_deg), False))
+    for planet, sign in planet_positions_for_varga(chart, varga_key).items():
+        detail = chart["planets"][planet]
+        deg = detail.get("degree_in_sign") if d1 else None
+        out[sign].append((PLANET_ABBR[planet], "" if deg is None else degree_label(deg), bool(detail.get("retrograde"))))
+    return out
 
 
 # ---------------------------------------------------------------------------

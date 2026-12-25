@@ -45,8 +45,15 @@ class ProfileStore:
             for pid in PROFILE_IDS
         }
         self.current_profile_id = "self"
-        # Chart diagram style, chosen on the New Chart screen (North/South).
-        self.chart_style = "North Indian"
+
+    @property
+    def chart_style(self):
+        """Chart diagram style (North/South/East Indian), remembered between runs."""
+        return self.settings.get("chart_style", "North Indian")
+
+    @chart_style.setter
+    def chart_style(self, value):
+        self.settings.set("chart_style", value)
 
     @property
     def current(self):

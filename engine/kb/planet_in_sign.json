@@ -45,7 +45,24 @@
         "self-reliance"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka",
+          "Saravali"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Su-Tau",
@@ -69,7 +86,22 @@
         "steadiness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Gem",
@@ -93,7 +125,23 @@
         "restlessness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Su-Can",
@@ -117,7 +165,22 @@
         "family-centered ego"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Leo",
@@ -141,7 +204,23 @@
         "generosity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Su-Vir",
@@ -165,7 +244,22 @@
         "self-criticism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Lib",
@@ -189,7 +283,22 @@
         "indecision"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Su-Sco",
@@ -213,7 +322,22 @@
         "magnetism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Sag",
@@ -237,7 +361,23 @@
         "principled leadership"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Su-Cap",
@@ -261,7 +401,22 @@
         "patience"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Aqu",
@@ -285,7 +440,22 @@
         "vision"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Su-Pis",
@@ -309,7 +479,22 @@
         "spiritual sensitivity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Ari",
@@ -333,7 +518,23 @@
         "directness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Tau",
@@ -357,7 +558,23 @@
         "sensuousness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Gem",
@@ -381,7 +598,23 @@
         "adaptability"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Can",
@@ -405,7 +638,22 @@
         "empathy"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Leo",
@@ -429,7 +677,22 @@
         "dramatic expression"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Vir",
@@ -453,7 +716,23 @@
         "service"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Lib",
@@ -477,7 +756,22 @@
         "conflict avoidance"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Sco",
@@ -501,7 +795,22 @@
         "resilience"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Mo-Sag",
@@ -525,7 +834,22 @@
         "generosity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Cap",
@@ -549,7 +873,22 @@
         "maturity with age"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Aqu",
@@ -573,7 +912,22 @@
         "independence"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Mo-Pis",
@@ -597,7 +951,22 @@
         "need for boundaries"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Ari",
@@ -621,7 +990,22 @@
         "competitiveness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ma-Tau",
@@ -645,7 +1029,22 @@
         "material drive"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Gem",
@@ -669,7 +1068,22 @@
         "scattered focus"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Can",
@@ -693,7 +1107,22 @@
         "emotional drive"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ma-Leo",
@@ -717,7 +1146,22 @@
         "passion"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Vir",
@@ -741,7 +1185,22 @@
         "perfectionism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Lib",
@@ -765,7 +1224,22 @@
         "partnership focus"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Sco",
@@ -789,7 +1263,22 @@
         "resourcefulness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ma-Sag",
@@ -813,7 +1302,22 @@
         "impatience with detail"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Cap",
@@ -837,7 +1341,23 @@
         "sustained effort"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ma-Aqu",
@@ -861,7 +1381,22 @@
         "unconventional action"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ma-Pis",
@@ -885,7 +1420,22 @@
         "need for boundaries"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Ari",
@@ -909,7 +1459,22 @@
         "learning by doing"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Tau",
@@ -933,7 +1498,22 @@
         "reliability"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Gem",
@@ -957,7 +1537,22 @@
         "quick communication"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Me-Can",
@@ -981,7 +1576,22 @@
         "subjectivity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Leo",
@@ -1005,7 +1615,22 @@
         "strong opinions"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Vir",
@@ -1029,7 +1654,22 @@
         "attention to detail"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Me-Lib",
@@ -1053,7 +1693,22 @@
         "indecisiveness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Sco",
@@ -1077,7 +1732,22 @@
         "depth of focus"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Sag",
@@ -1101,7 +1771,22 @@
         "impatience with detail"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Cap",
@@ -1125,7 +1810,22 @@
         "long-term planning"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Aqu",
@@ -1149,7 +1849,22 @@
         "intellectual detachment"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Me-Pis",
@@ -1173,7 +1888,22 @@
         "need for grounding"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ju-Ari",
@@ -1197,7 +1927,22 @@
         "impulsive judgment"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Tau",
@@ -1221,7 +1966,22 @@
         "patience"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Gem",
@@ -1245,7 +2005,22 @@
         "risk of shallowness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Can",
@@ -1269,7 +2044,22 @@
         "domestic growth"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ju-Leo",
@@ -1293,7 +2083,22 @@
         "magnanimity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Vir",
@@ -1317,7 +2122,22 @@
         "measured expansion"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Lib",
@@ -1341,7 +2161,22 @@
         "justice orientation"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Sco",
@@ -1365,7 +2200,22 @@
         "understated generosity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Sag",
@@ -1389,7 +2239,22 @@
         "love of learning"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ju-Cap",
@@ -1413,7 +2278,22 @@
         "self-doubt to overcome"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ju-Aqu",
@@ -1437,7 +2317,22 @@
         "principled idealism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ju-Pis",
@@ -1461,7 +2356,22 @@
         "idealism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ve-Ari",
@@ -1485,7 +2395,22 @@
         "impatience in courtship"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Tau",
@@ -1509,7 +2434,22 @@
         "stability in love"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ve-Gem",
@@ -1533,7 +2473,22 @@
         "need for variety"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Can",
@@ -1557,7 +2512,22 @@
         "home-centered affection"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Leo",
@@ -1581,7 +2551,22 @@
         "need for admiration"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Vir",
@@ -1605,7 +2590,22 @@
         "perfectionism in love"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ve-Lib",
@@ -1629,7 +2629,22 @@
         "harmonious partnership"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Ve-Sco",
@@ -1653,7 +2668,22 @@
         "loyalty"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Sag",
@@ -1677,7 +2707,22 @@
         "resistance to restriction"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Cap",
@@ -1701,7 +2746,22 @@
         "loyalty over time"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Aqu",
@@ -1725,7 +2785,22 @@
         "need for independence"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ve-Pis",
@@ -1749,7 +2824,22 @@
         "idealism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Sa-Ari",
@@ -1773,7 +2863,22 @@
         "gradual discipline"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Sa-Tau",
@@ -1797,7 +2902,22 @@
         "resistance to change"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Gem",
@@ -1821,7 +2941,22 @@
         "thoroughness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Can",
@@ -1845,7 +2980,22 @@
         "hard-won maturity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Leo",
@@ -1869,7 +3019,22 @@
         "humility"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Vir",
@@ -1893,7 +3058,22 @@
         "structured responsibility"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Lib",
@@ -1917,7 +3097,22 @@
         "reliability"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "friend",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Sa-Sco",
@@ -1941,7 +3136,22 @@
         "facing fear"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "enemy",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Sag",
@@ -1965,7 +3175,22 @@
         "tempered optimism"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Sa-Cap",
@@ -1989,7 +3214,22 @@
         "earned authority"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Sa-Aqu",
@@ -2013,7 +3253,22 @@
         "detached commitment"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "own",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "PS-Sa-Pis",
@@ -2037,7 +3292,22 @@
         "boundaried service"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "neutral",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Ari",
@@ -2061,7 +3331,19 @@
         "unconventional assertion"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Tau",
@@ -2085,7 +3367,23 @@
         "risk of excess"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Rahu as exalted in Taurus and debilitated in Scorpio.",
+          "Another commonly circulated scheme assigns Rahu's exaltation to Gemini instead."
+        ]
+      }
     },
     {
       "id": "PS-Ra-Gem",
@@ -2109,7 +3407,23 @@
         "innovation"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Rahu as exalted in Gemini and debilitated in Sagittarius.",
+          "Another commonly circulated scheme assigns Rahu's exaltation to Taurus instead."
+        ]
+      }
     },
     {
       "id": "PS-Ra-Can",
@@ -2133,7 +3447,19 @@
         "expanded belonging"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Leo",
@@ -2157,7 +3483,19 @@
         "validation-seeking"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Vir",
@@ -2181,7 +3519,19 @@
         "technical drive"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Lib",
@@ -2205,7 +3555,19 @@
         "need for grounding"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Sco",
@@ -2229,7 +3591,23 @@
         "penetrating insight"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "The Taurus-Scorpio scheme treats Rahu as debilitated in Scorpio.",
+          "The Gemini-Sagittarius scheme assigns Rahu's debilitation to Sagittarius instead."
+        ]
+      }
     },
     {
       "id": "PS-Ra-Sag",
@@ -2253,7 +3631,23 @@
         "rejection of tradition"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "The Gemini-Sagittarius scheme treats Rahu as debilitated in Sagittarius.",
+          "The Taurus-Scorpio scheme assigns Rahu's debilitation to Scorpio instead."
+        ]
+      }
     },
     {
       "id": "PS-Ra-Cap",
@@ -2277,7 +3671,19 @@
         "need for genuine discipline"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ra-Aqu",
@@ -2301,7 +3707,23 @@
         "detachment from tradition"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "Some commonly circulated teachings assign Rahu ownership or co-ownership of Aquarius.",
+          "The conventional seven-planet sign-lord scheme assigns Aquarius to Saturn without requiring Rahu ownership."
+        ]
+      }
     },
     {
       "id": "PS-Ra-Pis",
@@ -2325,7 +3747,19 @@
         "need for grounding"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Ari",
@@ -2349,7 +3783,19 @@
         "past-life mastery of courage"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Tau",
@@ -2373,7 +3819,23 @@
         "spiritual relationship to resources"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Ketu as exalted in Scorpio and debilitated in Taurus.",
+          "Another commonly circulated scheme assigns Ketu's debilitation to Gemini instead."
+        ]
+      }
     },
     {
       "id": "PS-Ke-Gem",
@@ -2397,7 +3859,23 @@
         "intuitive knowing"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Ketu as exalted in Sagittarius and debilitated in Gemini.",
+          "Another commonly circulated scheme assigns Ketu's debilitation to Taurus instead."
+        ]
+      }
     },
     {
       "id": "PS-Ke-Can",
@@ -2421,7 +3899,19 @@
         "reduced emotional dependency"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Leo",
@@ -2445,7 +3935,19 @@
         "past-life leadership mastery"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Vir",
@@ -2469,7 +3971,19 @@
         "past-life service mastery"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Lib",
@@ -2493,7 +4007,19 @@
         "reduced relational dependency"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Sco",
@@ -2517,7 +4043,24 @@
         "spiritual depth"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Ketu as exalted in Scorpio and debilitated in Taurus.",
+          "Another commonly circulated scheme assigns Ketu's exaltation to Sagittarius instead.",
+          "Some teachings assign Ketu ownership or co-ownership of Scorpio; this record retains Mars as the conventional sign lord."
+        ]
+      }
     },
     {
       "id": "PS-Ke-Sag",
@@ -2541,7 +4084,23 @@
         "intuitive truth"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false,
+        "chatgpt_variants": [
+          "One commonly circulated scheme treats Ketu as exalted in Sagittarius and debilitated in Gemini.",
+          "Another commonly circulated scheme assigns Ketu's exaltation to Scorpio instead."
+        ]
+      }
     },
     {
       "id": "PS-Ke-Cap",
@@ -2565,7 +4124,19 @@
         "past-life discipline mastery"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Aqu",
@@ -2589,7 +4160,19 @@
         "reduced ideological attachment"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     },
     {
       "id": "PS-Ke-Pis",
@@ -2613,7 +4196,19 @@
         "transcendent focus"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "sign_lord_relationship": "not classical (lunar nodes)",
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "dignity",
+          "sign lord",
+          "natural friendship with sign lord"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "low",
+        "chatgpt_had_effects_text": false
+      }
     }
   ],
   "deepening_pass": {
@@ -2624,5 +4219,6 @@
     "average_effects_words_after": 82.5,
     "policy": "Follows the app content policy introduced in v1.2 (see README_ANDROID.md).",
     "owner_review": "pending - please spot-check the classical claims and the Bengali"
-  }
+  },
+  "sign_lord_relationship_note": "sign_lord_relationship = the planet's BPHS natural (naisargika) friendship toward the lord of the sign it occupies: own / friend / neutral / enemy. Added Nov 2026 after the ChatGPT KB cross-check, which labelled non-dignified placements this way; recomputed from the BPHS table, it matched the export in all 84 cases."
 }

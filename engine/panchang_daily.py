@@ -59,7 +59,7 @@ def get_tithi(moon_longitude, sun_longitude):
 def get_panchang_yoga(moon_longitude, sun_longitude):
     """Returns {"number": 1-27, "name": str} for the classical Panchang
     Yoga (Sun + Moon longitude, divided into 27 equal spans) — NOT to be
-    confused with the 24 chart yogas in yogas.py (see module docstring)."""
+    confused with the 67 chart yogas in yogas.py / yogas_more.py (see module docstring)."""
     total = (moon_longitude + sun_longitude) % 360.0
     index = int(total // (360.0 / 27.0))
     index = min(index, 26)

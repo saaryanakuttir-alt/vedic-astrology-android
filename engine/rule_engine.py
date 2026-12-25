@@ -16,7 +16,7 @@ use:
     vimshottari_antardasha     AD-{MahaAbbr}-{AntarAbbr}         e.g. AD-Su-Mo
     divisional_charts          DIV-{Varga}                      e.g. DIV-D9
     divisional_*_planet_in_sign D{n}-PS-{PlanetAbbr}-{SignAbbr}  e.g. D9-PS-Su-Ari
-    classical_yogas            YOGA-01 .. YOGA-24 (fixed IDs, from yogas.py)
+    classical_yogas            YOGA-01 .. YOGA-67 (fixed IDs, from yogas.py + yogas_more.py)
     nakshatra                  looked up by nakshatra NAME, not an id scheme
                                 (see _load_nakshatra_kb/_nakshatra_reading below) -
                                 every nakshatra name is already a unique, stable
@@ -45,6 +45,8 @@ import life_timeline
 from astrology_tables import PLANET_ABBR, SIGN_ABBR, SIGN_LORD, get_dignity, ordinal
 from yogas import detect_all_yogas
 from i18n import is_english, t_text, tbl, tr, tx  # noqa: E402 - translation helpers (engine/i18n.py)
+
+YOGA_COUNT = 67   # YOGA-01..67 (tests/test_chatgpt_merge.py keeps this equal to classical_yogas.json)
 
 _CLASSICAL_SEVEN = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]
 
@@ -1816,8 +1818,8 @@ def _first_sentence(text, max_chars=140):
 def _yogas_plain_summary(yogas_present):
     if not yogas_present:
         return (
-            tx("In short: none of the 24 classical yogas this app checks are formed in this chart. "
-            "That's common — most charts trigger only a few, if any; it isn't a deficiency.")
+            tr("In short: none of the {0} classical yogas this app checks are formed in this chart. "
+               "That's common — most charts trigger only a few, if any; it isn't a deficiency.", YOGA_COUNT)
         )
     lines = [
         tr('In short: {0} classical yoga{1} {2} present in this chart:', len(yogas_present), 's' if len(yogas_present) != 1 else '', 'are' if len(yogas_present) != 1 else 'is')
@@ -1839,7 +1841,7 @@ def generate_reading(chart):
                                 in_house: {...KB...},
                                 vargas: {"D2": {sign, reading}, ...}}},
           "house_lords": {1: {lord, placed_in_house, reading}, ...},
-          "yogas": [{id, name, present, details, kb_entry}, ...],   # all 24
+          "yogas": [{id, name, present, details, kb_entry}, ...],   # all 67
           "yogas_present": [...same, filtered to present == True...],
           "dasha": {"running_at_birth": {...}, "timeline": [...]},
           "divisional_chart_overviews": {"D2": {...KB DIV-D2...}, ...},  # generic "what this varga is for"

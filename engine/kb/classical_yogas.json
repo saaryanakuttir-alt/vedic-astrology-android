@@ -39,7 +39,7 @@
   },
   "generated_at": "2026-09-05T12:56:31.358867+00:00",
   "generated_by": "Claude (Cowork) - drafted from training knowledge, cross-checked against online sources; still recommend a final pass against your primary reference text",
-  "total_items": 24,
+  "total_items": 67,
   "items": [
     {
       "id": "YOGA-01",
@@ -57,7 +57,24 @@
         "reputation"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees (Jupiter in a kendra from the Moon); the export notes a fuller BPHS form that also allows a kendra from the lagna and asks for benefic influence",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_variants": [
+          "A fuller formulation remembered from BPHS permits Jupiter in a kendra from the lagna or Moon and includes benefic influence and freedom from specified weaknesses; the exact wording needs verification."
+        ],
+        "chatgpt_id": "GPT-YOGA-12"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-02",
@@ -75,7 +92,22 @@
         "leadership"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-01"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-03",
@@ -93,7 +125,22 @@
         "eloquence"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-02"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-04",
@@ -111,7 +158,22 @@
         "righteousness"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-03"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-05",
@@ -129,7 +191,22 @@
         "comfort"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-04"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-06",
@@ -147,7 +224,22 @@
         "long-term success"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-05"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-07",
@@ -165,7 +257,21 @@
         "parivartana"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees; the export accepts only MUTUAL aspect between the two lords, the app also accepts a one-way aspect",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-18"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-08",
@@ -184,7 +290,21 @@
         "extended trikona variant noted"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "different scope: the export catalogues 2nd/11th lord links with the 5th/9th lords (the app's 'extended' variant); the app keeps its pinned 2nd-11th definition",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-19"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-09",
@@ -202,7 +322,15 @@
         "Bhanga"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-10",
@@ -221,7 +349,15 @@
         "Navamsa check"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-11",
@@ -239,7 +375,21 @@
         "protection from enemies"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-23"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-12",
@@ -257,7 +407,21 @@
         "crisis to strength"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-24"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-13",
@@ -275,7 +439,21 @@
         "unexpected security"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-25"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-14",
@@ -293,7 +471,24 @@
         "emotional intensity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees (conjunction); the export records mutual aspect as an unverified extension",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_variants": [
+          "Common practice also applies the name to mutual full aspect between the Moon and Mars, rather than conjunction alone."
+        ],
+        "chatgpt_id": "GPT-YOGA-14"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-15",
@@ -311,7 +506,15 @@
         "conviction"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-16",
@@ -329,7 +532,22 @@
         "philanthropy"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "agrees in core (benefic in the 10th from lagna or Moon); the export's version is narrower (Jupiter or Venus only)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-16"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-17",
@@ -347,7 +565,22 @@
         "administrative success"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "variant: the export needs Mercury, Jupiter AND Venus all within the 6th-8th from the Moon; the app needs each of the 6th, 7th and 8th to hold a benefic",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-15"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-18",
@@ -365,7 +598,15 @@
         "context-dependent severity"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-19",
@@ -384,7 +625,15 @@
         "requires careful verification"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "supportive"
     },
     {
       "id": "YOGA-20",
@@ -402,7 +651,15 @@
         "Sun or Moon with node"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-21",
@@ -420,7 +677,15 @@
         "high-risk drive"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-22",
@@ -438,7 +703,15 @@
         "kundali matching"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-23",
@@ -456,7 +729,15 @@
         "context-dependent outcome"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
     },
     {
       "id": "YOGA-24",
@@ -474,7 +755,1433 @@
         "house-specific effect"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "not in the export's 57-yoga list"
+      },
+      "nature": "challenging"
+    },
+    {
+      "id": "YOGA-25",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Sunapha Yoga",
+      "yoga_type": "Chandra (lunar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 2nd house counted from the Moon.",
+      "effects": "BPHS counts Sunapha among the Moon's supporting yogas: wealth and standing come largely through the native's own effort and intelligence, the name is respected, and the person becomes self-reliant rather than dependent on what is inherited.",
+      "strength_modifiers_and_cautions": "The Sun, Rahu and Ketu do not count. A waxing, unafflicted Moon gives fuller results, and the planet forming the yoga colours them: Jupiter adds learning and virtue, Venus comfort and refinement, Mercury skill with words and trade, Mars enterprise and courage, Saturn slow, hard-won gains. If a qualifying planet is also in the 12th from the Moon the pair is read as Durudhara.",
+      "keywords": [
+        "Moon",
+        "self-earned wealth",
+        "reputation",
+        "self-reliance"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-06"
+      }
+    },
+    {
+      "id": "YOGA-26",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Anapha Yoga",
+      "yoga_type": "Chandra (lunar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 12th house counted from the Moon.",
+      "effects": "Anapha is classically tied to a dignified, well-mannered personality, a good name and the comforts of life, together with an inner pull toward simplicity and letting go of excess as life matures.",
+      "strength_modifiers_and_cautions": "The Sun, Rahu and Ketu do not count. A waxing, unafflicted Moon gives fuller results, and the planet forming the yoga colours them: Jupiter adds learning and virtue, Venus comfort and refinement, Mercury skill with words and trade, Mars enterprise and courage, Saturn slow, hard-won gains. If a qualifying planet is also in the 2nd from the Moon the pair is read as Durudhara.",
+      "keywords": [
+        "Moon",
+        "good conduct",
+        "comfort",
+        "detachment"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-07"
+      }
+    },
+    {
+      "id": "YOGA-27",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Durudhara Yoga",
+      "yoga_type": "Chandra (lunar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 2nd house from the Moon AND at least one occupies the 12th house from the Moon.",
+      "effects": "With the Moon supported on both sides, classical texts describe enjoyment of possessions, comforts and conveyances, a generous and charitable nature, and freedom from want. It is the clearest classical opposite of Kemadruma (an isolated Moon).",
+      "strength_modifiers_and_cautions": "The Sun, Rahu and Ketu do not count. A waxing, unafflicted Moon gives fuller results, and the planet forming the yoga colours them: Jupiter adds learning and virtue, Venus comfort and refinement, Mercury skill with words and trade, Mars enterprise and courage, Saturn slow, hard-won gains. Malefics on both sides (for example Mars and Saturn) give a more strained, effortful version.",
+      "keywords": [
+        "Moon",
+        "comfort",
+        "generosity",
+        "support"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "high",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-08"
+      }
+    },
+    {
+      "id": "YOGA-28",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vesi Yoga",
+      "yoga_type": "Surya (solar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 2nd house counted from the Sun.",
+      "effects": "Vesi gives a balanced, truthful outlook, steady effort and a fair measure of comfort and wealth; classical texts read it as making the native even-minded rather than flamboyant.",
+      "strength_modifiers_and_cautions": "The Moon, Rahu and Ketu do not count. Mercury and Venus never stray far from the Sun, so these yogas are common; their weight depends on which planet forms them and its dignity. A benefic gives the smoother form, a malefic a harder-working one, and a deeply combust planet a weaker one. If a qualifying planet is also in the 12th from the Sun the pair is read as Ubhayachari.",
+      "keywords": [
+        "Sun",
+        "truthfulness",
+        "steadiness",
+        "balance"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-09"
+      }
+    },
+    {
+      "id": "YOGA-29",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vasi Yoga",
+      "yoga_type": "Surya (solar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 12th house counted from the Sun.",
+      "effects": "Vasi is associated with skill, generosity, learning and a good reputation, and with being well regarded by people in authority.",
+      "strength_modifiers_and_cautions": "The Moon, Rahu and Ketu do not count. Mercury and Venus never stray far from the Sun, so these yogas are common; their weight depends on which planet forms them and its dignity. A benefic gives the smoother form, a malefic a harder-working one, and a deeply combust planet a weaker one. If a qualifying planet is also in the 2nd from the Sun the pair is read as Ubhayachari.",
+      "keywords": [
+        "Sun",
+        "skill",
+        "generosity",
+        "reputation"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-10"
+      }
+    },
+    {
+      "id": "YOGA-30",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Ubhayachari Yoga",
+      "yoga_type": "Surya (solar) yoga",
+      "nature": "supportive",
+      "formation": "At least one of Mars, Mercury, Jupiter, Venus or Saturn occupies the 2nd house from the Sun AND at least one occupies the 12th house from the Sun.",
+      "effects": "With planets on both sides of the Sun the native is classically described as eloquent, well built and capable, enjoying the standing and comforts of a leader within their own circle.",
+      "strength_modifiers_and_cautions": "The Moon, Rahu and Ketu do not count. Mercury and Venus never stray far from the Sun, so these yogas are common; their weight depends on which planet forms them and its dignity. A benefic gives the smoother form, a malefic a harder-working one, and a deeply combust planet a weaker one.",
+      "keywords": [
+        "Sun",
+        "eloquence",
+        "leadership",
+        "capability"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-11"
+      }
+    },
+    {
+      "id": "YOGA-31",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Budha-Aditya Yoga",
+      "yoga_type": "planetary conjunction (also called Nipuna yoga)",
+      "nature": "supportive",
+      "formation": "The Sun and Mercury occupy the same sign.",
+      "effects": "The Sun and Mercury together sharpen intelligence, practical skill and the ability to explain and organise; the native is described as clever, capable and well spoken, often respected for knowledge or competence.",
+      "strength_modifiers_and_cautions": "Very common: Mercury is never more than about 28 degrees from the Sun, so it shares the Sun's sign in many charts. The yoga is strongest when Mercury is not combust (more than about 12-14 degrees from the Sun), well dignified and in a good house; a tightly combust Mercury gives the cleverness with less recognition.",
+      "keywords": [
+        "Sun",
+        "Mercury",
+        "intelligence",
+        "skill",
+        "communication"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Saravali"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-13"
+      }
+    },
+    {
+      "id": "YOGA-32",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Dharma-Karmadhipati Yoga",
+      "yoga_type": "raja yoga",
+      "nature": "supportive",
+      "formation": "The lords of the 9th house (dharma) and the 10th house (karma) are two different planets and are joined by conjunction in one sign, mutual aspect, or exchange of signs.",
+      "effects": "BPHS singles out the union of the 9th and 10th lords as one of the strongest raja yogas: fortune and right action support each other, bringing a rise in status, recognition for one's work and a career that feels aligned with one's values. Results show most clearly in the periods of the two lords.",
+      "strength_modifiers_and_cautions": "Check the other houses the two lords rule (a 9th or 10th lord that also owns the 8th or 12th dilutes the result), their dignity, combustion and strength in the D10. Where one planet rules both houses (Saturn for a Taurus ascendant) it is already a yogakaraka; this check looks only for two different planets.",
+      "keywords": [
+        "9th lord",
+        "10th lord",
+        "status",
+        "career",
+        "raja yoga"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-17"
+      }
+    },
+    {
+      "id": "YOGA-33",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Maha Parivartana Yoga",
+      "yoga_type": "parivartana (sign exchange)",
+      "nature": "supportive",
+      "formation": "Two planets occupy each other's signs, and neither of the two houses involved is the 3rd, 6th, 8th or 12th.",
+      "effects": "Phaladeepika divides sign exchanges into three kinds; the Maha (great) exchange links two good houses so closely that each lord acts as if in its own sign. It is associated with prosperity, honour, comforts and conveyances, the themes of the two houses becoming central and well supported in life.",
+      "strength_modifiers_and_cautions": "Results come mainly through the two houses involved and in the periods of the two planets. Exchange lets the planets behave as if in their own signs, but aspects, conjunctions and their other house ownership still count.",
+      "keywords": [
+        "exchange",
+        "parivartana",
+        "prosperity",
+        "honour"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-20"
+      }
+    },
+    {
+      "id": "YOGA-34",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Khala Parivartana Yoga",
+      "yoga_type": "parivartana (sign exchange)",
+      "nature": "mixed",
+      "formation": "Two planets occupy each other's signs and one of the houses involved is the 3rd (the other is not the 6th, 8th or 12th).",
+      "effects": "The exchange runs through the 3rd house of effort, courage and changeable fortune. Classical texts describe an uneven pattern - good spells alternating with setbacks, and a temperament that can swing between boldness and rash or harsh speech. Used well it gives self-made progress through initiative.",
+      "strength_modifiers_and_cautions": "Judge which good house is tied to the 3rd and the strength of both planets; strong, well-aspected planets keep the swings mild.",
+      "keywords": [
+        "exchange",
+        "3rd house",
+        "effort",
+        "fluctuating fortune"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-21"
+      }
+    },
+    {
+      "id": "YOGA-35",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Dainya Parivartana Yoga",
+      "yoga_type": "parivartana (sign exchange)",
+      "nature": "challenging",
+      "formation": "Two planets occupy each other's signs and at least one of the houses involved is the 6th, 8th or 12th.",
+      "effects": "An exchange with a difficult house ties the other house's affairs to obstacles, debts, losses or upheaval; Phaladeepika describes a troubled mind, opposition and setbacks in the matters of the exchanged houses. When both houses are difficult ones (the 6th, 8th and 12th lords exchanging among themselves) it can instead act like a Vipareeta Raja Yoga - gains that arrive through difficulty.",
+      "strength_modifiers_and_cautions": "Look at which good house is drawn in and how strong the two planets are; strong, well-aspected planets soften the result considerably. The pressure is felt most in the periods of the two planets.",
+      "keywords": [
+        "exchange",
+        "dusthana",
+        "obstacles",
+        "upheaval"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-22"
+      }
+    },
+    {
+      "id": "YOGA-36",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Rajju Yoga",
+      "yoga_type": "Nabhasa yoga - Ashraya",
+      "nature": "mixed",
+      "formation": "All seven planets (Sun to Saturn) are in movable signs (Aries, Cancer, Libra, Capricorn).",
+      "effects": "With every planet in a movable sign, life is shaped by movement: fond of travel, often earning or settling away from the birthplace, attractive and restless. BPHS also notes a sharp, impatient streak that needs restraint.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored.",
+      "keywords": [
+        "Nabhasa",
+        "movable signs",
+        "travel",
+        "restlessness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-26"
+      }
+    },
+    {
+      "id": "YOGA-37",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Musala Yoga",
+      "yoga_type": "Nabhasa yoga - Ashraya",
+      "nature": "supportive",
+      "formation": "All seven planets (Sun to Saturn) are in fixed signs (Taurus, Leo, Scorpio, Aquarius).",
+      "effects": "With every planet in a fixed sign the native is steady and determined; BPHS describes honour, wisdom, wealth and fame, firmness of purpose and favour from people in power.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored.",
+      "keywords": [
+        "Nabhasa",
+        "fixed signs",
+        "steadiness",
+        "honour"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-27"
+      }
+    },
+    {
+      "id": "YOGA-38",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Nala Yoga",
+      "yoga_type": "Nabhasa yoga - Ashraya",
+      "nature": "mixed",
+      "formation": "All seven planets (Sun to Saturn) are in dual signs (Gemini, Virgo, Sagittarius, Pisces).",
+      "effects": "With every planet in a dual sign the native is skilful and resourceful, careful with money, helpful to relatives and charming; BPHS also mentions an uneven or irregular build.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored.",
+      "keywords": [
+        "Nabhasa",
+        "dual signs",
+        "skill",
+        "resourcefulness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-28"
+      }
+    },
+    {
+      "id": "YOGA-39",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Mala Yoga",
+      "yoga_type": "Nabhasa yoga - Dala",
+      "nature": "supportive",
+      "formation": "Mercury, Jupiter and Venus occupy three different kendras (1st, 4th, 7th, 10th) and none of the Sun, Mars or Saturn is in any kendra.",
+      "effects": "Benefics holding three angles form a garland (mala): BPHS describes a happy life with comforts, good clothes, food, vehicles and pleasures, and a bright, admired presence.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This is a limited reading of the classical rule (the Moon is not judged here).",
+      "keywords": [
+        "Nabhasa",
+        "benefics in kendras",
+        "comfort",
+        "happiness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-29"
+      }
+    },
+    {
+      "id": "YOGA-40",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Sarpa Yoga",
+      "yoga_type": "Nabhasa yoga - Dala",
+      "nature": "challenging",
+      "formation": "The Sun, Mars and Saturn occupy three different kendras (1st, 4th, 7th, 10th) and none of Mercury, Jupiter or Venus is in any kendra.",
+      "effects": "Malefics holding three angles form a serpent (sarpa): BPHS describes a harder life - crooked or harsh dealings, struggle for comfort and dependence on others. Read it as a chart that has to work harder for ease and must guard against cruelty of speech. It is not Kalasarpa Yoga.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This is a limited reading of the classical rule (the Moon is not judged here).",
+      "keywords": [
+        "Nabhasa",
+        "malefics in kendras",
+        "hardship"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-30"
+      }
+    },
+    {
+      "id": "YOGA-41",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Gada Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy two successive kendras only: houses 1 and 4, 4 and 7, 7 and 10, or 10 and 1.",
+      "effects": "Shaped like a mace (gada): BPHS describes constant effort to earn, skill in learning, scriptures and music, and prosperity in gold, gems and valuables.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "effort",
+        "learning",
+        "valuables"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-31"
+      }
+    },
+    {
+      "id": "YOGA-42",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Shakata Yoga (Nabhasa)",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "challenging",
+      "formation": "All seven planets occupy only the 1st and 7th houses.",
+      "effects": "Shaped like a cart (shakata): BPHS describes laborious living, earning through vehicles, transport or heavy work, periods of ill health and few close friends. This is the Nabhasa pattern, different from the Moon-Jupiter Shakat Yoga (YOGA-18).",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "cart",
+        "labour",
+        "transport"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-32"
+      }
+    },
+    {
+      "id": "YOGA-43",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vihaga Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "All seven planets occupy only the 4th and 10th houses.",
+      "effects": "Shaped like a bird (vihaga, also Pakshi): BPHS describes someone fond of roaming who works as a messenger, agent or go-between, and who is easily drawn into disputes.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "bird",
+        "travel",
+        "go-between"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-33"
+      }
+    },
+    {
+      "id": "YOGA-44",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Shringataka Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "All seven planets occupy only the trines - the 1st, 5th and 9th houses.",
+      "effects": "Shaped like a triangle (shringataka): BPHS describes a fighting spirit, fond of contests and arguments, yet happy, favoured by those in power, wealthy and blessed with a good spouse.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "trines",
+        "contests",
+        "favour"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-34"
+      }
+    },
+    {
+      "id": "YOGA-45",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Hala Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "challenging",
+      "formation": "All seven planets occupy only one of these trine groups: houses 2, 6 and 10; or 3, 7 and 11; or 4, 8 and 12.",
+      "effects": "Shaped like a plough (hala): BPHS describes a life of hard, often agricultural or manual work done for others, a big appetite, modest means and friends who fall away.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "plough",
+        "labour",
+        "service"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-35"
+      }
+    },
+    {
+      "id": "YOGA-46",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vajra Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "The benefics (Moon, Mercury, Jupiter, Venus) occupy the 1st and 7th houses and the malefics (Sun, Mars, Saturn) occupy the 4th and 10th houses.",
+      "effects": "Shaped like a thunderbolt (vajra): BPHS describes happiness at the start and end of life, valour and good looks, few desires and modest fortune, with a streak of malice to watch.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. With Mercury always near the Sun this pattern is astronomically almost impossible; it is kept for completeness.",
+      "keywords": [
+        "Nabhasa",
+        "thunderbolt",
+        "valour"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-36"
+      }
+    },
+    {
+      "id": "YOGA-47",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Yava Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "The malefics (Sun, Mars, Saturn) occupy the 1st and 7th houses and the benefics (Moon, Mercury, Jupiter, Venus) occupy the 4th and 10th houses.",
+      "effects": "Shaped like a barley grain (yava): BPHS describes devotion to vows and good works, happiness and wealth in the middle part of life, charity and steadiness.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. With Mercury always near the Sun this pattern is astronomically almost impossible; it is kept for completeness.",
+      "keywords": [
+        "Nabhasa",
+        "barley",
+        "good works",
+        "charity"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "low",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-37"
+      }
+    },
+    {
+      "id": "YOGA-48",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Kamala Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy the four kendras (1st, 4th, 7th, 10th), each of the four holding at least one.",
+      "effects": "Shaped like a lotus (kamala, also Padma): BPHS describes wealth, virtue, fame and purity of character, many good deeds and a ruler-like standing.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "lotus",
+        "kendras",
+        "fame",
+        "virtue"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-38"
+      }
+    },
+    {
+      "id": "YOGA-49",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vapi Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy the four panapharas (2nd, 5th, 8th, 11th) or the four apoklimas (3rd, 6th, 9th, 12th), each of the four holding at least one.",
+      "effects": "Shaped like a well (vapi): BPHS describes the ability to gather and keep wealth, lasting comfort, a pleasing appearance and a ruler-like standing.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "well",
+        "savings",
+        "comfort"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-39"
+      }
+    },
+    {
+      "id": "YOGA-50",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Yupa Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy the four houses from the ascendant - the 1st, 2nd, 3rd and 4th.",
+      "effects": "Shaped like a sacrificial post (yupa): BPHS describes spiritual knowledge, devotion to rites and vows, strength, a good spouse and distinction.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "spiritual knowledge",
+        "vows",
+        "distinction"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-40"
+      }
+    },
+    {
+      "id": "YOGA-51",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Shara Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "challenging",
+      "formation": "All seven planets occupy the four houses from the 4th - the 4th, 5th, 6th and 7th.",
+      "effects": "Shaped like an arrow (shara, also Ishu): BPHS ties it to a livelihood connected with weapons, guarding, hunting or handling animals, with a hard, punitive streak to keep in check.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "arrow",
+        "guarding",
+        "hardness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-41"
+      }
+    },
+    {
+      "id": "YOGA-52",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Shakti Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "All seven planets occupy the four houses from the 7th - the 7th, 8th, 9th and 10th.",
+      "effects": "Shaped like a spear (shakti): BPHS describes difficulty holding on to wealth and a feeling of being unfulfilled, balanced by steadiness, attractiveness and real capability in conflicts.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "spear",
+        "steadiness",
+        "struggle"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-42"
+      }
+    },
+    {
+      "id": "YOGA-53",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Danda Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "challenging",
+      "formation": "All seven planets occupy the four houses from the 10th - the 10th, 11th, 12th and 1st.",
+      "effects": "Shaped like a staff (danda): BPHS describes distance from one's own people, having to serve others for a living, financial strain and a hard edge to the temperament.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "staff",
+        "service",
+        "isolation"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-43"
+      }
+    },
+    {
+      "id": "YOGA-54",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Nauka Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "The seven planets occupy the seven houses from the ascendant (1st to 7th), one house each.",
+      "effects": "Shaped like a boat (nauka): BPHS ties the livelihood to water - shipping, trade over water or water-related work - with wealth and a known name, but warns of a miserly or unscrupulous streak.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "boat",
+        "water",
+        "trade"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-44"
+      }
+    },
+    {
+      "id": "YOGA-55",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Kuta Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "challenging",
+      "formation": "The seven planets occupy the seven houses from the 4th (4th to 10th), one house each.",
+      "effects": "Shaped like a peak or fortress (kuta): BPHS associates it with guarded, enclosed or remote places (forts, prisons, hills), crafty dealings, untruthfulness and limited means.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "fortress",
+        "guarded places",
+        "craftiness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-45"
+      }
+    },
+    {
+      "id": "YOGA-56",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Chatra Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "The seven planets occupy the seven houses from the 7th (7th to 1st), one house each.",
+      "effects": "Shaped like an umbrella (chatra): BPHS describes someone who shelters their own people, kind and intelligent, dear to those in power and happy at the beginning and end of life.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "umbrella",
+        "protection",
+        "kindness"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-46"
+      }
+    },
+    {
+      "id": "YOGA-57",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Chapa Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "mixed",
+      "formation": "The seven planets occupy the seven houses from the 10th (10th to 4th), one house each.",
+      "effects": "Shaped like a bow (chapa, also Karmuka): BPHS describes a secretive nature, love of wandering in wild places and mixed fortune that is best in the middle of life, with a warning against dishonesty.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "bow",
+        "secrecy",
+        "wandering"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-47"
+      }
+    },
+    {
+      "id": "YOGA-58",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Ardha Chandra Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "The seven planets occupy seven consecutive houses, one each, starting from a house that is not a kendra (2nd, 3rd, 5th, 6th, 8th, 9th, 11th or 12th).",
+      "effects": "Shaped like a half moon (ardha chandra): BPHS describes a leader of forces, strong and handsome, dear to those in power and adorned with gold, gems and fine things.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "half moon",
+        "leadership",
+        "splendour"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-48"
+      }
+    },
+    {
+      "id": "YOGA-59",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Chakra Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy the six odd houses (1st, 3rd, 5th, 7th, 9th, 11th), each holding at least one.",
+      "effects": "Shaped like a wheel (chakra): BPHS describes an exceptional rise to authority and respect - one before whom others bow.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "wheel",
+        "authority",
+        "respect"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-49"
+      }
+    },
+    {
+      "id": "YOGA-60",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Samudra Yoga",
+      "yoga_type": "Nabhasa yoga - Akriti",
+      "nature": "supportive",
+      "formation": "All seven planets occupy the six even houses (2nd, 4th, 6th, 8th, 10th, 12th), each holding at least one.",
+      "effects": "Shaped like the ocean (samudra): BPHS describes much wealth and many precious things, enjoyment, lasting prosperity, a good disposition and popularity.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. This app uses the strict reading: the seven planets occupy exactly these houses, each listed house holding at least one planet.",
+      "keywords": [
+        "Nabhasa",
+        "ocean",
+        "wealth",
+        "popularity"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-50"
+      }
+    },
+    {
+      "id": "YOGA-61",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Gola Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "challenging",
+      "formation": "The seven planets (Sun to Saturn) all occupy one single sign.",
+      "effects": "BPHS describes physical strength but struggle with wealth, learning and judgement, and periods of sorrow.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "one sign",
+        "struggle"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-51"
+      }
+    },
+    {
+      "id": "YOGA-62",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Yuga Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "challenging",
+      "formation": "The seven planets (Sun to Saturn) occupy exactly two signs.",
+      "effects": "BPHS describes unconventional or heterodox views, money troubles and a feeling of being set apart from society.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "two signs",
+        "unconventional",
+        "struggle"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-52"
+      }
+    },
+    {
+      "id": "YOGA-63",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Shula Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "challenging",
+      "formation": "The seven planets (Sun to Saturn) occupy exactly three signs.",
+      "effects": "BPHS describes a sharp, combative and brave nature, known for courage in contests, but prone to anger, idleness between efforts and financial strain.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "three signs",
+        "courage",
+        "anger"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-53"
+      }
+    },
+    {
+      "id": "YOGA-64",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Kedara Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "supportive",
+      "formation": "The seven planets (Sun to Saturn) occupy exactly four signs.",
+      "effects": "BPHS describes someone useful to many, truthful, happy and prosperous, traditionally through land and cultivation, though the mind can be changeable.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "four signs",
+        "usefulness",
+        "land"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-54"
+      }
+    },
+    {
+      "id": "YOGA-65",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Pasha Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "mixed",
+      "formation": "The seven planets (Sun to Saturn) occupy exactly five signs.",
+      "effects": "BPHS describes a skilled, busy person with many people working under them, but entangled by obligations and restrictions, and warns against crafty, over-clever speech.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "five signs",
+        "skill",
+        "obligations"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-55"
+      }
+    },
+    {
+      "id": "YOGA-66",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Dama Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "supportive",
+      "formation": "The seven planets (Sun to Saturn) occupy exactly six signs.",
+      "effects": "BPHS describes someone who helps others, earns wealth by fair means, becomes well known, courageous and learned, and owns fine and precious things.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "six signs",
+        "helpfulness",
+        "fair wealth"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": false,
+        "chatgpt_id": "GPT-YOGA-56"
+      }
+    },
+    {
+      "id": "YOGA-67",
+      "category": "classical_yogas",
+      "tradition": "Parashari",
+      "name": "Vina Yoga",
+      "yoga_type": "Nabhasa yoga - Sankhya",
+      "nature": "supportive",
+      "formation": "The seven planets (Sun to Saturn) occupy seven different signs.",
+      "effects": "Named after the vina (also Vallaki): BPHS describes a love of song, dance and music, skill, happiness, wealth and the ability to lead others.",
+      "strength_modifiers_and_cautions": "Nabhasa yogas describe the overall shape of the chart. BPHS says their results are felt throughout life rather than only in one planet's period, but they are a background pattern: read them together with the houses, lords and dashas. Only the seven visible planets count; Rahu and Ketu are ignored. A Sankhya (number) yoga only counts when no other Nabhasa yoga (Ashraya, Dala or Akriti) is formed - the app then reports it as superseded.",
+      "keywords": [
+        "Nabhasa",
+        "seven signs",
+        "music",
+        "skill"
+      ],
+      "status": "unverified",
+      "verified": false,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "formation rule"
+        ],
+        "result": "formation taken from the export and checked against BPHS; effects written fresh (the export's were blank or hedged)",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "Brihat Jataka",
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true,
+        "chatgpt_id": "GPT-YOGA-57"
+      }
     }
-  ]
+  ],
+  "chatgpt_merge": {
+    "performed": "2026-11-08",
+    "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+    "added": "YOGA-25..YOGA-67: 3 Chandra yogas, 3 Surya yogas, Budha-Aditya, Dharma-Karmadhipati, the 3 Parivartana classes and the 32 BPHS Nabhasa yogas (3 Ashraya, 2 Dala, 20 Akriti, 7 Sankhya)",
+    "status": "YOGA-25..67 are unverified until the owner reviews them; YOGA-01..24 keep their verified status",
+    "nature_field": "every yoga now has nature = supportive / mixed / challenging (YOGA-01..24 derived from yoga_type; dosha-type ones are challenging)"
+  }
 }

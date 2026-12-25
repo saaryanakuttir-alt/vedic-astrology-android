@@ -52,7 +52,21 @@
         "vitality"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Mo",
@@ -72,7 +86,21 @@
         "adaptability"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Ma",
@@ -92,7 +120,21 @@
         "competition"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Me",
@@ -112,7 +154,21 @@
         "long formative period"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Ju",
@@ -131,7 +187,21 @@
         "good fortune"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Ve",
@@ -151,7 +221,21 @@
         "longest mahadasha"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Sa",
@@ -171,7 +255,21 @@
         "patience required"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS",
+          "Phaladeepika"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Ra",
@@ -191,7 +289,20 @@
         "instability risk"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     },
     {
       "id": "MD-Ke",
@@ -211,7 +322,20 @@
         "loss of material focus"
       ],
       "status": "verified",
-      "verified": true
+      "verified": true,
+      "cross_check": {
+        "source": "ChatGPT KB export, 8 Nov 2026 (parashari_knowledge_base)",
+        "checked": [
+          "planet",
+          "years"
+        ],
+        "result": "match",
+        "chatgpt_confidence": "medium",
+        "chatgpt_cited_texts": [
+          "BPHS"
+        ],
+        "chatgpt_had_effects_text": true
+      }
     }
   ]
 }

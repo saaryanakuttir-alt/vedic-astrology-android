@@ -45,7 +45,7 @@ HOME_GROUPS = [
         ("learn", "Reading the Chart Picture", "How to read the chart diagram", "diamond", "picture"),
     ]),
     ("CHARTS & TABLES", [
-        ("chart", "Chart Diagram", "North / South Indian", "diamond", None),
+        ("chart", "Chart Diagram", "North, South or East Indian", "diamond", None),
         ("kundli", "Kundli Details", "Key facts & classifications", "card", None),
         ("shodashvarga", "Shodashvarga Table", "All 15 divisional charts", "grid", None),
         ("ashtakvarga", "Ashtakvarga", "Sign-by-sign support", "grid", None),
@@ -63,6 +63,7 @@ HOME_GROUPS = [
         ("full", "Full Reading", "Everything in one report", "doc", None),
     ]),
     ("TIMING & YEARS", [
+        ("yearahead", "Year Ahead", "Which months favour career, money, home", "calendar", None),
         ("moredashas", "More Dashas", "Yogini, Char & Karakamsa", "hourglass", None),
         ("varshaphal", "Varshaphal", "Your year, lord of the year, Sahams", "calendar", None),
         ("lalkitab", "Lal Kitab", "Houses, debts, 35-year cycle, yearly chart", "book", None),

@@ -105,7 +105,7 @@ class MedicalTab(BoxLayout):
         self.content.add_widget(title)
 
         row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(44), padding=(dp(10), dp(3)))
-        seg = SegmentedControl(["North Indian", "South Indian"], selected=self.store.chart_style,
+        seg = SegmentedControl(["North Indian", "South Indian", "East Indian"], selected=self.store.chart_style,
                                on_select=self._on_style)
         row.add_widget(seg)
         row.add_widget(BoxLayout())

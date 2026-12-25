@@ -336,11 +336,17 @@ def step_yogas(chart, reading, at):
     if not present:
         return tx("No classical yoga from the app's list is fully formed in your chart; that is common, and the chart is then "
                   "read through its houses, lords and periods.")
-    hard = [y for y in present if "dosha" in ((y.get("kb_entry") or {}).get("yoga_type") or "").lower()]
-    good = [y for y in present if y not in hard]
+    def nature(y):   # classical_yogas.json `nature` (Nov 2026); older entries fall back to "dosha" in the type
+        kb = y.get("kb_entry") or {}
+        return kb.get("nature") or ("challenging" if "dosha" in (kb.get("yoga_type") or "").lower() else "supportive")
+    hard = [y for y in present if nature(y) == "challenging"]
+    mixed = [y for y in present if nature(y) == "mixed"]
+    good = [y for y in present if y not in hard and y not in mixed]
     parts = []
     if good:
         parts.append(tr('Supportive yogas in your chart: {0}.', ", ".join(tx(y["name"]) for y in good[:6])))
+    if mixed:
+        parts.append(tr('Mixed yogas (they help and ask for care at once): {0}.', ", ".join(tx(y["name"]) for y in mixed[:6])))
     if hard:
         parts.append(tr('Challenging combinations (doshas) in your chart: {0}. These show areas that need care, not fixed '
                         'outcomes, and many have classical cancellations.', ", ".join(tx(y["name"]) for y in hard[:6])))

@@ -1,0 +1,31 @@
+Year Ahead	আগামী বছর
+Which months favour career, money, home	কোন মাস কর্ম, অর্থ, গৃহের পক্ষে
+Which parts of life are in focus in each month of a year, from your running dasha, the movement of Jupiter and Saturn, and your Ashtakvarga points. A guide to where to put your effort - not a promise that something will happen.	বছরের প্রতিটি মাসে জীবনের কোন দিকগুলি সামনে থাকছে, তা চলতি দশা, বৃহস্পতি ও শনির গতি এবং অষ্টকবর্গ বিন্দু থেকে দেখানো হয়। কোথায় পরিশ্রম দেবেন তার দিশা - কিছু ঘটবেই এমন প্রতিশ্রুতি নয়।
+=== Year Ahead {0} - {1} ===	=== আগামী বছর {0} - {1} ===
+{0} to {1}	{0} থেকে {1}
+Months	মাস
+Focus	গুরুত্ব
+Support	সহায়তা
+Career and work	কর্মজীবন
+Money and gains	অর্থ ও লাভ
+Home and property	গৃহ ও সম্পত্তি
+Study and skills	পড়াশোনা ও দক্ষতা
+Marriage and partnership	বিবাহ ও অংশীদারি
+Main focus	প্রধান বিষয়
+Some focus	কিছুটা গুরুত্ব
+Quiet	শান্ত
+Well supported	ভালো সহায়তা
+Needs effort	পরিশ্রম দরকার
+No clearly supported stretch this year: keep up steady work and do not force big moves.	এ বছর স্পষ্ট সহায়ক কোনো সময় নেই: নিয়মিত কাজ চালিয়ে যান, বড় পদক্ষেপে জোর করবেন না।
+Best stretch to act: {0}.	কাজে নামার সেরা সময়: {0}।
+Why: 	কারণ: 
+Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no chart can tell you about lottery numbers or accidents. Health, lifespan and children are not covered here.	একে আপনার নিজের প্রচেষ্টার সময় নির্দেশ হিসেবে পড়ুন। জ্যোতিষ যে ঘটনা আগে বলতে পারে তা বৈজ্ঞানিকভাবে প্রমাণিত নয়, এবং কোনো কুণ্ডলী লটারির নম্বর বা দুর্ঘটনার কথা বলতে পারে না। স্বাস্থ্য, আয়ু ও সন্তান এখানে ধরা হয়নি।
+rules house {0} of {1}	{1}-এর {0} নং ভাবের অধিপতি
+sits in house {0} of {1}	{1}-এর {0} নং ভাবে আছেন
+sub-period	অন্তর্দশা
+main period	মহাদশা
+{0} lord {1} {2}	{0}পতি {1} {2}
+{0} in {1} is activating this area	{1}-এ {0} এই বিষয়কে সক্রিয় করছে
+{0} transit from your Moon: {1}; Ashtakvarga points there: {2}	চন্দ্র থেকে {0}-এর গোচর: {1}; সেখানে অষ্টকবর্গ বিন্দু: {2}
+helpful	সহায়ক
+effortful	পরিশ্রমসাধ্য

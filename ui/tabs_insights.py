@@ -22,6 +22,8 @@ from ui.reading_mode import ReadingModeBar
 from ui.widgets import CaptionLabel, FlowTable, FlowText
 
 
+TEMPLATE_STYLES = {"north_template": "North Indian", "south_template": "South Indian", "east_template": "East Indian"}
+
 class _InsightPage(BoxLayout):
     """A scrolling page: caption, Compact/Detailed switch, then whatever `_build(chart, reading)` adds.
     An error is shown on the screen instead of leaving it blank."""
@@ -787,6 +789,48 @@ class VarshaphalTab(_InsightPage):
             self.refresh()
 
 
+class YearAheadTab(_InsightPage):
+    caption = ("Which parts of life are in focus in each month of a year, from your running dasha, the movement of Jupiter and "
+               "Saturn, and your Ashtakvarga points. A guide to where to put your effort - not a promise that something will happen.")
+    year = None
+
+    def _build(self, chart, reading):
+        import datetime
+        import year_ahead
+        from ui.theme import ThemedSpinner
+        today = datetime.date.today()
+        now = today.year
+        if self.year is None:
+            self.year = now + 1 if today.month >= 11 else now    # late in the year, people look ahead
+        years = [str(y) for y in range(now - 1, now + 11)]
+        spinner = ThemedSpinner(text=str(self.year), values=years, size_hint_y=None, height=dp(44))
+        spinner.bind(text=lambda inst, text: self._pick(int(text)))
+        self.page.add_widget(spinner)
+        self._text(tr('=== Year Ahead {0} - {1} ===', self.year, self._name(reading)))
+        detailed = reading_mode.current(self.store) == "detailed"
+        month = lambda m: tr('{0:%b}', datetime.date(self.year, m, 1))
+        span = lambda w: month(w["start"]) if w["start"] == w["end"] else tr('{0} to {1}', month(w["start"]), month(w["end"]))
+        for theme_row in year_ahead.year_ahead(chart, self.year):
+            self._text(tr('--- {0} ---', theme_row["title"]))
+            self._table(["Months", "Focus", "Support"], [0.34, 0.3, 0.36],
+                        [(span(w), year_ahead.LEVELS[w["level"]], year_ahead.TONES[w["tone"]] if w["level"] else "-")
+                         for w in theme_row["windows"]])
+            best = theme_row["best"]
+            if not best:
+                self._text(tx("No clearly supported stretch this year: keep up steady work and do not force big moves."))
+                continue
+            self._text(tr('Best stretch to act: {0}.', span(best)))
+            if detailed:
+                self._text(tx("Why: ") + " | ".join(best["why"]))
+        self._text(tx("Read this as timing for your own effort. Astrology is not scientifically proven to predict events, and no "
+                      "chart can tell you about lottery numbers or accidents. Health, lifespan and children are not covered here."))
+
+    def _pick(self, year):
+        if year != self.year:
+            self.year = year
+            self.refresh()
+
+
 class RemediesTab(_InsightPage):
     caption = ("What may help right now: only planets that are both weak or troubled in your chart AND active in your current periods are "
                "listed, with a gemstone only where it is traditionally safe and a stone-free alternative (mantra, charity, fast). Plus "
@@ -878,7 +922,7 @@ class LearnTab(_InsightPage):
         for sec in les["sections"]:
             self._text(tr('--- {0} ---', tx(sec[0])) + "\n" + tx(sec[1]))
             if len(sec) > 2:
-                self._diagram(None, "North Indian" if sec[2] == "north_template" else "South Indian")
+                self._diagram(None, TEMPLATE_STYLES[sec[2]])
         if les["id"] == "planets":
             self._planet_gallery()
         chart = self.store.current["chart"]
@@ -889,7 +933,7 @@ class LearnTab(_InsightPage):
                 self._text(tx("--- See it in your chart ---") + "\n" +
                            tr('[In your chart: {0}]', learn.try_in_chart(les["try"], chart, self.store.current["reading"])))
                 if les["id"] == "picture":
-                    for style in ("North Indian", "South Indian"):
+                    for style in ("North Indian", "South Indian", "East Indian"):
                         self._diagram(chart, style, tr('Your chart, {0} style', tx(style)))
         if les["id"] == "picture":
             self._button(tx("Open the full Chart picture guide"), lambda: self.show("picture"))
@@ -934,7 +978,7 @@ class LearnTab(_InsightPage):
         for n, sec in enumerate(learn.picture_guide(), start=1):
             self._text(tr('--- {0}. {1} ---', n, tx(sec["heading"])) + "\n" + tx(sec["text"]))
             if sec.get("diagram"):
-                self._diagram(None, "North Indian" if sec["diagram"] == "north_template" else "South Indian",
+                self._diagram(None, TEMPLATE_STYLES[sec["diagram"]],
                               tx("Teaching chart"))
             if sec.get("table") == "abbreviations":
                 self._table([tx("Short name"), tx("Planet")], [0.35, 0.65],

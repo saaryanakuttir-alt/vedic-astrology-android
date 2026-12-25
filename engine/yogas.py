@@ -1,5 +1,6 @@
 """
-yogas.py — detects all 24 classical yogas covered by classical_yogas.json
+yogas.py — detects the 24 original classical yogas covered by classical_yogas.json
+(YOGA-01..24; the 43 added in Nov 2026, YOGA-25..67, are in yogas_more.py)
 against a computed birth chart (the dict returned by
 birth_chart.compute_birth_chart).
 
@@ -13,8 +14,8 @@ documented classical variation in how strictly they're defined — where that
 matters, the function docstring says which variant is checked, matching
 what classical_yogas.json itself flags as the "pinned"/default reading.
 
-detect_all_yogas(chart) runs all 24 and returns them as a list, in
-YOGA-01..YOGA-24 order, ready to be joined against classical_yogas.json by
+detect_all_yogas(chart) runs all 67 (these 24 plus yogas_more.py) and returns them as a list, in
+YOGA-01..YOGA-67 order, ready to be joined against classical_yogas.json by
 `rule_engine.py`.
 """
 from astrology_tables import (
@@ -422,7 +423,7 @@ def detect_vish_yoga(chart):
 
 
 def detect_all_yogas(chart):
-    """Runs all 24 detectors, returns a list in YOGA-01..YOGA-24 order."""
+    """Runs all 67 detectors (24 here + 43 in yogas_more.py), returns a list in YOGA-01..YOGA-67 order."""
     results = [detect_gajakesari(chart)]
     for yoga_id, (planet, label) in _MAHAPURUSHA.items():
         results.append(_detect_mahapurusha(chart, yoga_id, planet, label))
@@ -444,5 +445,7 @@ def detect_all_yogas(chart):
     results.append(detect_kuja_dosha(chart))
     results.append(detect_guru_chandal(chart))
     results.append(detect_vish_yoga(chart))
+    from yogas_more import detect_more_yogas   # imported here: yogas_more uses this module's helpers
+    results.extend(detect_more_yogas(chart))
     results.sort(key=lambda r: int(r["id"].split("-")[1]))
     return results
