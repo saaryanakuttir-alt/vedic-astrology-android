@@ -1,4 +1,4 @@
-"""daily.py - the "Today and this month" card on Home, the calendar reminder button, and the
+"""daily.py - the "Today and this month" card on Home, and the
 "Check against your past" screen."""
 import datetime
 
@@ -9,7 +9,7 @@ from kivy.uix.boxlayout import BoxLayout
 
 import i18n
 from i18n import tr, tx
-from ui import calendar_add, theme
+from ui import theme
 from ui.app_state import PROFILE_LABELS
 from ui.tabs_insights import _InsightPage
 from ui.theme import ThemedButton, ThemedSpinner
@@ -38,25 +38,6 @@ def my_chart(store):
     if record is None:
         return None, ""
     return chart_from_inputs(record["inputs"]), (record["inputs"].get("name") or "").strip()
-
-
-def reminder_button(store, title, start, end):
-    """A button that puts the date range start..end into the phone's calendar."""
-    start = min(max(start, datetime.date.today()), end)        # a range already running starts today
-    day = lambda d: tr('{0:%d %b %Y}', d)
-    label = tr('Remind me: {0}', tr('{0} to {1}', day(start), day(end)))
-    button = ThemedButton(text=label, variant="secondary", size_hint_y=None, height=dp(42), font_size="13sp")
-
-    def press(*_):
-        note = tx("A date to watch from your chart. It is a time to pay attention, not a promise that something will happen.")
-        state, path = calendar_add.add(tr('Astrology: {0}', tx(title)), note, start, end, store.data_dir)
-        if state == "file":
-            button.text = tx("Calendar file saved")
-        elif state == "failed":
-            button.text = tx("No calendar app found on this phone")
-
-    button.bind(on_release=press)
-    return button
 
 
 class TodayCard(BoxLayout):
@@ -102,8 +83,9 @@ class TodayCard(BoxLayout):
         if dates:
             card.add_text(tx("Next dates to watch"))
             for item in dates:
-                card.add_text(tx(item["title"]))
-                card.add_widget(reminder_button(self.store, item["title"], item["start"], item["end"]))
+                start = max(item["start"], now)        # a range already running starts today
+                day = lambda d: tr('{0:%d %b %Y}', d)
+                card.add_text(tr('{0}: {1}.', tx(item["title"]), tr('{0} to {1}', day(start), day(item["end"]))))
         self.add_widget(card)
 
 

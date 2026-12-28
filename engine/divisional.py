@@ -38,7 +38,7 @@ for odd and even signs — the odd/even distinction only reverses which
 direction the 60 named deities/benefic-malefic labels are read in, which
 this module does not implement." D60 stays flagged below as the one varga
 still worth a second cross-check against a reference chart from established
-software (Jagannatha Hora / Parashara's Light) before relying on it, since
+software before relying on it, since
 even the best-sourced variant found here wasn't cross-confirmed against
 software source code.
 

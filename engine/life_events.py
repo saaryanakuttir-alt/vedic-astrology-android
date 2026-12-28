@@ -1,7 +1,6 @@
 """life_events.py - which years and date ranges favour the big life events, with the calculation behind each.
 
-Offline rule layer following the worked examples at the end of P.V.R. Narasimha Rao, "Vedic Astrology: An Integrated
-Approach" (Part 6), restated here as steps:
+Offline rule layer following the worked examples at the end of a standard textbook, restated here as steps:
   1. Dasa: which Vimsottari main period, sub-period and third-level period are linked to the event, in the birth chart
      and in the divisional chart of that subject (D-9 marriage, D-7 children, D-10 career, D-4 property);
   2. Transit: whether Jupiter (and Saturn) occupy or aspect the event's house or the sign holding its lord then;
@@ -318,7 +317,7 @@ METHOD = ("How the years are found, in simple words. Your life runs in planet pe
           "are connected with it in your birth chart and in the special chart for that subject, (2) Jupiter or Saturn, the "
           "two big slow planets, are touching that part of your chart at the time, and (3) the chart for that birthday "
           "year agrees. The more of these agree, the stronger the word used. The method follows the worked examples in "
-          "P.V.R. Narasimha Rao's textbook; its period dates differ by some months from the app's main tables, and its "
+          "a standard textbook; its period dates differ by some months from the app's main tables, and its "
           "author notes that such predictions can be wrong.")
 CAUTION = ("These are periods when the factors agree, not promises. If an event does not apply to you (for example you are "
            "already married, or do not plan children), skip it. A birth time that is a few minutes out can move the dates. "

@@ -838,10 +838,6 @@ class YearAheadTab(_InsightPage):
                 day = lambda d: tr('{0:%d %b}', d)
                 card.add_widget(Callout(tx("Dates to watch"), ", ".join(tr('{0} to {1}', day(a), day(b))
                                         for a, b in theme_row["dates"]), tone=number + 2))
-                from ui.daily import reminder_button
-                for a, b in theme_row["dates"]:
-                    if b >= today:
-                        card.add_widget(reminder_button(self.store, theme_row["title"], a, b))
             best = theme_row["best"]
             if not best:
                 card.add_text(tx("No clearly supported stretch this year: keep up steady work and do not force big moves."))

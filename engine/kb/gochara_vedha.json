@@ -6,7 +6,7 @@
   "note": "Favourable transit houses counted from the natal Moon sign (Janma Rashi), each paired with its Vedha (obstruction) house. If another planet transits the Vedha house at the same time, the good result is blocked; likewise a bad transit result is blocked when a planet occupies the matching favourable house (Vipareeta Vedha). Exceptions: the Sun and Saturn never cause Vedha to each other, nor do the Moon and Mercury (father-son pairs). This fills the KNOWLEDGE_GAPS.md item 'transit-based (Gochara) triggers' for remedy_plan.py. Tradition: Phaladeepika ch.26 and other standard texts; the same tables appear consistently across the references consulted. Rahu and Ketu follow the Saturn/Mars pattern (3, 6, 11). Ashtakavarga points refine these results and the app already computes them. Pairs are listed favourable house -> vedha house.",
   "verification_pass": {
     "performed": true,
-    "method": "Favourable houses and vedha pairs compared across several web references (vedic-astrology-wiki, onlinejyotish lesson 102, jagannathhora gochara page, indianastrologysoftware blog, a Phaladeepika-based transit summary). All agree on the favourable houses; the vedha pairing order matches the standard Phaladeepika tables.",
+    "method": "Favourable houses and vedha pairs compared across several web references (vedic-astrology-wiki, onlinejyotish lesson 102, indianastrologysoftware blog, a Phaladeepika-based transit summary). All agree on the favourable houses; the vedha pairing order matches the standard Phaladeepika tables.",
     "changes_made": [],
     "unchanged_after_verification": "No disagreement between sources on the favourable houses. Ketu is not listed separately in most sources; it is given the Rahu pattern here, as one source states that both follow Mars."
   },
@@ -14,7 +14,6 @@
   "sources": [
     "https://vedic-astrology-wiki.blogspot.com/2025/08/planets-in-different-houses-from-moon.html",
     "https://www.onlinejyotish.com/free-astrology/astrology-lessons/lesson_102.php",
-    "https://jagannathhora.com/gochara/",
     "https://blog.indianastrologysoftware.com/?p=210"
   ],
   "generated_at": "2026-11-07T20:00:00+01:00",

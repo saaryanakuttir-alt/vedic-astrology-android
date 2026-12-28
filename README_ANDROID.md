@@ -609,7 +609,7 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 ## 2.10.0 - Five new lessons
 
 * Learn Astrology gains: Judging one area of life; Arudha Lagna; Strength: direction and support; Timing; Muhurta. Plus four glossary terms and a note on prayer and gemstones.
-* Restated in our own words from P.V.R. Narasimha Rao, "Lessons on Vedic Astrology" vols. 1-2 (Arudha rule checked against his textbook).
+* Restated in our own words from a two-volume set of modern lessons (Arudha rule checked against a textbook).
 
 ## 2.10.0 - Major life events with years and calculations
 - Detailed Full Reading (screen and PDF, new section "Major life events"): windows with years for marriage, child birth,
@@ -630,4 +630,4 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 
 - Home has a **Today and this month** card (engine/today.py, ui/daily.py), for the Self chart or the last person generated as Self.
 - **Check Your Past** (engine/past_check.py): enter real event months; the app says whether its method marked them and compares with luck. Events stay on the phone (settings.json).
-- **Remind me** buttons on dates to watch open the phone calendar's new-event page (ui/calendar_add.py); no new Android permission.
+- 2.11.1 removed the "Remind me" calendar buttons at the owner's request; dates to watch are shown as plain date ranges.

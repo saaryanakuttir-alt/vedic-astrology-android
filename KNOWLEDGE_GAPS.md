@@ -82,7 +82,7 @@ Not a content gap so much as unfinished packaging: there's a "lite" edition now 
 
 ## Year Ahead (2.8.0)
 
-Method restated from P.V.R. Narasimha Rao, *Vedic Astrology: An Integrated Approach*, sections 13.4, 16.5 and 25.2-25.5. It is one modern author's teaching, not a BPHS verse check.
+Method restated from a modern textbook. It is one modern author's teaching, not a BPHS verse check.
 Open: the point values and cut-offs that turn the rules into Main focus / Some focus / Quiet are this app's own choice and have not been tested against real events; Venus, Mars and Mercury transits, argalas, arudhas, Varshaphal and Vimsottari pratyantardasha are not used; Books 1 and 2 (lessons) have not been mined yet.
 
 ## Year Ahead additions (2.9.0)
@@ -95,4 +95,4 @@ Selected teaching points only; the two volumes were not reviewed line by line. L
 
 ## Major life events (2.10.0)
 
-Follows the worked examples in Part 6 of P.V.R. Narasimha Rao's textbook (engine/life_events.py). Checked against only two dated marriage examples (charts 87 and 95): each has one of three windows on or near the actual date; the other windows are not borne out, and the yearly-chart scoring was adjusted after seeing example 1, so this is not an independent test. Child, career, property and travel windows are not tested against outcomes. Not computed: Narayana, Kalachakra, Sudarsana Chakra and Patyayini dasas, monthly and 60-hour charts. Weights and cut-offs are the app's own. This section uses 360-day dasa years; the rest of the app uses 365.25-day years. The v1.2 rule of no children predictions is reversed at the owner's request (favourable periods only; no number, sex, or yes/no). Lifespan and illness stay excluded. New Bengali wording needs owner review.
+Follows the worked examples in Part 6 of a modern textbook (engine/life_events.py). Checked against only two dated marriage examples (charts 87 and 95): each has one of three windows on or near the actual date; the other windows are not borne out, and the yearly-chart scoring was adjusted after seeing example 1, so this is not an independent test. Child, career, property and travel windows are not tested against outcomes. Not computed: Narayana, Kalachakra, Sudarsana Chakra and Patyayini dasas, monthly and 60-hour charts. Weights and cut-offs are the app's own. This section uses 360-day dasa years; the rest of the app uses 365.25-day years. The v1.2 rule of no children predictions is reversed at the owner's request (favourable periods only; no number, sex, or yes/no). Lifespan and illness stay excluded. New Bengali wording needs owner review.

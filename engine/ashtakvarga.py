@@ -18,17 +18,15 @@ sign). Summing the 8 contributors' bindus, sign by sign, gives planet
 P's 12-sign Bhinnashtakavarga row (each cell 0-8). Summing all 7
 planets' rows, sign by sign, gives the Sarvashtakavarga.
 
-The contribution tables below were verified against a reliable published
-source (vedastro.org's Ashtakavarga reference) and cross-checked two ways:
-  1. Each planet's per-contributor position-COUNT sums to that planet's
-     well-known classical Bhinnashtakavarga total (Sun=48, Moon=49,
-     Mars=39, Mercury=54, Jupiter=56, Venus=52, Saturn=39 — these 7
-     totals sum to the invariant grand total of 337).
-  2. The FULL COMPUTED TABLE (all 7 rows x 12 signs, 84 cells) was run
-     against a real reference chart (AstroSage kundli, native "Sammya":
-     Howrah, 29 May 1992, 07:06 IST) and matched EXACTLY, cell for cell,
-     including the printed Total row — see
-     tests/test_kundli_details.py's Ashtakavarga test.
+The contribution tables below follow Brihat Parashara Hora Shastra chapter 66.
+Some printed kundlis (for example AstroSage) use the variant attributed to
+Brihat Jataka for four entries: the Moon's table (from Moon, Mars, Jupiter)
+and Venus's table (from Mars). Their Moon, Venus and total rows therefore
+differ by a point in a few signs.
+
+Each planet's position count sums to its classical Bhinnashtakavarga total
+(Sun=48, Moon=49, Mars=39, Mercury=54, Jupiter=56, Venus=52, Saturn=39),
+337 in all. See tests/test_ashtakvarga.py.
 
 Rahu and Ketu are NOT part of the classical 7-planet Ashtakavarga system
 (this is standard — Ashtakavarga is defined only for the 7 physical
@@ -48,9 +46,9 @@ _CONTRIBUTIONS = {
         "Saturn": [1, 2, 4, 7, 8, 9, 10, 11], "Lagna": [3, 4, 6, 10, 11, 12],
     },
     "Moon": {
-        "Sun": [3, 6, 7, 8, 10, 11], "Moon": [1, 3, 6, 7, 10, 11],
-        "Mars": [2, 3, 5, 6, 9, 10, 11], "Mercury": [1, 3, 4, 5, 7, 8, 10, 11],
-        "Jupiter": [1, 4, 7, 8, 10, 11, 12], "Venus": [3, 4, 5, 7, 9, 10, 11],
+        "Sun": [3, 6, 7, 8, 10, 11], "Moon": [1, 3, 6, 7, 9, 10, 11],
+        "Mars": [2, 3, 5, 6, 10, 11], "Mercury": [1, 3, 4, 5, 7, 8, 10, 11],
+        "Jupiter": [1, 2, 4, 7, 8, 10, 11], "Venus": [3, 4, 5, 7, 9, 10, 11],
         "Saturn": [3, 5, 6, 11], "Lagna": [3, 6, 10, 11],
     },
     "Mars": {
@@ -73,7 +71,7 @@ _CONTRIBUTIONS = {
     },
     "Venus": {
         "Sun": [8, 11, 12], "Moon": [1, 2, 3, 4, 5, 8, 9, 11, 12],
-        "Mars": [3, 5, 6, 9, 11, 12], "Mercury": [3, 5, 6, 9, 11],
+        "Mars": [3, 4, 6, 9, 11, 12], "Mercury": [3, 5, 6, 9, 11],
         "Jupiter": [5, 8, 9, 10, 11], "Venus": [1, 2, 3, 4, 5, 8, 9, 10, 11],
         "Saturn": [3, 4, 5, 8, 9, 10, 11], "Lagna": [1, 2, 3, 4, 5, 8, 9, 11],
     },

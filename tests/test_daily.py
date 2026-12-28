@@ -1,4 +1,4 @@
-"""Today card, past-event check and calendar reminders."""
+"""Today card and past-event check."""
 import datetime as dt
 import os
 import sys
@@ -11,7 +11,6 @@ for p in (os.path.join(APP, "engine"), APP):
 import birth_chart  # noqa: E402
 import past_check  # noqa: E402
 import today  # noqa: E402
-from ui import calendar_add  # noqa: E402
 
 CHART = birth_chart.compute_birth_chart(name="A", birth_date=(1990, 6, 15), birth_time=(14, 30, 0),
                                         place_name="Mumbai", country_hint="IN")
@@ -51,10 +50,3 @@ def test_marked_windows_agree_with_life_events():
             assert past_check.score_moment(CHART, event, mid, cache)[0] == w["strength"]
             checked += 1
     assert checked
-
-
-def test_calendar_file(tmp_path):
-    state, path = calendar_add.add("Career, work", "note", dt.date(2027, 3, 1), dt.date(2027, 3, 5), str(tmp_path))
-    text = open(path, encoding="utf-8").read()
-    assert state == "file" and "DTSTART;VALUE=DATE:20270301" in text and "DTEND;VALUE=DATE:20270306" in text
-    assert "SUMMARY:Career\\, work" in text

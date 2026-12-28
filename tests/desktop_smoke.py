@@ -434,10 +434,7 @@ app.goto("home"); pump(30)
 home = app._screens["home"]
 blob = " ".join(texts(home))
 check("Today and this month" in blob and "THIS MONTH" in blob, "home: today and this month card")
-reminders = [w for w in walk(home) if getattr(w, "text", "").startswith("Remind me")]
-if reminders:
-    reminders[0].dispatch("on_release"); pump(6)
-    check(reminders[0].text == "Calendar file saved", "home: reminder button makes a calendar entry")
+check(not any(getattr(w, "text", "").startswith("Remind me") for w in walk(home)), "home: no reminder buttons")
 app.goto("remedies"); pump(12)
 btns = [w for w in walk(app._screens["remedies"]) if getattr(w, "text", "") == "Meditation & practice for your chart"]
 check(bool(btns), "remedies: links to Meditation & Practice")

@@ -8,7 +8,7 @@ RESEARCH / VERIFICATION NOTE — please read before treating this as
 gospel: unlike this project's core planet/house/dasha calculations,
 Ashtakoot has no single universally-published exact ruleset once you go
 past the broad structure. Multiple published sources (including
-Jagannatha Hora's own site) were checked while building this module, and
+one astrology software site) were checked while building this module, and
 several openly state that finer details vary between traditions/software.
 What's implemented, and how confident each part is:
 
@@ -22,7 +22,7 @@ What's implemented, and how confident each part is:
   - Yoni's "same animal" (4 pts) and its 7 classical enemy pairs (0 pts)
     are consistent everywhere. The finer 3-way split of every OTHER pair
     into "friendly" (3) / "neutral" (2) / "mildly unfriendly" (1) is
-    NOT consistently published anywhere found (even Jagannatha Hora's own
+    NOT consistently published anywhere found (even one software maker's own
     article says to "verify against the matching tool you use, as
     variations exist") — so this module scores every non-same,
     non-enemy pair as a flat "neutral" (2), a documented simplification.

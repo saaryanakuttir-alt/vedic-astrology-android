@@ -1,7 +1,6 @@
 """year_ahead.py - which life areas are in focus in each month of a year, and how much support they have.
 
-Offline rule layer over things the app already computes. The method follows standard Parashari timing as taught in
-P.V.R. Narasimha Rao, "Vedic Astrology: An Integrated Approach" (sections 13.4, 16.5, 25.2-25.5), restated here:
+Offline rule layer over things the app already computes. The method follows standard Parashari timing restated here:
   * a dasa / antardasa lord brings up the matters of the houses it rules or occupies, in the Rasi chart and in the
     divisional chart of that subject (D-10 career, D-4 home, D-24 study, D-9 marriage);
   * a slow planet transiting or aspecting a house (or the sign holding its lord) activates that house;
