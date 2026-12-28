@@ -804,7 +804,9 @@ class YearAheadTab(_InsightPage):
         now = today.year
         if self.year is None:
             self.year = now + 1 if today.month >= 11 else now    # late in the year, people look ahead
-        years = [str(y) for y in range(now - 1, now + 11)]
+        born = int(chart["birth_input"]["birth_date"][:4])
+        years = [str(y) for y in range(born, now + 11)]        # any year of this person's life
+        self.year = min(max(self.year, born), now + 10)
         spinner = ThemedSpinner(text=str(self.year), values=years, size_hint_y=None, height=dp(44))
         spinner.bind(text=lambda inst, text: self._pick(int(text)))
         self.page.add_widget(spinner)
@@ -814,7 +816,10 @@ class YearAheadTab(_InsightPage):
         import transits
         from ui.widgets import ReadingCard
         now_period = transits._running_dasha(chart, datetime.datetime(self.year, 7, 1))
-        if now_period:
+        child = self.year - born < 18
+        if child:
+            self._text(tx("You were under 18 in this year, so only home and study are shown."))
+        if now_period and not child:
             card = ReadingCard(tx("What this period means"), tone=0)
             card.add_text(plain.period(now_period["mahadasha"], now_period["antardasha"], chart))
             card.add_text(plain.weight_note())
@@ -823,6 +828,8 @@ class YearAheadTab(_InsightPage):
         span = lambda w: month(w["start"]) if w["start"] == w["end"] else tr('{0} to {1}', month(w["start"]), month(w["end"]))
         from ui.widgets import Callout, FlowTable, ReadingCard
         for number, theme_row in enumerate(year_ahead.year_ahead(chart, self.year)):
+            if child and theme_row["key"] not in ("home", "study"):
+                continue
             card = ReadingCard(tx(theme_row["title"]), tone=number)      # each area in its own tone
             table = FlowTable(["Months", "Focus", "Support"], [0.34, 0.3, 0.36], font_size="12sp", padding=(0, 0))
             table.set_rows([(span(w), year_ahead.LEVELS[w["level"]], year_ahead.TONES[w["tone"]] if w["level"] else "-")

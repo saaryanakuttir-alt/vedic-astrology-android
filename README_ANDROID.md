@@ -631,3 +631,8 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 - Home has a **Today and this month** card (engine/today.py, ui/daily.py), for the Self chart or the last person generated as Self.
 - **Check Your Past** (engine/past_check.py): enter real event months; the app says whether its method marked them and compares with luck. Events stay on the phone (settings.json).
 - 2.11.1 removed the "Remind me" calendar buttons at the owner's request; dates to watch are shown as plain date ranges.
+
+## Version 2.12.0
+
+- Year Ahead offers every year from birth (under 18: home and study only).
+- Detailed Full Reading and PDF: a year-by-year table of event chances since birth (engine/life_events.py year_table).

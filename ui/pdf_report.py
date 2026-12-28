@@ -555,6 +555,12 @@ def _events_section(doc, chart):
                              le.STRENGTH[w["strength"]]), bold=True, size=9.5)
             for i, (label, text) in enumerate(w["steps"], 1):
                 doc.paragraph(tr("{0}. {1} - {2}", i, label, text), size=8.5)
+    doc.ensure(90)
+    doc.paragraph("Year by year since birth", bold=True, color=GOLD, size=10.5)
+    doc.paragraph(le.YEARS_NOTE, size=9)
+    doc.table(["Year", "Age", "Periods", "Chances"],
+              [[str(r["year"]), str(r["age"]), " / ".join(r["periods"]), le.chances_text(r["chances"])]
+               for r in le.year_table(chart)], [40, 30, 100, 325])
     doc.paragraph(le.CAUTION, size=8.5, color=MUTED)
 
 

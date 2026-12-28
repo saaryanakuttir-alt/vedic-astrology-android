@@ -553,4 +553,10 @@ LABELS = list(LABELS) + [
     ('Missed: the method does not mark this month.', 'মেলেনি: পদ্ধতিটি এই মাস চিহ্নিত করে না।'),
     ('It marks about {0} of every 100 months for this kind of event.', 'এই ধরনের ঘটনার জন্য এটি প্রতি ১০০ মাসের প্রায় {0}টি চিহ্নিত করে।'),
     ('Why', 'কেন'),
+    ('--- Year by year since birth ---', '--- জন্ম থেকে বছরে বছরে ---'),
+    ('Each year since your birth, with the planet periods running then (main / sub) and how strongly the method points to each event. Past years let you compare it with what really happened.', 'জন্ম থেকে প্রতিটি বছর, সেই সময় কোন গ্রহের দশা চলছিল (প্রধান / অন্তর) এবং পদ্ধতিটি প্রতিটি ঘটনার দিকে কতটা ইঙ্গিত করে। অতীতের বছরগুলো বাস্তবের সঙ্গে মিলিয়ে দেখতে পারেন।'),
+    ('{0} (age {1}), {2} - {3}', '{0} (বয়স {1}), {2} - {3}'),
+    ('Childhood or outside the usual ages: not judged', 'শৈশব বা স্বাভাবিক বয়সের বাইরে: বিচার করা হয়নি'),
+    ('Nothing stands out', 'বিশেষ কিছু নেই'),
+    ('You were under 18 in this year, so only home and study are shown.', 'এই বছরে আপনার বয়স ১৮-র কম ছিল, তাই শুধু বাড়ি ও পড়াশোনা দেখানো হয়েছে।'),
 ]

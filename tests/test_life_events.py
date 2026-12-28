@@ -50,3 +50,12 @@ def test_no_forbidden_topics_in_the_text():
     text = le.events_text(CHART, START)
     banned = r"\b(death|die|maraka|miscarriage|childless|infertil\w*|son|daughter|boy|girl)\b"
     assert not re.search(banned, text, re.I)
+
+
+def test_year_table_runs_from_birth_and_skips_childhood():
+    born = int(CHART["birth_input"]["birth_date"][:4])
+    rows = le.year_table(CHART, START)
+    assert [r["year"] for r in rows] == list(range(born, START.year + le.HORIZON_YEARS + 1))
+    assert all(r["chances"] is None for r in rows if r["age"] < 18)
+    assert any(r["chances"] for r in rows if r["year"] < START.year)
+    assert all(r["periods"] for r in rows)

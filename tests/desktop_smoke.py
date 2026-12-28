@@ -422,6 +422,11 @@ ps.show_advanced = False; ps.refresh(); pump(6)
 app.goto("yearahead"); pump(16)
 blob = " ".join(texts(app._screens["yearahead"]))
 check("Year Ahead" in blob and "Career and work" in blob and "hit an error" not in blob, "year ahead: shows themed month windows")
+ya = app._screens["yearahead"]
+born = int(app.store.current["chart"]["birth_input"]["birth_date"][:4])
+ya._pick(born + 5); pump(16)
+blob = " ".join(texts(ya))
+check("under 18" in blob and "Career and work" not in blob and "hit an error" not in blob, "year ahead: a childhood year from birth")
 app.goto("past"); pump(12)
 pa = app._screens["past"]
 check("No events added yet" in " ".join(texts(pa)), "past check: empty state")

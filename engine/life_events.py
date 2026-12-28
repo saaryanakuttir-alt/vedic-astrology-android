@@ -240,8 +240,8 @@ def _birth_moment(chart):
     return local.replace(tzinfo=zoneinfo.ZoneInfo(tz)).astimezone(_dt.timezone.utc).replace(tzinfo=None)
 
 
-def windows(chart, event, start=None, years=HORIZON_YEARS, cache=None):
-    """The best (at most MAX_WINDOWS) date ranges for `event`, in date order. Each is
+def windows(chart, event, start=None, years=HORIZON_YEARS, cache=None, limit=MAX_WINDOWS):
+    """The best (at most `limit`; None for all) date ranges for `event`, in date order. Each is
     {"start", "end", "years", "age", "strength", "score", "steps": [(heading, text)]}."""
     start = start or _dt.datetime.combine(_dt.date.today(), _dt.time())
     born = _birth_date(chart)
@@ -278,7 +278,7 @@ def windows(chart, event, start=None, years=HORIZON_YEARS, cache=None):
         found.append(scored[0])
     found.sort(key=lambda c: (-c[0], c[1]))
     out = []
-    for total, a, b, maha, antar, praty, t_why, y_score, y_why, year in found[:MAX_WINDOWS]:
+    for total, a, b, maha, antar, praty, t_why, y_score, y_why, year in found[:limit]:
         steps = []
         for label, lord in ((tx("Main period"), maha), (tx("Sub-period"), antar), (tx("Third-level period"), praty)):
             why = linked[lord][1]
@@ -306,6 +306,51 @@ def life_events(chart, start=None, years=HORIZON_YEARS):
             continue
         out.append({"key": event[0], "title": event[1], "windows": windows(chart, event, now, years, cache)})
     return out
+
+
+_RANK = {"possible": 1, "good": 2, "strong": 3}
+
+
+def year_table(chart, start=None, ahead=HORIZON_YEARS):
+    """Every calendar year from birth to `ahead` years from now: [{"year", "age", "periods", "chances"}].
+
+    "chances" is [(event title, strength)] for the events a window falls in that year, strongest first. It is None for
+    years in which no event is inside its usual ages (childhood), because those are not judged at all."""
+    now = start or _dt.datetime.combine(_dt.date.today(), _dt.time())
+    born = _birth_date(chart)
+    last = now.year + ahead
+    cache, found, rated = _Cache(chart), {}, set()
+    for event in EVENTS:
+        first_age, last_age = event[2]
+        low = born + _dt.timedelta(days=365.25 * first_age)
+        high = born + _dt.timedelta(days=365.25 * (last_age + 1))
+        rated.update(range(low.year, min(high.year, last) + 1))
+        for w in windows(chart, event, born, last + 1 - born.year, cache, limit=None):
+            for year in range(w["start"].year, min(w["end"].year, last) + 1):
+                cell = found.setdefault(year, {})
+                if _RANK[w["strength"]] > _RANK.get(cell.get(event[1]), 0):
+                    cell[event[1]] = w["strength"]
+    rows = []
+    for year in range(born.year, last + 1):
+        lords = []
+        running = transits._running_dasha(chart, max(_dt.datetime(year, 7, 1), _birth_moment(chart)))
+        if running:
+            lords = [running["mahadasha"], running["antardasha"]]
+        chances = sorted(found.get(year, {}).items(), key=lambda kv: -_RANK[kv[1]]) if year in rated else None
+        rows.append({"year": year, "age": year - born.year, "periods": lords, "chances": chances})
+    return rows
+
+
+def chances_text(chances):
+    if chances is None:
+        return tx("Childhood or outside the usual ages: not judged")
+    if not chances:
+        return tx("Nothing stands out")
+    return "; ".join(tr("{0}: {1}", tx(title), STRENGTH[strength]) for title, strength in chances)
+
+
+YEARS_NOTE = ("Each year since your birth, with the planet periods running then (main / sub) and how strongly the method "
+              "points to each event. Past years let you compare it with what really happened.")
 
 
 def date_range(w):
@@ -340,6 +385,12 @@ def events_text(chart, start=None, years=HORIZON_YEARS, name=""):
                             STRENGTH[w["strength"]]))
             for i, (label, text) in enumerate(w["steps"], 1):
                 lines.append(tr("{0}. {1} - {2}", i, label, text))
+    lines.append("")
+    lines.append(tr("--- Year by year since birth ---"))
+    lines.append(tx(YEARS_NOTE))
+    for row in year_table(chart, start, years):
+        lines.append(tr("{0} (age {1}), {2} - {3}", row["year"], row["age"], " / ".join(tx(l) for l in row["periods"]),
+                        chances_text(row["chances"])))
     lines.append("")
     lines.append(tx(CAUTION))
     return "\n\n".join(x for x in lines if x)          # one paragraph per line, so the screen keeps each step separate
