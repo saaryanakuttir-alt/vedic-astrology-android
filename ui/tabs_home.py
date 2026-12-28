@@ -68,6 +68,7 @@ HOME_GROUPS = [
         ("varshaphal", "Varshaphal", "Your year, lord of the year, Sahams", "calendar", None),
         ("lalkitab", "Lal Kitab", "Houses, debts, 35-year cycle, yearly chart", "book", None),
         ("predictions", "Predictions", "Any date, year & transits", "calendar", None),
+        ("past", "Check Your Past", "Did the timing match your life?", "clock", None),
     ]),
     ("STRENGTH, DOSHAS & REMEDIES", [
         ("relations", "Planet by Planet", "Good, mixed or needs care?", "gem", None),
@@ -247,6 +248,11 @@ class HomeScreen(BoxLayout):
 
         self.hero = _Hero(store, goto)
         body.add_widget(self.hero)
+        self.today = None
+        if edition.visible("past"):           # the daily card and past check are Premium-only
+            from ui.daily import TodayCard
+            self.today = TodayCard(store)
+            body.add_widget(self.today)
         sub_text = (tx("Your birth-chart engine and classical interpretive library.") if edition.EDITION == "full" else
                     tx("Compact edition: generate your chart, every divisional-chart diagram, and planet/house "
                        "placements - fully offline. Yogas, dashas, the full readings, doshas & remedies and family "
@@ -301,6 +307,8 @@ class HomeScreen(BoxLayout):
 
     def refresh(self):
         self.hero.update()
+        if self.today is not None:
+            self.today.update()
         # v2.3: the first cards drift in one after another (the screen itself already slides in)
         theme.stagger(self._cards[:8], step=0.04, start=0.08)
 

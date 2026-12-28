@@ -287,25 +287,40 @@ class FullReadingTab(_BaseReportTab):
         lines.append(tr('Ascendant: {0} ({1:.2f} degrees)\n', r['ascendant']['sign'], r['ascendant']['degree_in_sign']))
 
         chart = self.store.current["chart"]
-        if chart is not None and reading_mode.current(self.store) == "detailed":
-            import life_events
-            lines.append("\n" + life_events.events_text(chart) + "\n")
-
-        lines.append(tx("\n--- Planets ---"))
-        for planet, detail in r["planets"].items():
-            lines.append(tr('\n{0}: {1}, house {2} ({3} pada {4})', planet, detail['sign'], detail['house'], detail['nakshatra'], detail['nakshatra_pada']))
-            if detail["in_sign"]:
-                lines.append(tr('   {0}', detail['in_sign'].get('effects') or detail['in_sign']['summary']))
-            if detail["in_house"]:
-                lines.append(tr('   {0}', detail['in_house'].get('effects') or detail['in_house']['summary']))
+        detailed = reading_mode.current(self.store) == "detailed"
+        if chart is not None:
+            import datetime
+            import extras
+            import plain
+            import transits
+            now = transits._running_dasha(chart, datetime.datetime.utcnow())
+            if now:
+                lines.append(tr('--- {0} ---', tx("What this period means")) + "\n"
+                             + plain.period(now["mahadasha"], now["antardasha"], chart) + "\n")
+                lines.append(plain.weight_note() + "\n")
+            if detailed:
+                import life_events
+                lines.append("\n" + life_events.events_text(chart) + "\n")
+            cons = extras.planet_considerations(chart)
+            lines.append(tx("\n--- Planets ---"))
+            for planet, detail in r["planets"].items():
+                means, reason = plain.placement(cons[planet])
+                lines.append(tr('\n{0}: {1}, house {2} ({3} pada {4})', planet, detail['sign'], detail['house'], detail['nakshatra'], detail['nakshatra_pada']))
+                lines.append(means)
+                if detailed:
+                    lines.append(tr('{0}: {1}', tx("Why the chart says so"), reason))
+            lines.append(tr('\n\n--- {0} ---', tx("Your twelve life areas")))
+            for house, hl in r["house_lords"].items():
+                lines.append(tr('\n{0}: {1}', tr('{0} house', extras.ordinal(house)), plain.area_link(house, hl["placed_in_house"])))
 
         lines.append(tx("\n\n--- Yogas present ---"))
-        if r.get("yogas_plain_summary"):
-            lines.append(r["yogas_plain_summary"])
         present = [y for y in r["yogas"] if y["present"]]
         if present:
+            import plain
             for y in present:
-                lines.append(tr('\n{0} {1}: {2}', y['id'], y['name'], y['details']))
+                lines.append(tr('\n{0}: {1}', y['name'], plain.yoga(y['id'])))
+                if detailed:
+                    lines.append(y['details'])
         else:
             lines.append(tx("\n(none of the checked yogas are formed in this chart)"))
 

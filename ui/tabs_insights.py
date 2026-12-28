@@ -227,7 +227,7 @@ def planet_effect_widgets(store, chart, reading, focus=None):
     for e in planet_effects.planet_effects(chart, reading, focus):
         widgets.append(PlanetBanner(e["banner"]))
         for label, text in e["sections"]:
-            if compact and label not in (planet_effects.GLANCE, planet_effects.SIMPLE):
+            if compact and label not in (tx(planet_effects.GLANCE), tx(planet_effects.SIMPLE)):
                 continue
             widgets.append(SectionLabel(label))
             body = FlowText()
@@ -810,6 +810,15 @@ class YearAheadTab(_InsightPage):
         self.page.add_widget(spinner)
         self._text(tr('=== Year Ahead {0} - {1} ===', self.year, self._name(reading)))
         detailed = reading_mode.current(self.store) == "detailed"
+        import plain
+        import transits
+        from ui.widgets import ReadingCard
+        now_period = transits._running_dasha(chart, datetime.datetime(self.year, 7, 1))
+        if now_period:
+            card = ReadingCard(tx("What this period means"), tone=0)
+            card.add_text(plain.period(now_period["mahadasha"], now_period["antardasha"], chart))
+            card.add_text(plain.weight_note())
+            self._card(card)
         month = lambda m: tr('{0:%b}', datetime.date(self.year, m, 1))
         span = lambda w: month(w["start"]) if w["start"] == w["end"] else tr('{0} to {1}', month(w["start"]), month(w["end"]))
         from ui.widgets import Callout, FlowTable, ReadingCard
@@ -824,11 +833,15 @@ class YearAheadTab(_InsightPage):
                 if w["level"]:
                     expected.setdefault(w["expect"], []).append(span(w))
             if expected:
-                card.add_callout(tx("What may show up"), "\n".join(tr('{0}: {1}.', ", ".join(m), e) for e, m in expected.items()))
+                card.add_callout(tx("What to expect"), "\n".join(tr('{0}: {1}.', ", ".join(m), e) for e, m in expected.items()))
             if theme_row["dates"]:
                 day = lambda d: tr('{0:%d %b}', d)
                 card.add_widget(Callout(tx("Dates to watch"), ", ".join(tr('{0} to {1}', day(a), day(b))
                                         for a, b in theme_row["dates"]), tone=number + 2))
+                from ui.daily import reminder_button
+                for a, b in theme_row["dates"]:
+                    if b >= today:
+                        card.add_widget(reminder_button(self.store, theme_row["title"], a, b))
             best = theme_row["best"]
             if not best:
                 card.add_text(tx("No clearly supported stretch this year: keep up steady work and do not force big moves."))

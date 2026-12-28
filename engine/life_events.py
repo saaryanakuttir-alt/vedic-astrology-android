@@ -40,7 +40,7 @@ EVENTS = (
     ("travel", "Long journey, relocation or living abroad", (18, 70), (9, 12), None, (), "Rahu", None, "Paradesha", (9, 12)),
 )
 TITLES = tbl({e[0]: e[1] for e in EVENTS})
-STRENGTH = tbl({"strong": "Strong", "good": "Good", "possible": "Possible"})
+STRENGTH = tbl({"strong": "Very likely", "good": "Likely", "possible": "Possible"})
 
 
 def _idx(sign):
@@ -313,12 +313,13 @@ def date_range(w):
     return tr("{0:%d %b %Y} to {1:%d %b %Y}", w["start"], w["end"])
 
 
-METHOD = ("How these are worked out, following the worked examples in P.V.R. Narasimha Rao's textbook: (1) your Vimshottari "
-          "main, sub and third-level period lords must be linked to the event in the birth chart and in that subject's "
-          "divisional chart; (2) Jupiter or Saturn must be activating the event's house by transit; (3) the yearly chart of "
-          "that birthday year is checked for agreement. The textbook also uses other dasa systems that this app does not "
-          "calculate, and its author notes that such predictions can be wrong. Like the textbook, this section counts dasa "
-          "years as 360 days, so its period dates differ by some months from the app's main dasha tables.")
+METHOD = ("How the years are found, in simple words. Your life runs in planet periods: long ones, shorter ones inside "
+          "them, and still shorter ones inside those. An event is picked out when (1) the planets running those periods "
+          "are connected with it in your birth chart and in the special chart for that subject, (2) Jupiter or Saturn, the "
+          "two big slow planets, are touching that part of your chart at the time, and (3) the chart for that birthday "
+          "year agrees. The more of these agree, the stronger the word used. The method follows the worked examples in "
+          "P.V.R. Narasimha Rao's textbook; its period dates differ by some months from the app's main tables, and its "
+          "author notes that such predictions can be wrong.")
 CAUTION = ("These are periods when the factors agree, not promises. If an event does not apply to you (for example you are "
            "already married, or do not plan children), skip it. A birth time that is a few minutes out can move the dates. "
            "Lifespan and illness are never predicted.")

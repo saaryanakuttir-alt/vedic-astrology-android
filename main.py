@@ -54,6 +54,7 @@ import edition
 import i18n
 from ui import fonts, i18n_hook, keyboard, theme
 from ui.app_state import ProfileStore
+from ui.daily import PastEventsTab
 from ui.tabs_chart import ChartTab
 from ui.tabs_entry import EntryScreen
 from ui.tabs_extra import MedicalTab, PredictionsTab, RelationshipTab
@@ -169,6 +170,7 @@ class VedicAstrologyApp(App):
             "nature": ("Your Nature", lambda: NatureTab(self.store)),
             "varshaphal": ("Varshaphal - Your Year", lambda: VarshaphalTab(self.store)),
             "yearahead": ("Year Ahead", lambda: YearAheadTab(self.store)),
+            "past": ("Check Against Your Past", lambda: PastEventsTab(self.store)),
             "kp": ("KP System", lambda: KPTab(self.store)),
             "kphorary": ("KP Horary (1-249)", lambda: KPHoraryTab(self.store)),
             "lalkitab": ("Lal Kitab", lambda: LalKitabTab(self.store)),

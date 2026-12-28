@@ -526,6 +526,8 @@ class EntryScreen(BoxLayout):
         self.store.profiles[pid]["chart"] = chart
         self.store.profiles[pid]["reading"] = reading
         saved = self.store.saved.save(inp)
+        if saved and pid == "self":
+            self.store.settings.set("my_saved_id", saved["id"])     # whose day Home shows
         self._set_status(tr('Chart generated for {0} ({1}) - Ascendant {2} {3:.2f} degrees.', PROFILE_LABELS[pid], name, chart['ascendant']['sign'], chart['ascendant']['degree_in_sign'])
                          + (" Details saved." if saved else ""))
         if not quiet:

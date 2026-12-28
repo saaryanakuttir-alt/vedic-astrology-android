@@ -75,7 +75,7 @@ def test_house_and_sign_views_are_separate(chart, reading):
         assert any(l.startswith(h["planet"] + " in the ") for l in hl) and not any(l.startswith(h["planet"] + " in the ") for l in sl)
         assert any(l.startswith(h["planet"] + " in ") and " in the " not in l for l in sl)
         assert "What it rules and looks at" in hl and "What it rules and looks at" not in sl
-        assert hl[0] == pe.GLANCE == sl[0] and hl[-1] == pe.SIMPLE == sl[-1]
+        assert hl[:2] == [pe.GLANCE, pe.SIMPLE] == sl[:2]
 
 
 def test_planet_effects_have_clear_sections_for_every_planet(chart, reading):
@@ -83,9 +83,9 @@ def test_planet_effects_have_clear_sections_for_every_planet(chart, reading):
     assert [e["planet"] for e in effects] == ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
     for e in effects:
         labels = [label for label, _ in e["sections"]]
-        assert labels[0] == pe.GLANCE and labels[-1] == pe.SIMPLE, e["planet"]
+        assert labels[:2] == [pe.GLANCE, pe.SIMPLE], e["planet"]
         assert any("house" in l and e["planet"] in l for l in labels), e["planet"]      # house section
-        assert "What it rules and looks at" in labels and "What may happen" in labels
+        assert "What it rules and looks at" in labels
         assert e["banner"].startswith(e["planet"].upper())
     sun = " ".join(t for _, t in effects[0]["sections"])
     assert "12th house" in sun and FORBIDDEN.search(pe.planet_effects_text(chart, reading)) is None

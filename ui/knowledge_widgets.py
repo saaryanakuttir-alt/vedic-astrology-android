@@ -122,9 +122,9 @@ class GocharaCard(_Card):
 
     def __init__(self, forecast, **kwargs):
         super().__init__(tr('Transits from your Moon ({0})', forecast["moon_sign"]),
-                         tx("Classical Gochara: each planet's house counted from your birth Moon. A good transit is "
-                            "held back when another planet sits in its Vedha (obstruction) house; a hard one is eased "
-                            "the same way (Vipareeta Vedha)."), **kwargs)
+                         tx("Where each planet is on this day, counted from your Moon sign. Fast planets move on within days or weeks; "
+                            "Saturn (about two and a half years a sign) and Jupiter (about a year) matter much longer. 'Held back' "
+                            "means another planet is blocking a good or bad effect for now."), **kwargs)
         pt = forecast["planet_transits"]
         self.rows = {}
         for p in PLANETS:

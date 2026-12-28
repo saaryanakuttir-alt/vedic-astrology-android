@@ -13,6 +13,7 @@ from kivy.uix.label import Label
 from kivy.uix.scrollview import ScrollView
 from kivy.metrics import dp
 
+import plain
 from ui.widgets import SimpleTable, FlowTable, FlowText, CaptionLabel, LongText
 from ui.theme import ThemedCheckBox as CheckBox
 from ui import theme
@@ -263,69 +264,56 @@ class HousesTab(_BaseTableTab):
 
 
 class YogasTab(BoxLayout):
+    """Every yoga as its own card, in full: nothing is cut short and the whole page scrolls."""
+
     def __init__(self, store, **kwargs):
         super().__init__(orientation="vertical", **kwargs)
         self.store = store
         self.add_widget(CaptionLabel(
-            tx("'Yogas' are specific planetary combinations that classical texts link to "
-            "particular life themes (e.g. leadership, wealth, obstacles) when present. Compact shows just the first "
-            "sentence of each meaning.")
+            tx("A 'yoga' is a special planet combination. Each one found in your chart is explained below. Compact keeps "
+               "the meaning; Detailed adds how it is formed and what the old books say.")
         ))
         self.mode_bar = ReadingModeBar(store, lambda: self.refresh())
         self.add_widget(self.mode_bar)
-        # Rebuilt fresh each refresh() rather than mutated - same "never
-        # mutate .text on an already-rendered Label" pattern as widgets.py's
-        # LongText/SimpleTable (see LongText's own comment for why this
-        # project specifically avoids that).
-        self.summary_area = BoxLayout(orientation="vertical", size_hint_y=None, height=dp(28))
-        self.add_widget(self.summary_area)
-
         toggle_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(40))
         self.only_present_check = CheckBox(active=True)
         self.only_present_check.bind(active=lambda *_: self.refresh())
         toggle_row.add_widget(Label(text="Show only present yogas", size_hint_x=0.8))
         toggle_row.add_widget(self.only_present_check)
         self.add_widget(toggle_row)
-        self.table = SimpleTable(["ID", "Name", "Present", "Details"], [0.08, 0.22, 0.1, 0.6])
-        self.add_widget(self.table)
+        self.text_view = LongText()
+        self.add_widget(self.text_view)
 
-    def _set_summary(self, text):
-        self.summary_area.clear_widgets()
-        label = Label(text=text, size_hint_y=None, halign="left", valign="middle", bold=True,
-                      color=theme.GOLD_SOFT, text_size=(None, None), padding=(dp(12), dp(4)))
-        label.bind(texture_size=lambda inst, ts: setattr(label, "height", max(dp(28), ts[1] + dp(8))))
-        label.bind(width=lambda inst, w: setattr(label, "text_size", (w, None)))
-        # The box must keep following the label's height as the text wraps at the
-        # real width; setting it once (before wrapping) let the label grow out of
-        # its box and print over the caption above and the checkbox below.
-        label.bind(height=lambda inst, h: setattr(self.summary_area, "height", h))
-        self.summary_area.add_widget(label)
-        self.summary_area.height = label.height
+    def _card(self, y, detailed):
+        kb = y.get("kb_entry") or {}
+        parts = [tr('--- {0} ---', tx(y["name"]))]
+        if y["present"]:
+            parts.append(tr('[{0}: {1}]', tx("What this means for you"), plain.yoga(y["id"])))
+            parts.append(tr('{0}: {1}', tx("Why it is in your chart"), y["details"]))
+        else:
+            parts.append(tr('{0}: {1}', tx("Not in your chart. It would mean"), plain.yoga(y["id"])))
+            parts.append(y["details"])
+        if detailed:
+            for label, field in (("How it forms", "formation"), ("What the old books say", "effects"),
+                                 ("Keep in mind", "strength_modifiers_and_cautions")):
+                if kb.get(field):
+                    parts.append(tr('{0}: {1}', tx(label), tx(kb[field])))
+        return "\n\n".join(parts)
 
     def refresh(self):
         self.mode_bar.sync()
         reading = self.store.current["reading"]
         if reading is None:
-            self._set_summary("")
-            self.table.set_rows([("", "No chart generated yet.", "", "")])
+            self.text_view.set_text(tx("No chart generated yet."))
             return
-        self._set_summary(reading.get("yogas_plain_summary", ""))
-        only_present = self.only_present_check.active
-        rows = []
-        for y in reading["yogas"]:
-            if only_present and not y["present"]:
-                continue
-            # explanation (formation + classical effects + any cautions,
-            # from classical_yogas.json's own kb_entry) is the fuller
-            # "what does this yoga actually mean" text; details is just
-            # the short computed fact ("Jupiter is in house 4 from
-            # Moon..."). Show both - the fact first, then what it means.
-            text = y["details"]
-            if y.get("explanation"):
-                more = y["explanation"] if reading_mode.current(self.store) == "detailed" else reading_mode.first_sentence(y["explanation"])
-                text = f"{text} — {more}"
-            rows.append((y["id"], y["name"], "Yes" if y["present"] else "No", text))
-        self.table.set_rows(rows)
+        detailed = reading_mode.current(self.store) == "detailed"
+        present = [y for y in reading["yogas"] if y["present"]]
+        shown = list(present)
+        if not self.only_present_check.active:
+            shown += [y for y in reading["yogas"] if not y["present"]]
+        head = tr('=== Yogas in your chart: {0} ===', len(present))
+        names = "\n\n".join(f"{n}. {tx(y['name'])}" for n, y in enumerate(present, 1))
+        self.text_view.set_text("\n\n".join([head, names] + [self._card(y, detailed) for y in shown]))
 
 
 class DashaTab(_BaseTableTab):

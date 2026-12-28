@@ -38,6 +38,8 @@ import datetime as _dt
 import chara_karaka
 import combustion
 import maitri
+import extras
+import plain
 import upaya
 import relationship_themes
 import doshas
@@ -415,6 +417,9 @@ def _yoga_readings(chart, warnings):
             if kb_entry.get("strength_modifiers_and_cautions"):
                 bits.append(tr('Worth noting: {0}', kb_entry['strength_modifiers_and_cautions']))
             explanation = " ".join(bits) or None
+            meaning = plain.yoga(result["id"])
+            if meaning:
+                explanation = tr("{0}: {1}", tx("What this means for you"), meaning) + (" " + explanation if explanation else "")
         readings.append({
             "id": result["id"],
             "name": kb_entry["name"] if kb_entry else result["id"],
@@ -1615,36 +1620,34 @@ def _build_life_predictions(chart, planets_reading, house_lords, yogas, dasha, k
             + tx(", which colors the timing and flavor of this area for the corresponding period of life.")
         )
 
+    cons = extras.planet_considerations(chart)
+
     def area(title, house_nums, planet_names, extra_yoga_ids=(), closing="", area_word=""):
+        means = [plain.meaning(p, cons[p]["house"], cons[p]["score"]) for p in planet_names[:1]]
+        gloss = _plain_life_gloss(house_lords, house_nums[0], area_word) if area_word and house_nums else ""
+        if not means:                      # no key planet for this area: the ruling planet of its first house speaks
+            lord = house_lords[house_nums[0]]["lord"]
+            means = [plain.meaning(lord, cons[lord]["house"], cons[lord]["score"])]
+        answer = " ".join(([gloss] if gloss else []) + means)
         bits = []
         for h in house_nums:
-            t = _hl_text(house_lords, h)
-            if t:
-                bits.append(tr('Through {0}', t))
+            hl = house_lords[h]
+            bits.append(tr('{0} house: its ruler {1} sits in your {2} house. {3}', ordinal(h), hl['lord'],
+                           ordinal(hl['placed_in_house']), plain.area_link(h, hl['placed_in_house'])))
         for p in planet_names:
-            t = _planet_text(planets_reading, p)
-            if t:
-                bits.append(t)
+            c = cons[p]
+            bits.append(tr('{0}: {1}', p, plain.why(p, c["house"], c["relation"], c["combust"], c["retrograde"])))
         present_yogas = [y for y in yogas if y["present"] and y["id"] in extra_yoga_ids]
         for y in present_yogas:
-            bits.append(tr('{0} is present in this chart: {1}', y['name'], y['details']))
-        text = " ".join(bits)
+            bits.append(tr('{0} is present in this chart: {1}', y['name'], plain.yoga(y['id']) or y['details']))
+        text = "\n\n".join(bits)
         if closing:
-            text = text + " " + closing
-        # A genuinely simplified reading of the key placement for this area
-        # (see _plain_life_gloss) - a plain-language explanation of what the
-        # dense classical text above actually means, not a topic
-        # description. Appended in [brackets] at the END of the professional
-        # text, never replacing it (explicit user feedback: keep the dense
-        # writing intact, add the gist in brackets after it, not before it
-        # or instead of it). Also exposed separately as `plain_gloss` (the
-        # unbracketed sentence) in case a UI wants it on its own.
-        gloss = _plain_life_gloss(house_lords, house_nums[0], area_word) if area_word and house_nums else ""
-        if gloss:
-            text = text + tr('\n\n[{0}]', gloss)
+            text = text + "\n\n" + closing
+        # The plain answer leads; the reasons follow (Compact mode keeps the answer only).
+        text = tr('[{0}: {1}]', tx("What this means for you"), answer) + "\n\n" + text
         return {
             "title": title, "houses_considered": list(house_nums), "planets_considered": list(planet_names),
-            "text": text.strip(), "plain_gloss": gloss or None,
+            "text": text.strip(), "plain_gloss": answer,
         }
 
     predictions = {
@@ -1826,7 +1829,7 @@ def _yogas_plain_summary(yogas_present):
     ]
     for y in yogas_present:
         kb = y.get("kb_entry") or {}
-        gist = _first_sentence(kb.get("effects"))
+        gist = plain.yoga(y.get("id")) or _first_sentence(kb.get("effects"))
         lines.append(f"  • {tx(y['name'])}" + (f" — {gist}" if gist else ""))
     return "\n".join(lines)
 

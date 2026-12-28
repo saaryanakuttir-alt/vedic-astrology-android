@@ -11,6 +11,7 @@ leaves those out on purpose (see tests/test_engine_content.py).
 import datetime as _dt
 
 import ephemeris
+import plain
 from astrology_tables import (
     DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS, SIGN_LORD, aspect_distances_for,
 )
@@ -94,39 +95,18 @@ _SIGNIFIES = tbl({
     "Ketu": "detachment, intuition, letting go and spiritual interest",
 })
 
-# What may happen when the planet is doing well / mixed / needs care. Always tendencies.
-_EFFECTS = tbl({
-    "Sun": ("Your confidence can be steady and people may naturally look up to you. Health and vitality tend to be decent and dealings with bosses or authorities can go smoothly.",
-            "Confidence may come and go. Some periods bring recognition, others make you feel overlooked, so results tend to depend on how consistently you put yourself forward.",
-            "You may sometimes doubt yourself or clash with authority figures, and energy can dip. Building routines, morning sunlight and small confidence wins usually help."),
-    "Moon": ("Your mind tends to be calm and caring, emotions are easier to handle and home life may feel comforting.",
-             "Moods may swing between peaceful and restless. Sleep, food habits and the people around you can noticeably change how you feel.",
-             "You may worry or overthink more than most and feel emotionally drained at times. Rest, routine and talking things out usually help a lot."),
-    "Mars": ("You may have good stamina, courage and the drive to finish what you start. Competition can bring out your best.",
-             "Energy can be strong but temper or impatience may show up now and then. Channelling it into sport or work usually pays off.",
-             "You may face impatience, arguments, minor injuries or too much heat in the body. Slowing down before reacting is the classic advice."),
-    "Mercury": ("A sharp, quick mind, good speech and a talent for learning, trading or communication is likely.",
-                "Your thinking is good but can be scattered. Results improve when you finish one thing at a time and double-check details.",
-                "You may find it harder to focus or express yourself, or be prone to nervous worry. Reading, writing and steady study habits help."),
-    "Jupiter": ("Wisdom, optimism and helpful teachers or elders often turn up when you need them. Money and opportunities may grow steadily.",
-                "Good luck is present but not automatic - growth tends to come when you learn, teach or share rather than wait.",
-                "Luck may feel slow and advice from elders or teachers can be hard to follow. Patience, learning and generosity usually turn this around."),
-    "Venus": ("Love, comfort, creativity and enjoyment of life may come easily, and relationships tend to be warm.",
-              "Relationships and comforts are present but may need more effort, or come with some give-and-take.",
-              "Love life, money for comforts or artistic confidence may feel harder to keep steady. Being clear and kind with partners helps most."),
-    "Saturn": ("Hard work usually pays back well, and you may be seen as reliable and mature. Success tends to be slow but lasting.",
-               "Effort is needed and results are often delayed, though they usually do arrive with patience.",
-               "You may feel delays, extra responsibility or tiredness. Discipline, routine and patience are what turn this planet from a strict teacher into a helper."),
-    "Rahu": ("Ambitions, foreign links or modern fields can give sudden progress. You may stand out from the crowd.",
-             "You may feel a strong pull toward something new, with some restlessness. Staying grounded keeps the gains.",
-             "Confusion, over-ambition or sudden changes may happen. Avoid shortcuts and check facts before big steps."),
-    "Ketu": ("Good intuition and a natural ability to let go of what you do not need. Interest in deeper or spiritual subjects may run strong.",
-             "You may sometimes feel detached or restless about things others chase. This usually mellows with age and inner work.",
-             "You may feel lost, distracted or cut off from people in this area at times. Meditation and a steady routine help."),
-})
-
 _COMBUST_LIMIT = {"Moon": 12, "Mars": 17, "Mercury": 14, "Jupiter": 11, "Venus": 10, "Saturn": 15}
 _BENEFICS = {"Jupiter", "Venus", "Mercury", "Moon"}
+
+
+# What a planet's period brings, by verdict: 0 going well, 1 mixed, 2 needing care. Firm wording, from plain_data.
+class _Effects:
+    def __getitem__(self, planet):
+        _years, good, watch = plain.data.PERIOD[planet]
+        return tx(good), tx(good) + " " + tx(watch), tx(watch)
+
+
+_EFFECTS = _Effects()
 
 
 def _lordships(chart):
@@ -234,7 +214,6 @@ def planet_considerations(chart):
             score -= 1
             reasons.append(tr('it gets a pressuring look from {0}', _list(strainers)))
         tone = _tone_from_score(score)
-        idx = {"Good": 0, "Mostly good": 0, "Mixed": 1, "Needs some care": 2, "Challenging": 2}[tone]
         lord_txt = ""
         if lords[p]:
             lord_txt = tr(' It rules your {0} house{1}.', _list(ordinal(h) for h in lords[p]), 's' if len(lords[p]) > 1 else '')
@@ -245,7 +224,7 @@ def planet_considerations(chart):
             "planet": p, "sign": d["sign"], "house": house, "relation": rel, "lord_of": lords[p],
             "aspects_houses": aspecting[p], "aspected_by": aspected_by[p], "combust": combust,
             "retrograde": bool(d.get("retrograde")), "score": score, "tone": tone,
-            "reasons": reasons, "summary": simple, "effects": _EFFECTS[p][idx],
+            "reasons": reasons, "summary": simple, "effects": plain.meaning(p, house, score),
         }
     return out
 

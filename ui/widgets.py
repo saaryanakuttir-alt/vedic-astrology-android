@@ -331,6 +331,8 @@ def build_reading(text, start=0):
     """Widgets for a report: '=== X ===' -> a title, '--- X ---' -> a card with that heading holding what follows,
     '[Label: ...]' -> a callout. A heading with nothing under it in this text (e.g. just above a table) stays a plain
     heading. Works in any language - it reads the markers, not the words."""
+    import plain
+    text = plain.simplify(text)
     blocks, card, n = [], None, start
     for para in (text or "").split("\n\n"):
         para = para.strip("\n")
@@ -362,6 +364,13 @@ def build_reading(text, start=0):
             card.add_callout(m.group(1), m.group(2))
         else:
             card.add_text(rest)
+    import plain
+    words = plain.words_used(text)
+    if words:
+        from i18n import tx
+        card = ReadingCard(tx("Words used here"), tone=n)
+        card.add_text("\n\n".join(f"{w}: {m}" for w, m in words))
+        blocks.append(card)
     out = []
     for b in blocks:                                  # an empty section card -> a plain heading
         if isinstance(b, ReadingCard) and not b.has_body:

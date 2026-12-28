@@ -81,7 +81,7 @@ check(app.header.title_label.text == "Home", "header title is Home")
 print("== Home cards navigate")
 home = app._screens["home"]
 cards = list(home._cards)                       # every card, in order (closed groups are not in the widget tree)
-check(len(cards) == 36, f"36 home cards (got {len(cards)})")
+check(len(cards) == 37, f"37 home cards (got {len(cards)})")
 shown = [w for w in walk(home) if type(w).__name__ == "HomeCard"]
 check(len(shown) == 10, f"Home starts short: only Start here and Learn Astrology open (got {len(shown)} cards shown)")
 heads = [w for w in walk(home) if type(w).__name__ == "GroupHeader"][::-1]
@@ -339,7 +339,7 @@ app._screens["full"].mode_bar.seg.select("Detailed"); app.store.settings.set("re
 print("== Doshas, Planet by Planet and Shodashvarga screens")
 app.store.current_profile_id = "self"
 for key, expect in (("doshas", ["Manglik", "Kalsarpa", "Sade Sati", "Dhaiya"]),
-                    ("relations", ["Verdict", "What may happen", "Which planets get along", "Conjunction"]),
+                    ("relations", ["Verdict", "Which planets get along", "Conjunction"]),
                     ("shodashvarga", ["D27", "D40", "D45", "D60"])):
     app.goto(key); pump(14)
     blob = " ".join(texts(app._screens[key]))
@@ -422,6 +422,22 @@ ps.show_advanced = False; ps.refresh(); pump(6)
 app.goto("yearahead"); pump(16)
 blob = " ".join(texts(app._screens["yearahead"]))
 check("Year Ahead" in blob and "Career and work" in blob and "hit an error" not in blob, "year ahead: shows themed month windows")
+app.goto("past"); pump(12)
+pa = app._screens["past"]
+check("No events added yet" in " ".join(texts(pa)), "past check: empty state")
+next(w for w in walk(pa) if getattr(w, "text", "") == "Add").dispatch("on_release"); pump(12)
+blob = " ".join(texts(pa))
+check("How well it matched" in blob and "By luck alone" in blob and "hit an error" not in blob, "past check: scores an added event")
+next(w for w in walk(pa) if getattr(w, "text", "") == "Delete").dispatch("on_release"); pump(12)
+check("No events added yet" in " ".join(texts(pa)), "past check: event can be deleted")
+app.goto("home"); pump(30)
+home = app._screens["home"]
+blob = " ".join(texts(home))
+check("Today and this month" in blob and "THIS MONTH" in blob, "home: today and this month card")
+reminders = [w for w in walk(home) if getattr(w, "text", "").startswith("Remind me")]
+if reminders:
+    reminders[0].dispatch("on_release"); pump(6)
+    check(reminders[0].text == "Calendar file saved", "home: reminder button makes a calendar entry")
 app.goto("remedies"); pump(12)
 btns = [w for w in walk(app._screens["remedies"]) if getattr(w, "text", "") == "Meditation & practice for your chart"]
 check(bool(btns), "remedies: links to Meditation & Practice")
@@ -467,7 +483,7 @@ app.store.current_profile_id = "self"
 app.goto("planets"); pump(16)
 blob = " ".join(texts(app._screens["planets"]))
 check("hit an error" not in blob, "planets: no error text")
-for word in ("SUN", "At a glance", "What it rules and looks at", "What may happen", "In simple terms", "in the 12th house"):
+for word in ("SUN", "What this means for you", "What it rules and looks at", "Why the chart says so", "in the 12th house"):
     check(word in blob or word in blob.replace("  ", " "), f"planets: shows '{word}'")
 app._screens["planets"].mode_bar.seg.select("Compact"); pump(14)
 compact_len = len(" ".join(texts(app._screens["planets"])))

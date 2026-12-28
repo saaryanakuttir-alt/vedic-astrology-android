@@ -7,8 +7,9 @@ the PDF can print the same thing:  [{planet, banner, sections: [(label, text), .
 """
 from extras import BODIES, _HOUSE_AREA, ordinal, planet_considerations, _list
 from i18n import tr, tx  # noqa: E402 - translation helpers (engine/i18n.py)
+import plain
 
-GLANCE, SIMPLE = "At a glance", "In simple terms"      # the two sections Compact mode keeps
+GLANCE, SIMPLE = "What this means for you", "Why the chart says so"      # the two sections Compact mode keeps
 
 
 def _entry_text(entry, *fields):
@@ -31,7 +32,8 @@ def planet_effects(chart, reading, focus=None):
         sign, house = c["sign"], c["house"]
         area = _HOUSE_AREA[house]
         rel = tr(' - {0}', c['relation'].lower()) if c["relation"] else ""
-        secs = [("both", GLANCE, tr('{0} is in {1}{2}, in your {3} house ({4}). Verdict: {5}. {6}.', p, sign, rel, ordinal(house), area, c['tone'], c['summary'].split('. It rules')[0]))]
+        means, reason = plain.placement(c)
+        secs = [("both", GLANCE, means), ("both", SIMPLE, reason)]
 
         ih = d.get("in_house")
         if ih:
@@ -65,12 +67,9 @@ def planet_effects(chart, reading, focus=None):
         secs.append(("house", tx("What it rules and looks at"), " ".join(x for x in (rules, looks, by) if x)))
         secs.append(("both", tx("Why the verdict is '") + tx(c["tone"]) + "'",
                      ("; ".join(c["reasons"]).capitalize() + ".") if c["reasons"] else tx("Nothing special helps or hurts it.")))
-        secs.append(("both", tx("What may happen"), c["effects"]))
-        gloss = (d.get("plain_gloss") or "").strip()
-        secs.append(("both", SIMPLE, gloss or c["summary"]))
         where = {"house": tr('{0} house', ordinal(house)), "sign": sign}.get(focus, tr('{0}, {1} house', sign, ordinal(house)))
         out.append({"planet": p, "tone": c["tone"], "banner": tr('{0}  -  {1}  -  {2}', p.upper(), where, c['tone']),
-                    "sections": [(label, text) for kind, label, text in secs if text and _wanted(kind, focus)]})
+                    "sections": [(tx(label), text) if label in (GLANCE, SIMPLE) else (label, text) for kind, label, text in secs if text and _wanted(kind, focus)]})
     return out
 
 
@@ -80,7 +79,7 @@ def planet_effects_text(chart, reading, compact=False):
     for e in planet_effects(chart, reading):
         parts.append(tr('=== {0} ===', e['banner']))
         for label, text in e["sections"]:
-            if compact and label not in (GLANCE, SIMPLE):
+            if compact and label not in (tx(GLANCE), tx(SIMPLE)):
                 continue
             parts.append(tr('--- {0} ---\n{1}', label, text))
     return "\n\n".join(parts)

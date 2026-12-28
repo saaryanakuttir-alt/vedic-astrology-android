@@ -615,3 +615,19 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 - Detailed Full Reading (screen and PDF, new section "Major life events"): windows with years for marriage, child birth,
   job change or promotion, property and long journeys over the next 12 years, each with its calculation (dasa periods,
   Jupiter/Saturn transits, yearly chart).
+
+## Version 2.11.0 (2026-12-28) - plain words
+- New plain-words layer (tools/plain_src.py -> engine/plain_data.py, engine/plain.py), English and Bengali: what each
+  planet in each house means, why (how slow the planet is, its house, sign and strength), one line per yoga, planet
+  periods. How sure a sentence sounds follows the verdict score of the calculation.
+- Planet-by-planet, Life Predictions, Full Reading and Year Ahead lead with the plain answer.
+- Yogas screen: one full card per yoga; nothing is cut short.
+- Every report ends with "Words used here" for the astrology terms on it.
+- Not yet rewritten: Karmic & past life, Medical, divisional charts, compatibility, Learn, and the old-book passages
+  kept under Detailed.
+
+### Also in 2.11.0
+
+- Home has a **Today and this month** card (engine/today.py, ui/daily.py), for the Self chart or the last person generated as Self.
+- **Check Your Past** (engine/past_check.py): enter real event months; the app says whether its method marked them and compares with luck. Events stay on the phone (settings.json).
+- **Remind me** buttons on dates to watch open the phone calendar's new-event page (ui/calendar_add.py); no new Android permission.
