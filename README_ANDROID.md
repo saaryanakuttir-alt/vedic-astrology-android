@@ -636,3 +636,7 @@ version, and the "Your chart" walk-through now starts by finding the Lagna and M
 
 - Year Ahead offers every year from birth (under 18: home and study only).
 - Detailed Full Reading and PDF: a year-by-year table of event chances since birth (engine/life_events.py year_table).
+
+## Version 2.13.0
+
+- Bengali PDF reports: the app's Bengali font is embedded in the PDF (no more question marks), and headings, tables, chart labels and report sentences are in Bengali. Names, place, abbreviations such as AmK and the credit line stay in English.

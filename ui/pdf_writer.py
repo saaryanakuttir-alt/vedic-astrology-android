@@ -3,10 +3,13 @@ pdf_writer.py - a tiny, dependency-free PDF writer (A4 pages, Helvetica text, li
 
 No third-party library on purpose: the app must build with what it already ships and stay
 fully offline. Text uses the PDF's built-in Helvetica / Helvetica-Bold (WinAnsi encoding, so
-Latin letters, digits, curly quotes and dashes work; anything else is replaced by "?").
+Latin letters, digits, curly quotes and dashes work). A string with anything else in it,
+such as Bengali, is drawn with the app's own Bengali font, which is then embedded in the file (ui/pdf_font.py).
 Pure Python - no Kivy - so it is easy to test.
 """
 import zlib
+
+from ui import pdf_font
 
 PAGE_W, PAGE_H = 595.28, 841.89
 
@@ -26,7 +29,18 @@ def to_bytes(text):
     return text.encode("cp1252", "replace")
 
 
+def is_latin(text):
+    try:
+        text.encode("cp1252")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def text_width(text, size, bold=False):
+    if not is_latin(text):
+        face = pdf_font.font(bold)
+        return sum(face.widths[g] for g, _c in face.glyphs(text)) * size / 1000.0
     total = 0
     for b in to_bytes(text):
         total += _ASCII_WIDTHS[b - 32] if 32 <= b <= 126 else _CP1252_WIDTHS.get(b, 556)
@@ -69,6 +83,7 @@ class Pdf:
         self.title, self.author = title, author
         self.pages = []
         self._ops = None
+        self._used = {}                              # bold? -> {glyph id: character} of the embedded font
 
     # ---- pages and drawing
     def new_page(self):
@@ -77,6 +92,13 @@ class Pdf:
 
     def text(self, x, y, text, size=10, bold=False, color=(0, 0, 0)):
         r, g, b = color
+        if not is_latin(text):
+            glyphs = pdf_font.font(bold).glyphs(text)
+            self._used.setdefault(bool(bold), {}).update(glyphs)
+            self._ops.append(b"BT /%s %.2f Tf %.3f %.3f %.3f rg %.2f %.2f Td <%s> Tj ET"
+                             % (b"F4" if bold else b"F3", size, r, g, b, x, y,
+                                "".join("%04X" % gid for gid, _c in glyphs).encode()))
+            return
         self._ops.append(b"BT /%s %.2f Tf %.3f %.3f %.3f rg %.2f %.2f Td (" % (b"F2" if bold else b"F1", size, r, g, b, x, y)
                          + _escape(text) + b") Tj ET")
 
@@ -100,6 +122,32 @@ class Pdf:
         self._ops.append(b"q %.3f %.3f %.3f rg " % (r, g, b) + path + b" f Q")
 
     # ---- serialise
+    def _embed(self, add, bold):
+        """Adds the objects of one embedded Bengali font; returns the number of its font object."""
+        face, used = pdf_font.font(bold), self._used[bold]
+        name = b"IndicBn-Bold" if bold else b"IndicBn-Regular"
+
+        def stream(data, more=b""):
+            packed = zlib.compress(data)
+            return add(b"<< /Length %d /Filter /FlateDecode %s>>\nstream\n" % (len(packed), more) + packed + b"\nendstream")
+
+        file_obj = stream(face.data, b"/Length1 %d " % len(face.data))
+        descriptor = add(b"<< /Type /FontDescriptor /FontName /%s /Flags 4 /FontBBox [%d %d %d %d] /ItalicAngle 0 "
+                         b"/Ascent %d /Descent %d /CapHeight %d /StemV %d /FontFile2 %d 0 R >>"
+                         % ((name,) + tuple(face.bbox) + (face.ascent, face.descent, face.ascent, 120 if bold else 80, file_obj)))
+        widths = b" ".join(b"%d [%d]" % (g, face.widths[g]) for g in sorted(used))
+        cid = add(b"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /%s /CIDSystemInfo << /Registry (Adobe) "
+                  b"/Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R /CIDToGIDMap /Identity /W [%s] >>"
+                  % (name, descriptor, widths))
+        pairs = ["<%04X> <%s>" % (g, pdf_font.original(c).encode("utf-16-be").hex().upper()) for g, c in sorted(used.items())]
+        blocks = "".join("%d beginbfchar\n%s\nendbfchar\n" % (len(pairs[i:i + 100]), "\n".join(pairs[i:i + 100]))
+                         for i in range(0, len(pairs), 100))
+        to_unicode = stream(("/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CMapName /Adobe-Identity-UCS def\n"
+                             "/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n" + blocks +
+                             "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n").encode())
+        return add(b"<< /Type /Font /Subtype /Type0 /BaseFont /%s /Encoding /Identity-H /DescendantFonts [%d 0 R] "
+                   b"/ToUnicode %d 0 R >>" % (name, cid, to_unicode))
+
     def output(self):
         objs = []                                    # index i holds object number i+1
 
@@ -111,14 +159,17 @@ class Pdf:
         pages_root = add(b"")                         # 2
         f1 = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
         f2 = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
-        info = add(b"<< /Title (" + _escape(self.title) + b") /Author (" + _escape(self.author) + b") "
+        extra = b"".join(b"/%s %d 0 R " % (b"F4" if bold else b"F3", self._embed(add, bold)) for bold in sorted(self._used))
+        title = (b"(" + _escape(self.title) + b")" if is_latin(self.title)
+                 else b"<FEFF" + "".join(pdf_font.original(c) for c in self.title).encode("utf-16-be").hex().encode() + b">")
+        info = add(b"<< /Title " + title + b" /Author (" + _escape(self.author) + b") "
                    b"/Producer (Vedic Astrology app) >>")
         kids = []
         for ops in self.pages:
             data = zlib.compress(b"\n".join(ops))
             stream = add(b"<< /Length %d /Filter /FlateDecode >>\nstream\n" % len(data) + data + b"\nendstream")
             page = add(b"<< /Type /Page /Parent %d 0 R /MediaBox [0 0 %.2f %.2f] /Contents %d 0 R "
-                       b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R >> >> >>" % (pages_root, PAGE_W, PAGE_H, stream, f1, f2))
+                       b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R %s>> >> >>" % (pages_root, PAGE_W, PAGE_H, stream, f1, f2, extra))
             kids.append(page)
         objs[pages_root - 1] = b"<< /Type /Pages /Kids [" + b" ".join(b"%d 0 R" % k for k in kids) + \
                                b"] /Count %d >>" % len(kids)

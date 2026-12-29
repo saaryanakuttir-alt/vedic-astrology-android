@@ -12,7 +12,7 @@ import datetime
 
 import chart_geometry as cg
 from astrology_tables import PLANET_ABBR, SIGN_ABBR, get_dignity
-from i18n import tr
+from i18n import fmt_date, t_text, tr, tx
 from panchanga import SIGNS
 from ui.compact import compact_text
 from ui.pdf_writer import PAGE_H, PAGE_W, Pdf, text_width, wrap
@@ -44,12 +44,12 @@ def document_text(reading, planet_glosses=True):
         parts.append(r["yogas_plain_summary"])
     present = [y for y in r.get("yogas", []) if y.get("present")]
     for y in present:
-        parts.append(f"{y['name']}: {y['details']}")
+        parts.append(f"{tx(y['name'])}: {t_text(y['details'])}")
     if not present:
         parts.append("None of the classical yogas checked are formed in this chart.")
 
     running = r["dasha"]["running_at_birth"]
-    parts.append(f"--- Planetary period running at birth: {running['mahadasha_lord']} / {running['antardasha_lord']} ---")
+    parts.append(tr("--- Planetary period running at birth: {0} / {1} ---", running["mahadasha_lord"], running["antardasha_lord"]))
     if running.get("mahadasha_reading"):
         parts.append(running["mahadasha_reading"]["general_effects"])
     if running.get("antardasha_reading"):
@@ -85,6 +85,11 @@ def document_text(reading, planet_glosses=True):
     return "\n\n".join(p for p in parts if p and p.strip())
 
 
+def _cell(value):
+    """A table cell in the report's language."""
+    return t_text(str(value))
+
+
 # ---------------------------------------------------------------- drawing helpers
 class _Doc:
     """Flowing layout on top of Pdf: a cursor, page breaks, wrapped paragraphs."""
@@ -103,13 +108,13 @@ class _Doc:
     def heading(self, text, size=13):
         self.ensure(size + 40)
         self.y -= 10
-        self.pdf.text(MARGIN, self.y - size, text, size=size, bold=True, color=GOLD)
+        self.pdf.text(MARGIN, self.y - size, tx(text), size=size, bold=True, color=GOLD)
         self.y -= size + 4
         self.pdf.line(MARGIN, self.y, MARGIN + self.width, self.y, width=0.5, color=GOLD)
         self.y -= 8
 
     def paragraph(self, text, size=BODY, bold=False, color=INK, indent=0):
-        lines = wrap(text, size, self.width - indent, bold)
+        lines = wrap(t_text(text), size, self.width - indent, bold)
         lead = size * 1.36
         for i, line in enumerate(lines):
             self.ensure(lead * min(len(lines) - i, 2))     # avoid a single stranded line
@@ -120,6 +125,8 @@ class _Doc:
 
     def table(self, headers, rows, widths, size=8.5):
         pad = 3
+        headers = [_cell(c) for c in headers]
+        rows = [[_cell(c) for c in row] for row in rows]
         heights = []
         for row in [headers] + rows:
             cells = [wrap(str(c), size, w - 2 * pad) for c, w in zip(row, widths)]
@@ -166,10 +173,10 @@ def _draw_chart_at(pdf, chart, style, varga, x0, ytop, size, body=None):
         for sign, (row, col) in cg.SOUTH_INDIAN_GRID.items():
             cx0, cy0 = x0 + col * cell, sy + (3 - row) * cell
             house = (SIGNS.index(sign) - SIGNS.index(asc)) % 12 + 1
-            label = SIGN_ABBR.get(sign, sign[:3]) + (f" {house} {body.get(house, '')}" if body else "")
+            label = tx(SIGN_ABBR.get(sign, sign[:3])) + (f" {house} {tx(body.get(house, ''))}" if body else "")
             pdf.text(cx0 + 3, cy0 + cell - fs - 1, label, size=fs - 1.3, color=MUTED)
             names = (["ASC"] if sign == asc else []) + sign_planets[sign]
-            lines = _pairs(names)
+            lines = _pairs([tx(n) for n in names])
             for n, line in enumerate(lines):
                 pdf.text(cx0 + cell / 2 - text_width(line, fs, True) / 2,
                          cy0 + cell / 2 + (len(lines) - 1) * fs * 0.6 - n * (fs + 2) - 3, line, size=fs, bold=True)
@@ -195,9 +202,9 @@ def _draw_chart_at(pdf, chart, style, varga, x0, ytop, size, body=None):
         pdf.text(nx - text_width(num, fs - 1.3) / 2, ny - 3, num, size=fs - 1.3, color=MUTED)
         cx, cy = pt(cen)
         names = (["ASC"] if house == 1 else []) + house_planets[house]
-        lines = _pairs(names)
+        lines = _pairs([tx(n) for n in names])
         if body:
-            label = f"{house} {body.get(house, '')}".strip()
+            label = f"{house} {tx(body.get(house, ''))}".strip()
             pdf.text(cx - text_width(label, fs - 1.5) / 2, cy + (len(lines) * (fs + 2)) / 2 + 1, label, size=fs - 1.5, color=MUTED)
             cy -= 3
         for n, line in enumerate(lines):
@@ -224,7 +231,7 @@ def _draw_east_at(pdf, chart, varga, x0, ytop, size, fs, body=None):
         if body:
             house = (SIGNS.index(sign) - SIGNS.index(asc)) % 12 + 1
             names = (["ASC"] if sign == asc else []) + sign_planets[sign]
-            rows = [f"{house} {body.get(house, '')}".strip()] + _pairs(names)
+            rows = [f"{house} {tx(body.get(house, ''))}".strip()] + _pairs([tx(n) for n in names])
             scale, centres = cg.pack_boxes(polygon, 1, 40.0 / size, len(rows) * (fs + 2) / size)
             cx, cy = pt(centres[0])
             top = cy + len(rows) * (fs + 2) * scale / 2
@@ -239,6 +246,7 @@ def _draw_east_at(pdf, chart, varga, x0, ytop, size, fs, body=None):
             cx, cy = pt(centre)
             f = fs * scale
             base = cy if degree else cy - f * 0.35
+            name = tx(name)
             w = text_width(name, f, True)
             pdf.text(cx - w / 2, base, name, size=f, bold=True)
             if retro:
@@ -266,7 +274,7 @@ def _pairs(names):
 def _fmt_date(value):
     if isinstance(value, str):
         value = datetime.datetime.fromisoformat(value)
-    return f"{value:%d %b %Y}"
+    return fmt_date(value, "%d %b %Y")
 
 
 def _heading_para(doc, text):
@@ -287,10 +295,10 @@ def _heading_para(doc, text):
 def _kundli_facts(doc, chart):
     p, d, av = chart["panchang"], chart["day_details"], chart["avkahada_chakra"]
     pairs = [
-        ("Weekday", chart["day_of_week"]), ("Tithi", f"{p['tithi']['name']} ({p['tithi']['paksha']} paksha)"),
+        ("Weekday", chart["day_of_week"]), ("Tithi", tr("{0} ({1} paksha)", p["tithi"]["name"], p["tithi"]["paksha"])),
         ("Yoga", p["yoga"]["name"]), ("Karana", p["karana"]["name"]),
         ("Sunrise / Sunset", f"{d['sunrise_local']} / {d['sunset_local']}"), ("Day length", d["day_duration"]),
-        ("Ayanamsa (Lahiri)", f"{chart['resolved_datetime']['ayanamsa_value_deg']:.4f} deg"),
+        ("Ayanamsa (Lahiri)", tr("{0} deg", f"{chart['resolved_datetime']['ayanamsa_value_deg']:.4f}")),
         ("Varna", av["varna"]), ("Vashya", av["vasya"]), ("Yoni", av["yoni"]), ("Gana", av["gana"]), ("Nadi", av["nadi"]),
     ]
     rows = []
@@ -307,8 +315,8 @@ def _age_span(r):
 
 
 def _sade_sati_rows(rows):
-    return [[r["kind"].split(" (")[0], r["phase"].replace("Saturn in the ", "Saturn "), r["sign"],
-             f"{r['start']:%d %b %Y}", f"{r['end']:%d %b %Y}", _age_span(r)]
+    return [[tx(r["kind"].split(" (")[0]), tx(r["phase"].replace("Saturn in the ", "Saturn ")), r["sign"],
+             _fmt_date(r["start"]), _fmt_date(r["end"]), _age_span(r)]
             for r in rows]
 
 
@@ -352,7 +360,7 @@ def _friend_and_aspect_section(doc, chart, ex):
     doc.paragraph("Conjunction (together) blends two planets, sextile and trine support each other, square and opposition pull "
                   "against each other. A smaller orb means a stronger link. [In simple terms: 'easy' pairs tend to help you, "
                   "'tense' pairs push you to act.]")
-    rows = [[f"{a['a']} - {a['b']}", a["aspect"], f"{a['orb']:.1f}", a["flow"].capitalize(), a["meaning"]] for a in ex["aspects"]]
+    rows = [[f"{tx(a['a'])} - {tx(a['b'])}", a["aspect"], f"{a['orb']:.1f}", a["flow"].capitalize(), a["meaning"]] for a in ex["aspects"]]
     doc.table(["Planets", "Angle", "Orb", "Feels", "What it means"], rows or [["None found", "", "", "", ""]], [90, 65, 35, 45, 260])
 
 
@@ -368,8 +376,8 @@ def _divisional_section(doc, chart, style, reading):
         top = doc.y
         for col, (key, name, purpose) in enumerate(entries[i:i + 2]):
             x0 = MARGIN + 27 + col * (size + 60)
-            doc.pdf.text(x0, top - 10, f"{key} {name}", size=9.5, bold=True, color=GOLD)
-            doc.pdf.text(x0, top - 21, purpose, size=7.5, color=MUTED)
+            doc.pdf.text(x0, top - 10, f"{key} {tx(name)}", size=9.5, bold=True, color=GOLD)
+            doc.pdf.text(x0, top - 21, tx(purpose), size=7.5, color=MUTED)
             _draw_chart_at(doc.pdf, chart, style, key, x0, top - 28, size)
         doc.y = top - size - 36
     doc.heading("Shodashvarga table - the sign of every planet in every chart")
@@ -385,7 +393,7 @@ def _divisional_section(doc, chart, style, reading):
         if key == "D1":
             continue
         cd = descs.get(key)
-        parts.append(f"{key} {name} ({purpose}): " + ((cd.get("plain_explanation") or "").strip() if cd else
+        parts.append(f"{key} {tx(name)} ({tx(purpose)}): " + t_text((cd.get("plain_explanation") or "").strip() if cd else
                      "a zoom-in on this area of life; read the sign of each planet here like in your main chart."))
     _heading_para(doc, "\n\n".join(parts))
 
@@ -396,7 +404,7 @@ def _chalit_ashtak_section(doc, chart):
     for planet, d in chart["planets"].items():
         if d.get("chalit_house"):
             by_house[d["chalit_house"]].append(PLANET_ABBR[planet])
-    rows = [[str(r["bhava"]), f"{r['begin_sign']} {r['begin_degree_in_sign']:.1f}", f"{r['madhya_sign']} {r['madhya_degree_in_sign']:.1f}",
+    rows = [[str(r["bhava"]), f"{tx(r['begin_sign'])} {r['begin_degree_in_sign']:.1f}", f"{tx(r['madhya_sign'])} {r['madhya_degree_in_sign']:.1f}",
              ", ".join(by_house[r["bhava"]])] for r in chart["chalit"]]
     doc.table(["House", "Begins", "Midpoint", "Planets"], rows, [50, 150, 150, 145])
     doc.paragraph("[In simple terms: this is a finer map of where each house really starts and ends. If a planet sits close to a "
@@ -411,7 +419,7 @@ def _chalit_ashtak_section(doc, chart):
     for planet in ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]:
         rows.append([planet] + [str(avk["bhinnashtakavarga"][planet][s]) for s in SIGNS])
     rows.append(["Total"] + [str(avk["sarvashtakavarga"][s]) for s in SIGNS])
-    doc.table(["Planet"] + [s[:3] for s in SIGNS], rows, [55] + [36.7] * 12)
+    doc.table(["Planet"] + [tx(s[:3]) for s in SIGNS], rows, [55] + [36.7] * 12)
 
 
 def _dasha_section(doc, chart):
@@ -426,12 +434,12 @@ def _dasha_section(doc, chart):
     rows = []
     for m in chart["dasha"]["timeline"]:
         s, e = _naive(m["start"]), _naive(m["end"])
-        rows.append([m["lord"] + (" (now)" if s <= now < e else ""), _fmt_date(s if s > birth else birth), _fmt_date(e),
+        rows.append([tx(m["lord"]) + (tx(" (now)") if s <= now < e else ""), _fmt_date(s if s > birth else birth), _fmt_date(e),
                      f"{max((s - birth).days, 0) / 365.25:.0f} - {(e - birth).days / 365.25:.0f}"])
     doc.table(["Mahadasha", "From", "To", "Age"], rows, [150, 130, 130, 85])
     for m in chart["dasha"]["timeline"]:
         s, e = _naive(m["start"]), _naive(m["end"])
-        doc.paragraph(f"{m['lord']} Mahadasha ({_fmt_date(max(s, birth))} to {_fmt_date(e)}) - sub-periods", bold=True, color=GOLD)
+        doc.paragraph(tr("{0} Mahadasha ({1} to {2}) - sub-periods", m["lord"], _fmt_date(max(s, birth)), _fmt_date(e)), bold=True, color=GOLD)
         ants = m["antardashas"]
         half = (len(ants) + 1) // 2
         rows = []
@@ -441,7 +449,7 @@ def _dasha_section(doc, chart):
                 if a is None:
                     row += ["", "", ""]
                 else:
-                    row += [a["lord"] + (" (now)" if _naive(a["start"]) <= now < _naive(a["end"]) else ""),
+                    row += [tx(a["lord"]) + (tx(" (now)") if _naive(a["start"]) <= now < _naive(a["end"]) else ""),
                             _fmt_date(_naive(a["start"])), _fmt_date(_naive(a["end"]))]
             rows.append(row)
         doc.table(["Sub-period", "From", "To", "Sub-period", "From", "To"], rows, [70, 88, 88, 70, 88, 88], size=8)
@@ -480,20 +488,20 @@ def _more_dashas_section(doc, chart, style):
                   "and Sankata for obstacles that ask for patience. Dates are approximate, a couple of days either way.]", size=9)
     yog = md.yogini_dasha(chart)
     doc.table(["Yogini", "From", "To", "Years", "Feels like"],
-              [[y["name"] + (" (now)" if y["start"] <= now < y["end"] else ""), _fmt_date(y["start"]), _fmt_date(y["end"]),
+              [[tx(y["name"]) + (tx(" (now)") if y["start"] <= now < y["end"] else ""), _fmt_date(y["start"]), _fmt_date(y["end"]),
                 str(y["years"]), md._YOGINI_MEANING[y["name"]]] for y in yog], [80, 75, 75, 35, 230])
     for y in yog[:6]:
-        doc.paragraph(f"{y['name']} period - sub-periods", bold=True, color=GOLD, size=9.5)
+        doc.paragraph(tr("{0} period - sub-periods", y["name"]), bold=True, color=GOLD, size=9.5)
         doc.table(["Sub-period", "From", "To"], [[a["name"], _fmt_date(a["start"]), _fmt_date(a["end"])] for a in y["antardashas"]],
                   [165, 165, 165], size=8)
     doc.heading("Char Dasha (Jaimini - periods of zodiac signs from your Lagna)")
     doc.paragraph("[In simple terms: instead of planets, each period belongs to a zodiac sign, starting with your rising sign. The "
                   "sign's house in your chart shows which area of life is in focus.]", size=9)
     chd = md.char_dasha(chart)
-    doc.table(["Sign", "Years", "From", "To"], [[c["sign"] + (" (now)" if c["start"] <= now < c["end"] else ""), str(c["years"]),
+    doc.table(["Sign", "Years", "From", "To"], [[tx(c["sign"]) + (tx(" (now)") if c["start"] <= now < c["end"] else ""), str(c["years"]),
                                                   _fmt_date(c["start"]), _fmt_date(c["end"])] for c in chd], [150, 60, 140, 145])
     for c in chd[:4]:
-        doc.paragraph(f"{c['sign']} period - sub-periods", bold=True, color=GOLD, size=9.5)
+        doc.paragraph(tr("{0} period - sub-periods", c["sign"]), bold=True, color=GOLD, size=9.5)
         rows = []
         half = len(c["antardashas"]) // 2
         for i in range(half):
@@ -559,7 +567,7 @@ def _events_section(doc, chart):
     doc.paragraph("Year by year since birth", bold=True, color=GOLD, size=10.5)
     doc.paragraph(le.YEARS_NOTE, size=9)
     doc.table(["Year", "Age", "Periods", "Chances"],
-              [[str(r["year"]), str(r["age"]), " / ".join(r["periods"]), le.chances_text(r["chances"])]
+              [[str(r["year"]), str(r["age"]), " / ".join(t_text(x) for x in r["periods"]), le.chances_text(r["chances"])]
                for r in le.year_table(chart)], [40, 30, 100, 325])
     doc.paragraph(le.CAUTION, size=8.5, color=MUTED)
 
@@ -570,7 +578,7 @@ def _varsha_section(doc, chart, style):
     birth_year = int(chart["birth_input"]["birth_date"][:4])
     year = max(now.year if varshaphal.return_moment(chart, now.year) <= now else now.year - 1, birth_year + 1)
     vp = varshaphal.varshaphal(chart, year)
-    doc.heading(f"Varshaphal - your year from {vp['local']:%d %b %Y} (age {vp['age']})")
+    doc.heading(tr("Varshaphal - your year from {0} (age {1})", _fmt_date(vp["local"]), vp["age"]))
     _heading_para(doc, varshaphal.varshaphal_text(vp))
     doc.table(["Period", "From", "To", "House", "Feels"], [[p["lord"], _fmt_date(p["start"]), _fmt_date(p["end"]), str(p["house"]), p["tone"]]
                                                          for p in vp["mudda"]], [90, 100, 100, 50, 155])
@@ -584,8 +592,8 @@ def _strength_section(doc, chart):
     sb = shadbala.compute_shadbala(chart)
     doc.heading("Planet strength")
     _heading_para(doc, shadbala.shadbala_text(chart))
-    head = ["Source"] + [p[:3] for p in shadbala.SEVEN]
-    rows = [[label.split(" (")[0]] + [f"{sb[p][key]:.0f}" for p in shadbala.SEVEN] for key, label in shadbala.COMPONENTS]
+    head = ["Source"] + [tx(p[:3]) for p in shadbala.SEVEN]
+    rows = [[tx(label.split(" (")[0])] + [f"{sb[p][key]:.0f}" for p in shadbala.SEVEN] for key, label in shadbala.COMPONENTS]
     rows.append(["Total"] + [f"{sb[p]['total']:.0f}" for p in shadbala.SEVEN])
     doc.table(head, rows, [125] + [52.8] * 7)
     doc.paragraph("Not counted: the year and month lords, planetary speed, aspect strength and planetary war. Read the scores as "
@@ -595,33 +603,34 @@ def _strength_section(doc, chart):
 def _kp_section(doc, chart):
     import kp
     t = kp.kp_tables(chart)
-    ab = lambda p: p[:3]
+    ab = lambda p: tx(p[:3])
     doc.heading("KP system (Krishnamurti Paddhati)")
-    doc.paragraph(f"Placidus houses with the KP ayanamsa ({t['ayanamsa_dms']}). The star lord shows the kind of result a house or planet is "
+    doc.paragraph(tr("Placidus houses with the KP ayanamsa ({0}). The star lord shows the kind of result a house or planet is "
                   "linked to and the sub lord decides whether it is likely to come through. Positions can differ from the main chart by a "
-                  "few arc-minutes, which may change a sub lord. [In simple terms: extra detail for KP astrologers, not a verdict.]", size=9)
+                  "few arc-minutes, which may change a sub lord. [In simple terms: extra detail for KP astrologers, not a verdict.]",
+                  t["ayanamsa_dms"]), size=9)
     doc.table(["House", "Degree", "Sign lord", "Star", "Sub", "Sub-sub"],
               [[str(c["cusp"]), c["dms"], ab(c["sign_lord"]), ab(c["star_lord"]), ab(c["sub_lord"]), ab(c["subsub_lord"])] for c in t["cusps"]],
               [50, 110, 85, 80, 85, 85])
     doc.table(["Planet", "Degree", "House", "Sign lord", "Star", "Sub", "Sub-sub"],
-              [[p["planet"][:3] + ("R" if p["retrograde"] else ""), p["dms"], str(p["house"]), ab(p["sign_lord"]), ab(p["star_lord"]),
+              [[tx(p["planet"][:3]) + ("R" if p["retrograde"] else ""), p["dms"], str(p["house"]), ab(p["sign_lord"]), ab(p["star_lord"]),
                 ab(p["sub_lord"]), ab(p["subsub_lord"])] for p in t["planets"]], [55, 110, 45, 75, 70, 70, 70])
     r = t["ruling"]
-    doc.paragraph("Ruling planets - Lagna (sign, star, sub lord): " + ", ".join(r["Lagna"]) + ". Moon: " + ", ".join(r["Moon"]) +
-                  f". Weekday lord: {r['Day lord']}.")
-    doc.table(["House", "Signified by (strongest first)"], [[str(h), ", ".join(x[:3] for x in pl)] for h, pl in t["significators"].items()], [60, 435])
+    doc.paragraph(tr("Ruling planets - Lagna (sign, star, sub lord): {0}. Moon: {1}. Weekday lord: {2}.",
+                     ", ".join(tx(x) for x in r["Lagna"]), ", ".join(tx(x) for x in r["Moon"]), r["Day lord"]))
+    doc.table(["House", "Signified by (strongest first)"], [[str(h), ", ".join(tx(x[:3]) for x in pl)] for h, pl in t["significators"].items()], [60, 435])
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     dasha = kp.kp_dasha(chart)
     doc.paragraph("KP Vimshottari periods (counted from the KP Moon)", bold=True, color=GOLD, size=9.5)
-    doc.table(["Main period", "From", "To"], [[m["lord"] + (" (now)" if m["start"] <= now < m["end"] else ""), _fmt_date(m["start"]), _fmt_date(m["end"])]
+    doc.table(["Main period", "From", "To"], [[tx(m["lord"]) + (tx(" (now)") if m["start"] <= now < m["end"] else ""), _fmt_date(m["start"]), _fmt_date(m["end"])]
                                               for m in dasha[:9]], [165, 165, 165])
     run = next((m for m in dasha if m["start"] <= now < m["end"]), None)
     if run:
-        doc.paragraph(f"Sub-periods and smallest periods inside the running {run['lord']} period", bold=True, color=GOLD, size=9.5)
+        doc.paragraph(tr("Sub-periods and smallest periods inside the running {0} period", run["lord"]), bold=True, color=GOLD, size=9.5)
         for a in run["antardashas"]:
             if a["end"] < now:
                 continue
-            doc.paragraph(f"{run['lord']} / {a['lord']}: {_fmt_date(a['start'])} to {_fmt_date(a['end'])}", size=9, bold=True)
+            doc.paragraph(tr("{0} / {1}: {2} to {3}", run["lord"], a["lord"], _fmt_date(a["start"]), _fmt_date(a["end"])), size=9, bold=True)
             doc.table(["Pratyantar", "From", "To"], [[x["lord"], _fmt_date(x["start"]), _fmt_date(x["end"])] for x in a["pratyantars"]],
                       [165, 165, 165], size=8)
             if a["start"] > now + datetime.timedelta(days=365 * 3):
@@ -637,7 +646,7 @@ def _prastara_section(doc, chart):
         doc.paragraph(planet, bold=True, color=GOLD, size=9.5)
         rows = [[c] + ["1" if v else "." for v in r_] for c, r_ in grid["rows"].items()]
         rows.append(["Total"] + [str(x) for x in grid["totals"]])
-        doc.table(["From"] + [s[:3] for s in SIGNS], rows, [55] + [36.7] * 12, size=8)
+        doc.table(["From"] + [tx(s[:3]) for s in SIGNS], rows, [55] + [36.7] * 12, size=8)
 
 
 def _remedies_section(doc, chart, reading, detailed):
@@ -662,27 +671,27 @@ def build_pdf(chart, reading, style="North Indian", mode="detailed", sections=No
                   sade_sati=extras.sade_sati_table(chart))
 
     doc.y -= 6
-    pdf.text(MARGIN, doc.y - 22, "Vedic Astrology Report", size=22, bold=True, color=GOLD)
+    pdf.text(MARGIN, doc.y - 22, tx("Vedic Astrology Report"), size=22, bold=True, color=GOLD)
     doc.y -= 30
     pdf.text(MARGIN, doc.y - 16, name, size=16, bold=True, color=INK)
     doc.y -= 22
-    pdf.text(MARGIN, doc.y - 10, f"Prepared {datetime.date.today():%d %B %Y}   -   "
-             f"{'Compact' if mode == 'compact' else 'Detailed'} reading", size=9, color=MUTED)
+    pdf.text(MARGIN, doc.y - 10, tr("Prepared {0}   -   {1} reading", fmt_date(datetime.date.today(), "%d %B %Y"),
+                                    "Compact" if mode == "compact" else "Detailed"), size=9, color=MUTED)
     doc.y -= 24
 
     bi, loc = chart["birth_input"], chart["resolved_location"]
     moon, sun = chart["planets"]["Moon"], chart["planets"]["Sun"]
     facts = [
         ("Date of birth", str(bi["birth_date"])), ("Time of birth", str(bi["birth_time_local"])),
-        ("Place of birth", bi["place_name"] or "(exact coordinates entered)"),
+        ("Place of birth", bi["place_name"] or tx("(exact coordinates entered)")),
         ("Latitude / Longitude", f"{loc['latitude']:.4f}, {loc['longitude']:.4f}"),
         ("Time zone", loc["tz_name"]),
-        ("Ascendant (Lagna)", f"{chart['ascendant']['sign']} {chart['ascendant']['degree_in_sign']:.2f} deg"),
-        ("Moon sign / Nakshatra", f"{moon['sign']} / {moon['nakshatra']} (pada {moon['nakshatra_pada']})"),
-        ("Sun sign (sidereal)", sun["sign"]),
+        ("Ascendant (Lagna)", tr("{0} {1} deg", chart["ascendant"]["sign"], f"{chart['ascendant']['degree_in_sign']:.2f}")),
+        ("Moon sign / Nakshatra", tr("{0} / {1} (pada {2})", moon["sign"], moon["nakshatra"], moon["nakshatra_pada"])),
+        ("Sun sign (sidereal)", tx(sun["sign"])),
     ]
     for label, value in facts:
-        pdf.text(MARGIN, doc.y - 10, label, size=9, bold=True, color=MUTED)
+        pdf.text(MARGIN, doc.y - 10, tx(label), size=9, bold=True, color=MUTED)
         pdf.text(MARGIN + 130, doc.y - 10, value, size=9.5, color=INK)
         doc.y -= 14
     doc.y -= 8
@@ -693,13 +702,13 @@ def build_pdf(chart, reading, style="North Indian", mode="detailed", sections=No
     if detailed:
         _kundli_facts(doc, chart)
 
-    doc.heading(f"Birth chart (D1) - {style}")
+    doc.heading(tr("Birth chart (D1) - {0}", style))
     _draw_chart(doc, chart, style)
 
     doc.heading("Planet positions")
     rows = []
     for planet, d in chart["planets"].items():
-        rows.append([planet + (" (R)" if d.get("retrograde") else ""), d["sign"], f"{d['degree_in_sign']:.2f}",
+        rows.append([tx(planet) + (" (R)" if d.get("retrograde") else ""), d["sign"], f"{d['degree_in_sign']:.2f}",
                      str(d["house"]), d["nakshatra"], str(d["nakshatra_pada"]), get_dignity(planet, d["sign"])])
     doc.table(["Planet", "Sign", "Deg", "House", "Nakshatra", "Pada", "Dignity"], rows,
               [58, 62, 38, 36, 82, 32, 187])
@@ -777,8 +786,8 @@ def build_pdf(chart, reading, style="North Indian", mode="detailed", sections=No
     for n, ops in enumerate(pdf.pages, start=1):
         pdf._ops = ops
         pdf.line(MARGIN, MARGIN - 6, PAGE_W - MARGIN, MARGIN - 6, width=0.3, color=(0.8, 0.79, 0.77))
-        pdf.text(MARGIN, MARGIN - 18, f"Vedic Astrology  -  {CREDIT}", size=7.5, color=MUTED)
-        label = f"Page {n} of {total}"
+        pdf.text(MARGIN, MARGIN - 18, f"{tx('Vedic Astrology')}  -  {CREDIT}", size=7.5, color=MUTED)
+        label = tr("Page {0} of {1}", n, total)
         pdf.text(PAGE_W - MARGIN - text_width(label, 7.5), MARGIN - 18, label, size=7.5, color=MUTED)
     return pdf.output()
 

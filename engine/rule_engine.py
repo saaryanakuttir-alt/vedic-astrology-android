@@ -1752,7 +1752,7 @@ def _relationship_deep_discussion(rel_reading, karmic_and_past_life):
         bits.append(
             tr('On how many significant relationships or marriages this chart tends toward: this reading leans '
                'toward {0}.', mct['tendency'])
-            + (" Specifically: " + " ".join(mct["indicators"]) if mct["indicators"] else
+            + (tr(" Specifically: {0}", " ".join(mct["indicators"])) if mct["indicators"] else
                tx(" No strong classical multiplicity indicators (a dual-sign 7th lord, a crowded 7th "
                "house, Rahu/Ketu sharing a house with the 7th lord, or Venus in a dual sign) are "
                "present here."))

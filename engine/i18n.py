@@ -194,10 +194,13 @@ def _translate_sentences(line, table):
             hit = _rule(s)
         if hit is None:
             # "Heading: body" where only the body is a known sentence (the heading is built by the program)
-            head, colon, body = s.partition(": ")
-            if colon and body in table and len(head) < 90:
-                lead = t(head) if head.strip() else head
-                hit = lead + ": " + table[body]
+            at = s.find(": ")
+            while at >= 0:                       # the longest known sentence after any of the colons
+                head, body = s[:at], s[at + 2:]
+                if body in table:
+                    hit = (t(head) if head.strip() and len(head) < 90 else head) + ": " + table[body]
+                    break
+                at = s.find(": ", at + 2)
         if hit is None and _misses is not None and re.search(r"[A-Za-z]{3,}", s):
             _misses.add(s)
         done.append(hit if hit is not None else s)

@@ -30,6 +30,11 @@ data = {
 }
 for v in src.LABELS:
     en(v)
+pdf_spec = importlib.util.spec_from_file_location("pdf_src", os.path.join(APP, "tools", "pdf_src.py"))
+pdf_src = importlib.util.module_from_spec(pdf_spec)
+pdf_spec.loader.exec_module(pdf_src)
+for english, bengali in pdf_src.PAIRS:
+    pairs.setdefault(english, bengali)
 for (w, m), (bw, bm) in src.WORDS:
     pairs[w], pairs[m] = pairs.get(w, bw), bm
 assert all(len(r) == 12 for r in src.PH.values()) and len(src.PH) == 9 and len(src.YOGA) == 67

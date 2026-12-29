@@ -33,7 +33,7 @@ import datetime as _dt
 
 from dasha import find_running_dasha
 from panchanga import SIGNS
-from i18n import tbl, tr, tx  # noqa: E402 - translation helpers (engine/i18n.py)
+from i18n import join_list, tbl, tr, tx  # noqa: E402 - translation helpers (engine/i18n.py)
 
 CAVEAT = (
     "This year-by-year outlook is built from two classical, well-established techniques: which "
@@ -185,7 +185,7 @@ def compute_life_timeline(chart, dasha_readings, start_age=0, end_age=100):
                 tr('{0} and {1} between them rule house', antar_lord, maha_lord)
                 + ("s " if len(houses_activated) != 1 else " ")
                 + ", ".join(str(h) for h in houses_activated)
-                + tr(' - so this year leans toward themes of {0}, overall {1}.', ', and '.join(house_themes), leaning)
+                + tr(' - so this year leans toward themes of {0}, overall {1}.', join_list(house_themes), leaning)
             )
         if antar_detail:
             note_bits.append(antar_detail)
